@@ -1,0 +1,63 @@
+{
+  "load_1": {
+    "raw.orders": 600,
+    "raw.orders distinct order_id": 600,
+    "raw.customers": 128,
+    "raw.products": 8,
+    "raw.reviews": 310,
+    "raw.reviews__tags": 284
+  },
+  "load_2": {
+    "raw.orders": 600,
+    "raw.orders distinct order_id": 600,
+    "raw.customers": 128,
+    "raw.products": 8,
+    "raw.reviews": 310,
+    "raw.reviews__tags": 284
+  },
+  "review_rule_counts": {
+    "0_source": 310,
+    "1_rating_1_to_5": 304,
+    "2_non_empty_text": 298,
+    "3_dedup_earliest_valid": 289,
+    "stg_reviews (dbt)": 289
+  },
+  "duplicate_review_ids_in_source": [
+    61,
+    67,
+    98,
+    105,
+    115,
+    137,
+    148,
+    196,
+    221,
+    254
+  ],
+  "removed_by_rating_rule": [
+    26,
+    87,
+    134,
+    135,
+    206,
+    220
+  ],
+  "removed_by_empty_text_rule": [
+    8,
+    223,
+    233,
+    254,
+    254,
+    270
+  ],
+  "dbt_summary": "13:40:23  Done. PASS=25 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=26",
+  "reference": {
+    "stg_orders": 600,
+    "fct_orders": 549,
+    "paid_orders": 402,
+    "paid_revenue_ils": 97210.1,
+    "mart_products": 8,
+    "mart_distinct_products": 8,
+    "mart_revenue_sum": 97210.1
+  }
+}

@@ -1,0 +1,6 @@
+index,size,flush_reason,collection_wait_s,processing_s,first_offset,last_offset
+1,4,max_size,0.062615,0.001993,0,3
+2,4,max_size,0.063312,0.002556,4,7
+3,4,max_size,0.063979,0.003156,8,11
+4,4,max_size,0.06344,0.002579,12,15
+5,1,final_drain,0.020978,0.000832,16,16

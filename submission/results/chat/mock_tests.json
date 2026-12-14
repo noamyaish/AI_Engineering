@@ -1,0 +1,76 @@
+[
+  {
+    "test": "[MOCK models, REAL stream] event during answer: G+E keep ONE snapshot; new question sees update",
+    "pass": true,
+    "injected_event": {
+      "status": "accepted",
+      "offset": 10,
+      "event_id": "order-e",
+      "watermark_ms": 1793527325000,
+      "window_start": "2026-11-01T10:02:00.000+00:00",
+      "closed_windows": 0,
+      "checkpoint": 10
+    },
+    "prompts_checked": 4,
+    "all_prompts_same_snapshot_and_checkpoint": true,
+    "snapshot_1": "snap-20261213T161139Z-269607",
+    "checkpoint_1": 9,
+    "totals_1": {
+      "closed_windows_count": 1,
+      "closed_orders": 2,
+      "closed_revenue_cents": 2500,
+      "closed_revenue_ils_equivalent": 25.0,
+      "open_windows_count": 1,
+      "open_orders_provisional": 2,
+      "open_revenue_cents_provisional": 5000,
+      "open_revenue_ils_equivalent_provisional": 50.0
+    },
+    "snapshot_2": "snap-20261213T161142Z-2085de",
+    "checkpoint_2": 10,
+    "totals_2": {
+      "closed_windows_count": 1,
+      "closed_orders": 2,
+      "closed_revenue_cents": 2500,
+      "closed_revenue_ils_equivalent": 25.0,
+      "open_windows_count": 2,
+      "open_orders_provisional": 3,
+      "open_revenue_cents_provisional": 7500,
+      "open_revenue_ils_equivalent_provisional": 75.0
+    }
+  },
+  {
+    "test": "[MOCK] stop after 3 rejections",
+    "pass": true,
+    "status": "rejected_max_attempts",
+    "attempts": 3,
+    "final_answer": "לא התקבלה תשובה מאושרת לאחר 3 ניסיונות מול המעריך. כל הטיוטות והמשובים תועדו ביומן הבדיקה תחת מזהה צילום המצב `snap-20261213T161142Z-de5cf2`."
+  },
+  {
+    "test": "[MOCK] rejected draft -> feedback -> fixed -> re-evaluated",
+    "pass": true,
+    "status": "approved",
+    "attempts": [
+      [
+        false,
+        "[MOCK] יחידה שגויה: Batch בשקלים ולא באגורות"
+      ],
+      [
+        true,
+        "[MOCK] תקין"
+      ]
+    ]
+  },
+  {
+    "test": "[MOCK] invalid evaluator output -> documented error state",
+    "pass": true,
+    "status": "error",
+    "final_answer": "הטיפול בשאלה הופסק עקב שגיאת מערכת מתועדת (ניסיון 1): Evaluator failed to return a valid Evaluation schema."
+  },
+  {
+    "test": "missing product 999 flagged as MISSING; product 5 reviews included",
+    "pass": true,
+    "missing": [
+      999
+    ]
+  }
+]

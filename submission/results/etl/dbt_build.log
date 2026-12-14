@@ -1,0 +1,69 @@
+[0m13:40:22  Running with dbt=1.12.6
+[0m13:40:22  Registered adapter: duckdb=1.11.1
+[0m13:40:22  Found 8 models, 18 data tests, 5 sources, 512 macros
+[0m13:40:22  
+[0m13:40:22  Concurrency: 4 threads (target='dev')
+[0m13:40:22  
+[0m13:40:23  1 of 26 START sql view model staging.stg_customers ............................. [RUN]
+[0m13:40:23  2 of 26 START sql view model staging.stg_orders ................................ [RUN]
+[0m13:40:23  4 of 26 START sql view model staging.stg_reviews ............................... [RUN]
+[0m13:40:23  3 of 26 START sql view model staging.stg_products .............................. [RUN]
+[0m13:40:23  4 of 26 OK created sql view model staging.stg_reviews .......................... [[32mOK[0m in 0.08s]
+[0m13:40:23  2 of 26 OK created sql view model staging.stg_orders ........................... [[32mOK[0m in 0.08s]
+[0m13:40:23  1 of 26 OK created sql view model staging.stg_customers ........................ [[32mOK[0m in 0.08s]
+[0m13:40:23  3 of 26 OK created sql view model staging.stg_products ......................... [[32mOK[0m in 0.08s]
+[0m13:40:23  5 of 26 START test accepted_values_stg_orders_status__paid__refunded__pending__cancelled  [RUN]
+[0m13:40:23  6 of 26 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m13:40:23  7 of 26 START test unique_stg_orders_order_id .................................. [RUN]
+[0m13:40:23  8 of 26 START test not_null_stg_customers_customer_id .......................... [RUN]
+[0m13:40:23  7 of 26 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 0.06s]
+[0m13:40:23  6 of 26 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.06s]
+[0m13:40:23  5 of 26 PASS accepted_values_stg_orders_status__paid__refunded__pending__cancelled  [[32mPASS[0m in 0.06s]
+[0m13:40:23  8 of 26 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.06s]
+[0m13:40:23  9 of 26 START test not_null_stg_customers_email ................................ [RUN]
+[0m13:40:23  10 of 26 START test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [RUN]
+[0m13:40:23  11 of 26 START test unique_stg_customers_customer_id ........................... [RUN]
+[0m13:40:23  12 of 26 START test unique_stg_customers_email ................................. [RUN]
+[0m13:40:23  9 of 26 PASS not_null_stg_customers_email ...................................... [[32mPASS[0m in 0.04s]
+[0m13:40:23  13 of 26 START test not_null_stg_products_product_id ........................... [RUN]
+[0m13:40:23  12 of 26 PASS unique_stg_customers_email ....................................... [[32mPASS[0m in 0.04s]
+[0m13:40:23  11 of 26 PASS unique_stg_customers_customer_id ................................. [[32mPASS[0m in 0.04s]
+[0m13:40:23  10 of 26 WARN 19 relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [[33mWARN 19[0m in 0.05s]
+[0m13:40:23  14 of 26 START test unique_stg_products_product_id ............................. [RUN]
+[0m13:40:23  13 of 26 PASS not_null_stg_products_product_id ................................. [[32mPASS[0m in 0.02s]
+[0m13:40:23  14 of 26 PASS unique_stg_products_product_id ................................... [[32mPASS[0m in 0.01s]
+[0m13:40:23  15 of 26 START sql table model marts.fct_orders ................................ [RUN]
+[0m13:40:23  15 of 26 OK created sql table model marts.fct_orders ........................... [[32mOK[0m in 0.05s]
+[0m13:40:23  16 of 26 START test not_null_fct_orders_amount ................................. [RUN]
+[0m13:40:23  17 of 26 START test not_null_fct_orders_order_id ............................... [RUN]
+[0m13:40:23  18 of 26 START test unique_fct_orders_order_id ................................. [RUN]
+[0m13:40:23  17 of 26 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.02s]
+[0m13:40:23  18 of 26 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.02s]
+[0m13:40:23  16 of 26 PASS not_null_fct_orders_amount ....................................... [[32mPASS[0m in 0.02s]
+[0m13:40:23  19 of 26 START sql table model marts.dim_customers ............................. [RUN]
+[0m13:40:23  20 of 26 START sql table model marts.mart_daily_revenue ........................ [RUN]
+[0m13:40:23  21 of 26 START sql table model marts.mart_product_reviews ...................... [RUN]
+[0m13:40:23  20 of 26 OK created sql table model marts.mart_daily_revenue ................... [[32mOK[0m in 0.04s]
+[0m13:40:23  19 of 26 OK created sql table model marts.dim_customers ........................ [[32mOK[0m in 0.04s]
+[0m13:40:23  24 of 26 START test unique_mart_daily_revenue_order_date ....................... [RUN]
+[0m13:40:23  22 of 26 START test assert_no_negative_revenue ................................. [RUN]
+[0m13:40:23  23 of 26 START test not_null_mart_daily_revenue_order_date ..................... [RUN]
+[0m13:40:23  21 of 26 OK created sql table model marts.mart_product_reviews ................. [[32mOK[0m in 0.04s]
+[0m13:40:23  25 of 26 START test not_null_dim_customers_customer_id ......................... [RUN]
+[0m13:40:23  24 of 26 PASS unique_mart_daily_revenue_order_date ............................. [[32mPASS[0m in 0.03s]
+[0m13:40:23  23 of 26 PASS not_null_mart_daily_revenue_order_date ........................... [[32mPASS[0m in 0.03s]
+[0m13:40:23  22 of 26 PASS assert_no_negative_revenue ....................................... [[32mPASS[0m in 0.03s]
+[0m13:40:23  25 of 26 PASS not_null_dim_customers_customer_id ............................... [[32mPASS[0m in 0.02s]
+[0m13:40:23  26 of 26 START test unique_dim_customers_customer_id ........................... [RUN]
+[0m13:40:23  26 of 26 PASS unique_dim_customers_customer_id ................................. [[32mPASS[0m in 0.01s]
+[0m13:40:23  
+[0m13:40:23  Finished running 4 table models, 18 data tests, 4 view models in 0 hours 0 minutes and 0.59 seconds (0.59s).
+[0m13:40:23  
+[0m13:40:23  [33mCompleted with 1 warning:[0m
+[0m13:40:23  
+[0m13:40:23  [[33mWARNING[0m]: in test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_ (models/staging/_staging.yml)
+[0m13:40:23  [[33mWARNING[0m]: Got 19 results, configured to warn if != 0
+[0m13:40:23  
+[0m13:40:23    compiled code at target/compiled/shop_il/models/staging/_staging.yml/relationships_stg_orders_96411fe0c89b49c3f4da955dfd358ba0.sql
+[0m13:40:23  
+[0m13:40:23  Done. PASS=25 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=26

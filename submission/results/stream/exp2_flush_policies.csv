@@ -1,0 +1,4 @@
+scenario,interval_s,max_batch_size,max_wait_s,produced,consumed,batches,batch_sizes,flush_counts,sum_batch_sizes,dominant_reason
+max_size,0.01,4,5.0,17,17,5,"[4, 4, 4, 4, 1]","{""max_size"": 4, ""max_wait"": 0, ""final_drain"": 1}",17,max_size
+max_wait,0.25,50,0.1,17,17,17,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]","{""max_size"": 0, ""max_wait"": 17, ""final_drain"": 0}",17,max_wait
+final_drain,0.01,100,30.0,17,17,1,[17],"{""max_size"": 0, ""max_wait"": 0, ""final_drain"": 1}",17,final_drain

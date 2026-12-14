@@ -1,0 +1,8 @@
+{
+  "accepted_cents": 12200,
+  "late_cents": 1300,
+  "accepted_plus_late": 13500,
+  "batch_truth_cents": 13500,
+  "batch_truth_orders": 9,
+  "match": true
+}

@@ -1,0 +1,31 @@
+experiment,check,expected,actual,pass
+exp1,same canonical_results in both modes,true,true,True
+exp1,record: produced == consumed == 17,"[17, 17]","[17, 17]",True
+exp1,microbatch: produced == consumed == 17,"[17, 17]","[17, 17]",True
+exp1,microbatch: sum(batch_sizes) == consumed,17,17,True
+exp1,checkpoint after all input,16,16,True
+exp2,max_size: dominant flush reason,"""max_size""","""max_size""",True
+exp2,max_size: sum(batch_sizes) == consumed == 17,"[17, 17]","[17, 17]",True
+exp2,max_wait: dominant flush reason,"""max_wait""","""max_wait""",True
+exp2,max_wait: sum(batch_sizes) == consumed == 17,"[17, 17]","[17, 17]",True
+exp2,max_wait: partial batches (size < max) released by timer,true,true,True
+exp2,final_drain: dominant flush reason,"""final_drain""","""final_drain""",True
+exp2,final_drain: sum(batch_sizes) == consumed == 17,"[17, 17]","[17, 17]",True
+exp3,accepted revenue = 122.00 ILS,12200,12200,True
+exp3,late revenue = 13.00 ILS,1300,1300,True
+exp3,batch truth = 135.00 ILS,13500,13500,True
+exp3,accepted + late == batch truth,true,true,True
+exp3,"manual: window [00:00,01:00) = order-a 1000 + order-c 1500","[2, 2500]","[2, 2500]",True
+exp3,"manual: window [01:00,02:00) = order-b 2000 + order-d 3000","[2, 5000]","[2, 5000]",True
+exp3,boundary: order-boundary @60s -> late for window starting 60s (watermark 135s >= 130s),"[60000, 135000]","[60000, 135000]",True
+exp3,late_events ids,"[""order-late"", ""order-boundary""]","[""order-late"", ""order-boundary""]",True
+exp3,"dead letter: offset 11 (bad-money, amount_cents=19.9)",[11],[11],True
+exp3,product 5: exactly one alert,1,1,True
+exp3,product 5: 4th negative review counted in window,4,4,True
+exp4,larger grace never increases late events,true,true,True
+exp4,"grace=120: no late events, everything accepted","[0, 13500]","[0, 13500]",True
+exp4,accepted + late constant across grace values,true,true,True
+exp5,duplicate event_id (order-a @offset 5) status,"""duplicate""","""duplicate""",True
+exp5,duplicate does not increase revenue,4500,4500,True
+exp5,replay of committed offsets 0-16 after reopen -> all 'replayed',true,true,True
+exp5,durable state unchanged after replay,true,true,True

@@ -1,0 +1,4 @@
+step,revenue_cents,status,checkpoint,state_equal_to_baseline
+before duplicate (offsets 0-4),4500,,,
+after order-a duplicate at offset 5,4500,duplicate,,
+after reopen + replay offsets 0-16,12200,,16,True
