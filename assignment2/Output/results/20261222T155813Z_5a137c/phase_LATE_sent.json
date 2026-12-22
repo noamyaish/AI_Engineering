@@ -1,0 +1,22 @@
+[
+  {
+    "send_order": 17,
+    "event_id": "s016",
+    "kind": "review",
+    "event_time": "2026-01-15 10:00:30.000",
+    "product_id": 5,
+    "amount_cents": null,
+    "rating": 1,
+    "text": "ביקורת שלילית באיחור"
+  },
+  {
+    "send_order": 18,
+    "event_id": "s017",
+    "kind": "order",
+    "event_time": "2026-01-15 10:00:25.000",
+    "product_id": 7,
+    "amount_cents": 1000,
+    "rating": null,
+    "text": null
+  }
+]

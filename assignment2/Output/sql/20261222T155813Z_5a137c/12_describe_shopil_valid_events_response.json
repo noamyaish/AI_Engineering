@@ -1,0 +1,143 @@
+{
+  "resultType": "PAYLOAD",
+  "isQueryResult": false,
+  "resultKind": "SUCCESS_WITH_CONTENT",
+  "results": {
+    "columns": [
+      {
+        "name": "name",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      },
+      {
+        "name": "type",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      },
+      {
+        "name": "null",
+        "logicalType": {
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        "comment": null
+      },
+      {
+        "name": "key",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      },
+      {
+        "name": "extras",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      },
+      {
+        "name": "watermark",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      }
+    ],
+    "rowFormat": "JSON",
+    "data": [
+      {
+        "kind": "INSERT",
+        "fields": [
+          "event_id",
+          "STRING",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "kind",
+          "STRING",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "event_time",
+          "TIMESTAMP(3) *ROWTIME*",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "product_id",
+          "INT",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "amount_cents",
+          "BIGINT",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "rating",
+          "INT",
+          true,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "kind": "INSERT",
+        "fields": [
+          "text",
+          "STRING",
+          true,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "nextResultUri": "/v1/sessions/2668aff6-3bc8-4344-a19a-57d9d399a8de/operations/4f81e0b2-b647-4294-9952-5754ee2da457/result/1"
+}

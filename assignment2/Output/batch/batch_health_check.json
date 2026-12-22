@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-22T15:02:27.735495+00:00",
+  "checked_at_utc": "2026-12-22T15:57:49.456462+00:00",
   "batch_version": {
     "duckdb_path": "etl-course-demo/warehouse.duckdb",
     "duckdb_sha256": "a322fb2c7cc248b997a3858047478eb3fa5f82d816a258e2b76fe47d2882f6be",

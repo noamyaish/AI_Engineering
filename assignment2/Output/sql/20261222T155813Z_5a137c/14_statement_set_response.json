@@ -1,0 +1,29 @@
+{
+  "resultType": "PAYLOAD",
+  "isQueryResult": false,
+  "jobID": "a5bd4671fbff6931deb7c1f5a9a86ffd",
+  "resultKind": "SUCCESS_WITH_CONTENT",
+  "results": {
+    "columns": [
+      {
+        "name": "job id",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      }
+    ],
+    "rowFormat": "JSON",
+    "data": [
+      {
+        "kind": "INSERT",
+        "fields": [
+          "a5bd4671fbff6931deb7c1f5a9a86ffd"
+        ]
+      }
+    ]
+  },
+  "nextResultUri": "/v1/sessions/2668aff6-3bc8-4344-a19a-57d9d399a8de/operations/6b2aa221-396d-44ed-8e2f-6582e4ee10c4/result/1"
+}

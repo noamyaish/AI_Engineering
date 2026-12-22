@@ -1,0 +1,378 @@
+{
+  "metrics_1m": [
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 0,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 5,
+        "order_count": 1,
+        "order_amount_cents": 10000,
+        "review_count": 5,
+        "negative_review_count": 4,
+        "avg_rating": 2.2,
+        "negative_review_pct": 80.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 1,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 2,
+        "order_amount_cents": 10000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 2,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 8,
+        "order_count": 0,
+        "order_amount_cents": 0,
+        "review_count": 1,
+        "negative_review_count": 0,
+        "avg_rating": 3.0,
+        "negative_review_pct": 0.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 3,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 7,
+        "order_count": 1,
+        "order_amount_cents": 6000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 4,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 8,
+        "order_count": 0,
+        "order_amount_cents": 0,
+        "review_count": 1,
+        "negative_review_count": 0,
+        "avg_rating": 5.0,
+        "negative_review_pct": 0.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 5,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 7,
+        "order_count": 3,
+        "order_amount_cents": 5000,
+        "review_count": 1,
+        "negative_review_count": 1,
+        "avg_rating": 1.0,
+        "negative_review_pct": 100.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 6,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 1,
+        "order_amount_cents": 3000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 7,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 5,
+        "order_count": 1,
+        "order_amount_cents": 1000,
+        "review_count": 1,
+        "negative_review_count": 1,
+        "avg_rating": 2.0,
+        "negative_review_pct": 100.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_1m",
+      "partition": 0,
+      "offset": 8,
+      "key": null,
+      "value": {
+        "result_type": "metrics_1m",
+        "window_start": "2026-01-15 10:02:00",
+        "window_end": "2026-01-15 10:03:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 1,
+        "order_amount_cents": 7000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null
+      }
+    }
+  ],
+  "metrics_5m": [
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_5m",
+      "partition": 0,
+      "offset": 0,
+      "key": null,
+      "value": {
+        "result_type": "metrics_5m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:05:00",
+        "window_size_seconds": 300,
+        "product_id": 5,
+        "order_count": 2,
+        "order_amount_cents": 11000,
+        "review_count": 7,
+        "negative_review_count": 6,
+        "avg_rating": 2.0,
+        "negative_review_pct": 85.71
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_5m",
+      "partition": 0,
+      "offset": 1,
+      "key": null,
+      "value": {
+        "result_type": "metrics_5m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:05:00",
+        "window_size_seconds": 300,
+        "product_id": 6,
+        "order_count": 4,
+        "order_amount_cents": 20000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_5m",
+      "partition": 0,
+      "offset": 2,
+      "key": null,
+      "value": {
+        "result_type": "metrics_5m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:05:00",
+        "window_size_seconds": 300,
+        "product_id": 8,
+        "order_count": 0,
+        "order_amount_cents": 0,
+        "review_count": 2,
+        "negative_review_count": 0,
+        "avg_rating": 4.0,
+        "negative_review_pct": 0.0
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_metrics_5m",
+      "partition": 0,
+      "offset": 3,
+      "key": null,
+      "value": {
+        "result_type": "metrics_5m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:05:00",
+        "window_size_seconds": 300,
+        "product_id": 7,
+        "order_count": 5,
+        "order_amount_cents": 12000,
+        "review_count": 1,
+        "negative_review_count": 1,
+        "avg_rating": 1.0,
+        "negative_review_pct": 100.0
+      }
+    }
+  ],
+  "top2_1m": [
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_top2_1m",
+      "partition": 0,
+      "offset": 0,
+      "key": null,
+      "value": {
+        "result_type": "top2_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 5,
+        "order_count": 1,
+        "order_amount_cents": 10000,
+        "review_count": 5,
+        "negative_review_count": 4,
+        "avg_rating": 2.2,
+        "negative_review_pct": 80.0,
+        "rank": 1
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_top2_1m",
+      "partition": 0,
+      "offset": 1,
+      "key": null,
+      "value": {
+        "result_type": "top2_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 2,
+        "order_amount_cents": 10000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null,
+        "rank": 2
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_top2_1m",
+      "partition": 0,
+      "offset": 2,
+      "key": null,
+      "value": {
+        "result_type": "top2_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 7,
+        "order_count": 3,
+        "order_amount_cents": 5000,
+        "review_count": 1,
+        "negative_review_count": 1,
+        "avg_rating": 1.0,
+        "negative_review_pct": 100.0,
+        "rank": 1
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_top2_1m",
+      "partition": 0,
+      "offset": 3,
+      "key": null,
+      "value": {
+        "result_type": "top2_1m",
+        "window_start": "2026-01-15 10:01:00",
+        "window_end": "2026-01-15 10:02:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 1,
+        "order_amount_cents": 3000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null,
+        "rank": 2
+      }
+    },
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_top2_1m",
+      "partition": 0,
+      "offset": 4,
+      "key": null,
+      "value": {
+        "result_type": "top2_1m",
+        "window_start": "2026-01-15 10:02:00",
+        "window_end": "2026-01-15 10:03:00",
+        "window_size_seconds": 60,
+        "product_id": 6,
+        "order_count": 1,
+        "order_amount_cents": 7000,
+        "review_count": 0,
+        "negative_review_count": 0,
+        "avg_rating": null,
+        "negative_review_pct": null,
+        "rank": 1
+      }
+    }
+  ],
+  "alerts_1m": [
+    {
+      "topic": "shopil_20261222T155813Z_5a137c_alerts_1m",
+      "partition": 0,
+      "offset": 0,
+      "key": null,
+      "value": {
+        "result_type": "alerts_1m",
+        "window_start": "2026-01-15 10:00:00",
+        "window_end": "2026-01-15 10:01:00",
+        "window_size_seconds": 60,
+        "product_id": 5,
+        "order_count": 1,
+        "order_amount_cents": 10000,
+        "review_count": 5,
+        "negative_review_count": 4,
+        "avg_rating": 2.2,
+        "negative_review_pct": 80.0,
+        "alert_type": "negative_reviews",
+        "negative_review_threshold": 3
+      }
+    }
+  ]
+}

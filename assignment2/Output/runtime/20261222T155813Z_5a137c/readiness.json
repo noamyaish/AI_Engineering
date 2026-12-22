@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-22T15:58:16.059608+00:00",
+  "gateway": {
+    "productName": "Apache Flink",
+    "version": "2.3.0"
+  },
+  "flink_version": "2.3.0",
+  "taskmanagers": 1,
+  "slots": 2,
+  "kafka_brokers": 1
+}
