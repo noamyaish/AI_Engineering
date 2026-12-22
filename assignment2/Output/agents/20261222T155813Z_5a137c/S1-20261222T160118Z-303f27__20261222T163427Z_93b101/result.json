@@ -1,0 +1,414 @@
+{
+  "request_id": "S1-20261222T160118Z-303f27__20261222T163427Z_93b101",
+  "label": "gradio",
+  "snapshot_id": "S1-20261222T160118Z-303f27",
+  "snapshot_sha256": "a8d982eca1bb82d188b317b4fcdeac8db0ddebc2ad31e8852a1a4e1f2dd9413b",
+  "run_id": "20261222T155813Z_5a137c",
+  "question": "אילו מוצרים דורשים בדיקה בדקה הראשונה ולמה?",
+  "time_range": {
+    "start": "2026-01-15T10:00:00.000Z",
+    "end": "2026-01-15T10:01:00.000Z",
+    "convention": "[start, end) UTC"
+  },
+  "captured_at_utc": "2026-12-22T16:01:18.071104+00:00",
+  "started_at_utc": "2026-12-22T16:34:27.266163+00:00",
+  "attempt_runner": "run_crew_attempt",
+  "model": {
+    "provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
+    "model": "gemini-flash-lite-latest",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "env_file": "part-c-chat/.env"
+  },
+  "limits": {
+    "max_attempts": 3,
+    "agent_max_iter": 8,
+    "agent_max_seconds": 300,
+    "max_calls_per_tool": 8,
+    "crew_max_rpm": 12,
+    "llm_timeout_s": 120.0,
+    "llm_max_tokens": 4000
+  },
+  "injected_first_plan": false,
+  "finished_at_utc": "2026-12-22T16:35:38.546887+00:00",
+  "attempt_count": 1,
+  "status": "approved",
+  "approved_plan": {
+    "snapshot_id": "S1-20261222T160118Z-303f27",
+    "summary_he": "מוצר 5 דורש בדיקה דחופה בעדיפות גבוהה בדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עקב קבלת התראת ביקורות שליליות הכוללת 4 ביקורות שליליות (מעל סף של 3).",
+    "recommendations": [
+      {
+        "product_id": 5,
+        "priority": "high",
+        "action": "יש לבדוק את סיבת ריבוי הביקורות השליליות עבור מוצר 5 בחלון הזמן שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z.",
+        "rationale": "בחלון הזמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z התקבלה התראת ביקורות שליליות (alert_type: negative_reviews) עם 4 ביקורות שליליות (מעל הסף של 3, סך הכל 5 ביקורות ו-80.0 אחוז ביקורות שליליות).",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ],
+        "still_missing": "סיבת התלונות המדויקת של הלקוחות וסטטוס המלאי הנוכחי אינם ידועים מנתוני הזרם."
+      }
+    ]
+  },
+  "approved_attempt": 1,
+  "evaluation": {
+    "is_acceptable": true,
+    "feedback": "התוכנית נבדקה ואושרה במלואה. הנתונים מתאימים בדיוק לשורות העדויות (product_id 5, חלון זמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z, 4 ביקורות שליליות לעומת סף של 3, קיום התראת negative_reviews). העדיפות 'high' מנומקת היטב ואין שגיאות ביחידות או בכללים העסקיים.",
+    "snapshot_id": "S1-20261222T160118Z-303f27",
+    "attempt": 1,
+    "checked_evidence_ids": [
+      "HIST-mart-p5",
+      "HIST-review-128",
+      "HIST-review-217",
+      "HIST-review-227",
+      "RES-alerts_1m-20260115T1000-1001-p5"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "snapshot_id": "S1-20261222T160118Z-303f27",
+      "started_at_utc": "2026-12-22T16:34:27.271022+00:00",
+      "status": "approved",
+      "plan_source": "actor",
+      "analyst_report": {
+        "snapshot_id": "S1-20261222T160118Z-303f27",
+        "findings": [
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count of valid unique order events (stream)",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot (1/100 ILS); stream order events, no paid status",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 5,
+            "unit": "count of valid unique reviews (stream)",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 4,
+            "unit": "count of valid reviews with rating <= 2 (stream)",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 2.2,
+            "unit": "stars 1-5, rounded to 2 decimals; NULL when review_count = 0",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 80.0,
+            "unit": "percent 0-100, rounded to 2 decimals; NULL when review_count = 0",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "alert_type",
+            "value": "negative_reviews",
+            "unit": "alert_type",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_threshold",
+            "value": 3,
+            "unit": "threshold",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "list_price_ils",
+            "value": 119.0,
+            "unit": "ILS",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_review_count",
+            "value": 42,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_avg_rating",
+            "value": 3.52,
+            "unit": "stars 1-5 over all historical clean reviews (batch)",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_negative_reviews",
+            "value": 8,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_paid_orders",
+            "value": 56,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_revenue_ils",
+            "value": 8925.0,
+            "unit": "ILS; historical PAID orders only (batch, assignment 1)",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Stream order amounts are in agorot and lack paid status; historical revenue is in ILS for paid orders, and they must not be mixed.",
+          "No final result or missing reviews do not imply zero values or specific satisfaction levels.",
+          "Alerts outside the requested time range do not make a product high priority."
+        ]
+      },
+      "decision_plan": {
+        "snapshot_id": "S1-20261222T160118Z-303f27",
+        "summary_he": "מוצר 5 דורש בדיקה דחופה בעדיפות גבוהה בדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עקב קבלת התראת ביקורות שליליות הכוללת 4 ביקורות שליליות (מעל סף של 3).",
+        "recommendations": [
+          {
+            "product_id": 5,
+            "priority": "high",
+            "action": "יש לבדוק את סיבת ריבוי הביקורות השליליות עבור מוצר 5 בחלון הזמן שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z.",
+            "rationale": "בחלון הזמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z התקבלה התראת ביקורות שליליות (alert_type: negative_reviews) עם 4 ביקורות שליליות (מעל הסף של 3, סך הכל 5 ביקורות ו-80.0 אחוז ביקורות שליליות).",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ],
+            "still_missing": "סיבת התלונות המדויקת של הלקוחות וסטטוס המלאי הנוכחי אינם ידועים מנתוני הזרם."
+          }
+        ]
+      },
+      "evaluation": {
+        "is_acceptable": true,
+        "feedback": "התוכנית נבדקה ואושרה במלואה. הנתונים מתאימים בדיוק לשורות העדויות (product_id 5, חלון זמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z, 4 ביקורות שליליות לעומת סף של 3, קיום התראת negative_reviews). העדיפות 'high' מנומקת היטב ואין שגיאות ביחידות או בכללים העסקיים.",
+        "snapshot_id": "S1-20261222T160118Z-303f27",
+        "attempt": 1,
+        "checked_evidence_ids": [
+          "HIST-mart-p5",
+          "HIST-review-128",
+          "HIST-review-217",
+          "HIST-review-227",
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "python_checks": {
+        "passed": true,
+        "problems": []
+      },
+      "tool_calls": [
+        {
+          "at_utc": "2026-12-22T16:34:29.019077+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T160118Z-303f27",
+            "result_type": "alerts_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T160118Z-303f27",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T16:34:41.230408+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T160118Z-303f27",
+            "result_type": "metrics_1m",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T160118Z-303f27",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T16:34:49.043912+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_product_context",
+          "params": {
+            "snapshot_id": "S1-20261222T160118Z-303f27",
+            "product_ids": [
+              5
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T160118Z-303f27",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "HIST-mart-p5",
+            "HIST-review-128",
+            "HIST-review-217",
+            "HIST-review-227"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T16:35:19.041547+00:00",
+          "attempt": 1,
+          "agent": "Critic",
+          "task": "critique_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T160118Z-303f27",
+            "result_type": "all",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T160118Z-303f27",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T16:35:30.868630+00:00",
+          "attempt": 1,
+          "agent": "Critic",
+          "task": "critique_task",
+          "tool": "read_product_context",
+          "params": {
+            "snapshot_id": "S1-20261222T160118Z-303f27",
+            "product_ids": [
+              5
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T160118Z-303f27",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "HIST-mart-p5",
+            "HIST-review-128",
+            "HIST-review-217",
+            "HIST-review-227"
+          ]
+        }
+      ],
+      "raw": {
+        "tasks_output": [
+          {
+            "agent": "Data Analyst",
+            "raw": "{\n  \"snapshot_id\": \"S1-20261222T160118Z-303f27\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count of valid unique order events (stream)\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot (1/100 ILS); stream order events, no paid status\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 5,\n      \"unit\": \"count of valid unique reviews (stream)\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 4,\n      \"unit\": \"count of valid reviews with rating <= 2 (stream)\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 2.2,\n      \"unit\": \"stars 1-5, rounded to 2 decimals; NULL when review_count = 0\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 80.0,\n      \"unit\": \"percent 0-100, rounded to 2 decimals; NULL when review_count = 0\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"alert_type\",\n      \"value\": \"negative_reviews\",\n      \"unit\": \"alert_type\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_threshold\",\n      \"value\": 3,\n      \"unit\": \"threshold\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"list_price_ils\",\n      \"value\": 119.0,\n      \"unit\": \"ILS\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_review_count\",\n      \"value\": 42,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_avg_rating\",\n      \"value\": 3.52,\n      \"unit\": \"stars 1-5 over all historical clean reviews (batch)\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_negative_reviews\",\n      \"value\": 8,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_paid_orders\",\n      \"value\": 56,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_revenue_ils\",\n      \"value\": 8925.0,\n      \"unit\": \"ILS; historical PAID orders only (batch, assignment 1)\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"Stream order amounts are in agorot and lack paid status; historical revenue is in ILS for paid orders, and they must not be mixed.\",\n    \"No final result or missing reviews do not imply zero values or specific satisfaction levels.\",\n    \"Alerts outside the requested time range do not make a product high priority.\"\n  ]\n}"
+          },
+          {
+            "agent": "Action Proposer (Actor)",
+            "raw": "{\n  \"snapshot_id\": \"S1-20261222T160118Z-303f27\",\n  \"summary__he\": \"מוצר 5 דורש בדיקה דחופה בעדיפות גבוהה בדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עקב קבלת התראת ביקורות שליליות הכוללת 4 ביקורות שליליות (מעל סף של 3).\",\n  \"summary_he\": \"מוצר 5 דורש בדיקה דחופה בעדיפות גבוהה בדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עקב קבלת התראת ביקורות שליליות הכוללת 4 ביקורות שליליות (מעל סף של 3).\",\n  \"recommendations\": [\n    {\n      \"product_id\": 5,\n      \"priority\": \"high\",\n      \"action\": \"יש לבדוק את סיבת ריבוי הביקורות השליליות עבור מוצר 5 בחלון הזמן שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z.\",\n      \"rationale\": \"בחלון הזמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z התקבלה התראת ביקורות שליליות (alert_type: negative_reviews) עם 4 ביקורות שליליות (מעל הסף של 3, סך הכל 5 ביקורות ו-80.0 אחוז ביקורות שליליות).\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ],\n      \"still_missing\": \"סיבת התלונות המדויקת של הלקוחות וסטטוס המלאי הנוכחי אינם ידועים מנתוני הזרם.\"\n    }\n  ]\n}"
+          },
+          {
+            "agent": "Critic",
+            "raw": "{\n  \"is_acceptable\": true,\n  \"feedback\": \"התוכנית נבדקה ואושרה במלואה. הנתונים מתאימים בדיוק לשורות העדויות (product_id 5, חלון זמן 2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z, 4 ביקורות שליליות לעומת סף של 3, קיום התראת negative_reviews). העדיפות 'high' מנומקת היטב ואין שגיאות ביחידות או בכללים העסקיים.\"\n}"
+          }
+        ],
+        "token_usage": {
+          "total_tokens": 115986,
+          "prompt_tokens": 106101,
+          "cached_prompt_tokens": 13485,
+          "completion_tokens": 9885,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 24
+        }
+      },
+      "finished_at_utc": "2026-12-22T16:35:38.546430+00:00"
+    }
+  ],
+  "out_dir": "/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/Output/agents/20261222T155813Z_5a137c/S1-20261222T160118Z-303f27__20261222T163427Z_93b101"
+}

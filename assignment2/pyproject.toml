@@ -5,7 +5,7 @@ description = "ShopIL assignment 2: Kafka + Flink SQL tumbling windows + CrewAI 
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "confluent-kafka>=2.12,<3",
-    "crewai>=1.0",
+    "crewai[google-genai]>=1.0",
     "duckdb>=1.4",
     "gradio>=5.0",
     "ipykernel>=6.30,<8",

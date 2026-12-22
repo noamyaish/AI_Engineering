@@ -30,6 +30,7 @@ GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/opena
 # Hard limits for one model call (separate from the 3-attempt Critic loop).
 LLM_TIMEOUT_SECONDS = float(os.environ.get("SHOPIL_LLM_TIMEOUT", "120"))
 LLM_MAX_TOKENS = int(os.environ.get("SHOPIL_LLM_MAX_TOKENS", "4000"))
+LLM_HTTP_RETRIES = int(os.environ.get("SHOPIL_LLM_HTTP_RETRIES", "4"))  # transient 429/503 only
 
 
 def load_env() -> Path | None:
@@ -50,7 +51,7 @@ def model_settings() -> dict[str, Any]:
         return {"provider": "openai", "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip(),
                 "base_url": None, "env_file": str(env_file.relative_to(ROOT.parent)) if env_file else None}
     if gemini_key:
-        return {"provider": "gemini (OpenAI-compatible endpoint)",
+        return {"provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
                 "model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip(),
                 "base_url": GEMINI_OPENAI_BASE_URL,
                 "env_file": str(env_file.relative_to(ROOT.parent)) if env_file else None}
@@ -60,9 +61,29 @@ def model_settings() -> dict[str, Any]:
     )
 
 
-def build_llm(temperature: float = 0.0) -> LLM:
-    """A crewai.LLM over the OpenAI-compatible API, exactly like assignment 1."""
+def build_llm(temperature: float = 0.0, native_gemini: bool = True) -> LLM:
+    """A crewai.LLM for the configured key.
+
+    OpenAI key -> OpenAI API. Gemini key -> CrewAI's native Gemini provider (google-genai) by default.
+    Reason: Gemini thinking models attach a ``thought_signature`` to every function call, and it must be sent
+    back on the next turn. The OpenAI-compatible endpoint used in assignment 1 (plain chat, no tools) works,
+    but CrewAI's OpenAI path drops the signature, so tool-using agents fail with HTTP 400. The native provider
+    keeps the raw parts. ``native_gemini=False`` restores the assignment-1 route (fine without tools).
+    """
     settings = model_settings()
+    if settings["base_url"] and native_gemini:
+        return LLM(
+            model="gemini/" + settings["model"],
+            api_key=os.environ["GEMINI_API_KEY"].strip(),
+            temperature=temperature,
+            max_tokens=LLM_MAX_TOKENS,
+            client_params={"http_options": {
+                "timeout": int(LLM_TIMEOUT_SECONDS * 1000),
+                # bounded transport retry for transient overload only (not for bad output)
+                "retry_options": {"attempts": LLM_HTTP_RETRIES, "initial_delay": 2.0, "max_delay": 20.0,
+                                  "http_status_codes": [429, 503]},
+            }},
+        )
     if settings["base_url"]:
         api_key = os.environ["GEMINI_API_KEY"].strip()
     else:
