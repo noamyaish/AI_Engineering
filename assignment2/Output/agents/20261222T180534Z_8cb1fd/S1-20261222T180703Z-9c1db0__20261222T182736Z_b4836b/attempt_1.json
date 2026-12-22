@@ -1,0 +1,228 @@
+{
+  "attempt": 1,
+  "snapshot_id": "S1-20261222T180703Z-9c1db0",
+  "started_at_utc": "2026-12-22T18:27:36.690725+00:00",
+  "status": "rejected",
+  "plan_source": "TEST INJECTION",
+  "analyst_report": {
+    "snapshot_id": "S1-20261222T180703Z-9c1db0",
+    "findings": [
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_count",
+        "value": 1,
+        "unit": "count",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 10000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "review_count",
+        "value": 5,
+        "unit": "count",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "negative_review_count",
+        "value": 4,
+        "unit": "count",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "avg_rating",
+        "value": 2.2,
+        "unit": "stars 1-5",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "negative_review_pct",
+        "value": 80.0,
+        "unit": "percent",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "batch",
+        "window_start": null,
+        "window_end": null,
+        "metric": "hist_revenue_ils",
+        "value": 8925.0,
+        "unit": "ILS",
+        "evidence_ids": [
+          "HIST-mart-p5"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "batch",
+        "window_start": null,
+        "window_end": null,
+        "metric": "hist_avg_rating",
+        "value": 3.52,
+        "unit": "stars 1-5",
+        "evidence_ids": [
+          "HIST-mart-p5"
+        ]
+      }
+    ],
+    "limitations": [
+      "Stream order amounts are in agorot and lack paid status, whereas historical revenues are in ILS of paid orders; they are reported separately and cannot be mixed.",
+      "Absence of final results or reviews does not imply zero orders or ratings.",
+      "Alerts outside the requested time range do not confer high priority."
+    ]
+  },
+  "decision_plan": {
+    "snapshot_id": "S1-20261222T180703Z-9c1db0",
+    "summary_he": "מוצר 5 דורש בדיקה: 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+    "recommendations": [
+      {
+        "product_id": 5,
+        "priority": "high",
+        "action": "בדקו את הביקורות האחרונות של מוצר 5 ואת הטיפול בשירות.",
+        "rationale": "בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "RES-metrics_1m-20260115T1000-1001-p5"
+        ],
+        "still_missing": "סיבת התלונות."
+      }
+    ]
+  },
+  "evaluation": {
+    "is_acceptable": false,
+    "feedback": "The plan violates the units rule. order_amount_cents is 10000 agorot, which equals 100.00 ILS, but the plan states it as '10,000 ש״ח'.",
+    "snapshot_id": "S1-20261222T180703Z-9c1db0",
+    "attempt": 1,
+    "checked_evidence_ids": []
+  },
+  "python_checks": {
+    "passed": false,
+    "problems": [
+      "summary_he: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)",
+      "recommendation p5: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)",
+      "Critic did not read evidence rows through read_evidence"
+    ]
+  },
+  "tool_calls": [
+    {
+      "at_utc": "2026-12-22T18:27:37.640322+00:00",
+      "attempt": 1,
+      "agent": "Data Analyst",
+      "task": "analysis_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "result_type": "alerts_1m",
+        "product_id": null,
+        "evidence_ids": []
+      },
+      "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "RES-alerts_1m-20260115T1000-1001-p5"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:27:43.516721+00:00",
+      "attempt": 1,
+      "agent": "Data Analyst",
+      "task": "analysis_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "result_type": "metrics_1m",
+        "product_id": 5,
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "RES-alerts_1m-20260115T1000-1001-p5"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:27:46.455933+00:00",
+      "attempt": 1,
+      "agent": "Data Analyst",
+      "task": "analysis_task",
+      "tool": "read_product_context",
+      "params": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "product_ids": [
+          5
+        ]
+      },
+      "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "HIST-mart-p5",
+        "HIST-review-128",
+        "HIST-review-217",
+        "HIST-review-227"
+      ]
+    }
+  ],
+  "raw": {
+    "tasks_output": [
+      {
+        "agent": "Data Analyst",
+        "raw": "{\n  \"snapshot_id\": \"S1-20261222T180703Z-9c1db0\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 5,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 4,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 2.2,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 80.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_revenue_ils\",\n      \"value\": 8925.0,\n      \"unit\": \"ILS\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_avg_rating\",\n      \"value\": 3.52,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"Stream order amounts are in agorot and lack paid status, whereas historical revenues are in ILS of paid orders; they are reported separately and cannot be mixed.\",\n    \"Absence of final results or reviews does not imply zero orders or ratings.\",\n    \"Alerts outside the requested time range do not confer high priority.\"\n  ]\n}"
+      },
+      {
+        "agent": "Critic",
+        "raw": "{\"is_acceptable\":false,\"feedback\":\"The plan violates the units rule. order_amount_cents is 10000 agorot, which equals 100.00 ILS, but the plan states it as '10,000 ש״ח'.\"}"
+      }
+    ],
+    "token_usage": {
+      "total_tokens": 48704,
+      "prompt_tokens": 45250,
+      "cached_prompt_tokens": 4358,
+      "completion_tokens": 3454,
+      "reasoning_tokens": 0,
+      "cache_creation_tokens": 0,
+      "successful_requests": 12
+    }
+  },
+  "finished_at_utc": "2026-12-22T18:28:26.664807+00:00"
+}

@@ -1,0 +1,55 @@
+{
+  "label": "TEST INJECTION (at-least-once replay)",
+  "original_offset": 0,
+  "replay_offset": 9,
+  "consumer_outcome": {
+    "inserted": 0,
+    "duplicate": 1,
+    "conflict": 0,
+    "skipped": 0
+  },
+  "rows_before": 9,
+  "rows_after": 9,
+  "amount_before": 42000,
+  "amount_after": 42000,
+  "delivery_count": 2,
+  "restarted_consumer_read": {
+    "metrics_1m": {
+      "inserted": 0,
+      "duplicate": 0,
+      "conflict": 0,
+      "skipped": 0
+    },
+    "metrics_5m": {
+      "inserted": 0,
+      "duplicate": 0,
+      "conflict": 0,
+      "skipped": 0
+    },
+    "top2_1m": {
+      "inserted": 0,
+      "duplicate": 0,
+      "conflict": 0,
+      "skipped": 0
+    },
+    "alerts_1m": {
+      "inserted": 0,
+      "duplicate": 0,
+      "conflict": 0,
+      "skipped": 0
+    },
+    "source": {
+      "inserted": 0,
+      "skipped": 0
+    }
+  },
+  "pass": true,
+  "key_row": {
+    "result_type": "metrics_1m",
+    "window_start": "2026-01-15T10:00:00.000Z",
+    "product_id": 5,
+    "first_offset": 0,
+    "last_offset": 9,
+    "delivery_count": 2
+  }
+}

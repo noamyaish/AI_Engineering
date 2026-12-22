@@ -31,6 +31,8 @@ MAX_ATTEMPTS = 3
 AGENT_MAX_ITER = int(os.environ.get("SHOPIL_AGENT_MAX_ITER", "8"))          # reasoning/tool steps per agent
 AGENT_MAX_SECONDS = int(os.environ.get("SHOPIL_AGENT_MAX_SECONDS", "300"))  # wall clock per agent task
 CREW_MAX_RPM = int(os.environ.get("SHOPIL_MAX_RPM", "12"))                 # model requests per minute
+# Optional stronger model for the Critic only (the Critic must catch unit errors reliably).
+CRITIC_MODEL = os.environ.get("SHOPIL_CRITIC_MODEL", "").strip() or None
 
 ANALYST, ACTOR, CRITIC = "Data Analyst", "Action Proposer (Actor)", "Critic"
 
@@ -97,6 +99,13 @@ BUSINESS_RULE = (
     "'follow_up'. Conversely, a product that HAS such an alert inside the asked range must be 'high' (cite the "
     "alerts_1m evidence_id). Never invent costs, stock levels or complaint causes.")
 
+RECONCILIATION_RULE = (
+    "If the snapshot's reconciliation report is available and shows a non-zero difference between the closed "
+    "1-minute windows and the five-minute window, explain it from its late_source_records: those events arrived "
+    "after their 1-minute window had already closed (and was published), so Flink dropped them from the minute "
+    "but still counted them in the still-open five-minute window. Cite the REC- and SRC- evidence_ids. Do NOT "
+    "attribute the difference to windows with no_final_result.")
+
 UNIT_RULES = (
     "Stream amounts (order_amount_cents) are AGOROT: 10000 agorot = 100.00 ILS. Historical revenue is ILS of PAID "
     "orders. Never mix them, never add a minute sum to the five-minute sum that contains it, and never treat a "
@@ -151,23 +160,31 @@ def build_crew(ctx: AttemptContext, llm=None) -> tuple[Crew, Task, Task | None, 
         backstory="You are ShopIL's operations lead. You only propose checks or follow-ups that the evidence "
                   "supports and you never invent costs, stock or complaint causes.",
         tools=tools_for(ctx.bound, ctx.log, ACTOR, "decision_task", which=("read_evidence",)), **common)
+    critic_common = common if not CRITIC_MODEL else common | {"llm": llm_config.build_llm(model=CRITIC_MODEL)}
     critic = Agent(
         role=CRITIC,
         goal="Independently re-read every cited evidence row and accept the plan only if it is fully supported.",
         backstory="You are ShopIL's reviewer. You trust no summary: you read the rows yourself and check numbers, "
                   "units, windows and the business rule.",
-        tools=tools_for(ctx.bound, ctx.log, CRITIC, "critique_task"), **common)
+        tools=tools_for(ctx.bound, ctx.log, CRITIC, "critique_task"), **critic_common)
 
+    analyst_repair = ""
+    if ctx.attempt > 1 and ctx.feedback:
+        analyst_repair = ("\nThis is attempt %d; the previous attempt was REJECTED with this feedback:\n%s\n"
+                          "If it says a tool was not called, a report without tool calls will be rejected again.\n"
+                          % (ctx.attempt, ctx.feedback))
     analysis_task = Task(
         description=(
-            _question_block(ctx) +
-            "\nUse the tools with snapshot_id exactly as above. You MUST call read_evidence (alerts_1m, metrics_1m, "
+            _question_block(ctx) + analyst_repair +
+            "\nYour FIRST action must be a tool call - you have no data until you read it. "
+            "Never answer 'no tools were called': call read_evidence now. "
+            "Use the tools with snapshot_id exactly as above. You MUST call read_evidence (alerts_1m, metrics_1m, "
             "top2_1m, and metrics_5m / reconciliation when relevant to the question) AND read_product_context for "
             "the products you report on.\n"
             "Report findings with product_id, source (stream / batch / reconciliation / source_event), window, "
             "metric, value and unit exactly as returned, plus their evidence_ids. Report stream and historical data "
             "as separate findings. List limitations: windows/products with no_final_result, missing reviews, "
-            "what cannot be concluded.\n" + UNIT_RULES),
+            "what cannot be concluded.\n" + UNIT_RULES + "\n" + RECONCILIATION_RULE),
         expected_output="An AnalystReport JSON object.",
         agent=analyst, output_pydantic=AnalystReport)
 
@@ -186,7 +203,7 @@ def build_crew(ctx: AttemptContext, llm=None) -> tuple[Crew, Task, Task | None, 
                 "summary that answers the question, and at most 3 recommendations. Each recommendation: product_id, "
                 "priority (high / follow_up), action and rationale in Hebrew with exact numbers, units and windows, "
                 "evidence_ids that exist in the snapshot, and what is still missing.\n"
-                f"Business rule: {BUSINESS_RULE}\n{UNIT_RULES}\n"
+                f"Business rule: {BUSINESS_RULE}\n{UNIT_RULES}\n{RECONCILIATION_RULE}\n"
                 "You may call read_evidence to confirm a number." + repair),
             expected_output="A DecisionPlan JSON object.",
             agent=actor, context=[analysis_task], output_pydantic=DecisionPlan)
@@ -202,13 +219,25 @@ def build_crew(ctx: AttemptContext, llm=None) -> tuple[Crew, Task, Task | None, 
         description=(
             _question_block(ctx) +
             f"\nReview {plan_ref}.\n"
-            "You MUST call read_evidence with evidence_ids = every evidence_id cited in the plan, and read the rows "
+            "Your FIRST action must be a read_evidence tool call - an evaluation without it is rejected "
+            "automatically. You MUST call read_evidence with evidence_ids = every evidence_id cited in the plan, and read the rows "
             "yourself. If the plan uses historical data (ids starting with HIST-), you MUST also call "
-            "read_product_context for those products. Check: every number and unit matches the rows "
-            "(agorot vs ILS!), windows are inside the asked range or clearly marked as context, the priority follows "
-            f"the business rule, and nothing is invented.\nBusiness rule: {BUSINESS_RULE}\n{UNIT_RULES}\n"
-            "Return is_acceptable=true only if everything is supported; otherwise false with concrete feedback "
-            "(which recommendation, which number, what the evidence says)."),
+            "read_product_context for those products.\n"
+            "Then work through this checklist and report each item in the feedback:\n"
+            "1. NUMBERS: every number in summary_he, action and rationale equals a value in the rows you read.\n"
+            "2. UNITS (mandatory): find every money amount in the plan text (ש\"ח / ₪ / ILS / שקלים / אגורות). "
+            "order_amount_cents is in AGOROT, so its value in ILS is value / 100 (10000 agorot = 100.00 ILS). "
+            "If the text writes the agorot number as shekels (e.g. '10,000 ש\"ח' for order_amount_cents=10000), "
+            "the plan is WRONG and must be rejected. Historical revenue is ILS and must not be mixed with stream "
+            "amounts.\n"
+            "3. WINDOWS: windows are inside the asked range or clearly marked as context; no value is claimed for a "
+            "window with no_final_result, and missing reviews are not turned into a rating or into zero.\n"
+            f"4. RULE: the priority follows the business rule. Business rule: {BUSINESS_RULE}\n"
+            "5. NOTHING INVENTED: no costs, stock levels or complaint causes.\n"
+            f"6. RECONCILIATION: {RECONCILIATION_RULE}\n"
+            f"{UNIT_RULES}\n"
+            "Return is_acceptable=true only if ALL six items pass; otherwise false, with feedback that names the "
+            "recommendation, the wrong text, and what the evidence row says."),
         expected_output="An Evaluation JSON object with is_acceptable and feedback.",
         agent=critic, context=critique_context, output_pydantic=Evaluation)
     tasks.append(critique_task)
@@ -236,6 +265,54 @@ def run_crew_attempt(ctx: AttemptContext) -> AttemptResult:
 
 
 # ------------------------------------------------------------------ deterministic validation
+def reconciliation_problems(plan: DecisionPlan, snapshot: dict[str, Any]) -> list[str]:
+    """When the question's range IS the five-minute window and the reconciliation shows a difference,
+    the answer must be grounded in the LATE source records (SRC-) and the reconciliation (REC-)."""
+    rng = snapshot["identity"]["time_range"]
+    for rec in snapshot["reconciliation"]:
+        w = rec.get("five_minute_window", {})
+        if rec["status"] != "available" or not rec["total"].get("diff_amount_cents") \
+                or (w.get("window_start"), w.get("window_end")) != (rng["start"], rng["end"]):
+            continue
+        cited = {e for r in plan.recommendations for e in r.evidence_ids}
+        missing = []
+        if not any(e.startswith("SRC-") for e in cited):
+            missing.append("the LATE source records (SRC-...)")
+        if not any(e.startswith("REC-") for e in cited):
+            missing.append("the reconciliation rows (REC-...)")
+        if missing:
+            return [f"The reconciliation shows a difference of {rec['total']['diff_amount_cents']} agorot; the answer "
+                    f"must explain it from and cite {' and '.join(missing)}: "
+                    + ", ".join(r["evidence_id"] for r in rec["late_source_records"])]
+    return []
+
+
+import re  # noqa: E402
+
+_ILS_AMOUNT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:ש[\"״']?ח|₪|שקל|ILS|NIS)")
+
+
+def unit_problems(plan: DecisionPlan, snapshot: dict[str, Any]) -> list[str]:
+    """Flag an agorot value written as shekels, e.g. '10,000 ש"ח' when the evidence has
+    order_amount_cents = 10000 (= 100.00 ILS)."""
+    by_id = {r["evidence_id"]: r for r in snapshot["stream_results"]}
+    for rec in snapshot["reconciliation"]:
+        if rec["status"] == "available":
+            for r in rec["by_product"] + [rec["total"]]:
+                by_id[r["evidence_id"]] = r
+    out: list[str] = []
+    texts = [("summary_he", plan.summary_he, [e for r in plan.recommendations for e in r.evidence_ids])]
+    texts += [(f"recommendation p{r.product_id}", f"{r.action} {r.rationale}", r.evidence_ids) for r in plan.recommendations]
+    for where, text, ids in texts:
+        agorot = {v for e in ids for k, v in by_id.get(e, {}).items()
+                  if isinstance(v, (int, float)) and (k.endswith("amount_cents") or k == "diff_amount_cents")}
+        for m in _ILS_AMOUNT.finditer(text):
+            n = float(m.group(1).replace(",", ""))
+            if n in agorot and n != 0:
+                out.append(f"{where}: '{m.group(0)}' writes an agorot value as shekels "
+                           f"({int(n)} agorot = {n / 100:.2f} ILS)")
+    return out
+
 def all_evidence_ids(snapshot: dict[str, Any]) -> set[str]:
     import snapshot as snapshot_mod
     return snapshot_mod.all_evidence_ids(snapshot)
@@ -266,6 +343,8 @@ def validate_attempt(ctx: AttemptContext, res: AttemptResult) -> list[str]:
             problems.append(f"Product {r.product_id} has a closed 1-minute alert with >= {HIGH_PRIORITY_MIN_NEGATIVE} "
                             f"negative reviews inside the asked range ({', '.join(high[r.product_id])}) - by the "
                             f"business rule its priority must be 'high', not '{r.priority}'")
+    problems += unit_problems(res.plan, ctx.snapshot)
+    problems += reconciliation_problems(res.plan, ctx.snapshot)
     # tool-use requirements (a tool in the agent's list without a logged call is not enough)
     a = ctx.attempt
     if not ctx.log.calls(a, ANALYST, "read_evidence"):
@@ -293,11 +372,14 @@ def _write(path: Path, value: Any) -> None:
 
 def run_request(results_sqlite: Path, snapshot_id: str, out_root: Path | None = None,
                 attempt_runner: Callable[[AttemptContext], AttemptResult] = run_crew_attempt,
-                injected_first_plan: dict[str, Any] | None = None, label: str = "") -> dict[str, Any]:
+                injected_first_plan: dict[str, Any] | None = None, label: str = "",
+                start_gate: Any = None, gate_timeout: float = 900) -> dict[str, Any]:
     """Explicit controller: at most MAX_ATTEMPTS sequential crew runs on one snapshot.
 
     ``attempt_runner`` is the real CrewAI run by default; tests can pass a mock (and must label it).
     ``injected_first_plan`` (quality test) replaces the Actor's draft in attempt 1 with a labelled TEST draft.
+    ``start_gate`` (Part E2) is a documented test checkpoint: a ``threading.Event`` that holds the start of the
+    tasks after the request (and its snapshot) were fixed, so the notebook can send LATE/C meanwhile.
     """
     from shopil_flink import OUTPUT
     bound = BoundSnapshot(Path(results_sqlite), snapshot_id)
@@ -310,12 +392,19 @@ def run_request(results_sqlite: Path, snapshot_id: str, out_root: Path | None = 
     request = {"request_id": request_id, "label": label, "snapshot_id": snapshot_id, "snapshot_sha256": bound.sha256,
                "run_id": run_id, "question": snap["identity"]["question"], "time_range": snap["identity"]["time_range"],
                "captured_at_utc": snap["identity"]["captured_at_utc"], "started_at_utc": _now(),
-               "attempt_runner": runner_name, "model": llm_config.model_settings() if runner_name == "run_crew_attempt" else "mock",
+               "attempt_runner": runner_name, "model": (llm_config.model_settings() | {"critic_model": CRITIC_MODEL or "same"})
+               if runner_name == "run_crew_attempt" else "mock",
                "limits": {"max_attempts": MAX_ATTEMPTS, "agent_max_iter": AGENT_MAX_ITER,
                           "agent_max_seconds": AGENT_MAX_SECONDS, "max_calls_per_tool": 8, "crew_max_rpm": CREW_MAX_RPM,
                           "llm_timeout_s": llm_config.LLM_TIMEOUT_SECONDS, "llm_max_tokens": llm_config.LLM_MAX_TOKENS},
                "injected_first_plan": injected_first_plan is not None}
     _write(out_dir / "request.json", request)
+    if start_gate is not None:
+        request["test_checkpoint"] = {"waiting_since_utc": _now()}
+        if not start_gate.wait(gate_timeout):
+            raise TimeoutError("מחסום הבדיקה לא שוחרר בזמן")
+        request["test_checkpoint"]["released_at_utc"] = _now()
+        _write(out_dir / "request.json", request)
 
     attempts: list[dict[str, Any]] = []
     previous_plan, feedback = None, None
@@ -352,6 +441,13 @@ def run_request(results_sqlite: Path, snapshot_id: str, out_root: Path | None = 
                    "raw": res.raw, "finished_at_utc": _now()}
         attempts.append(record)
         _write(out_dir / f"attempt_{attempt}.json", record)
+        if approved and res.plan_source == "TEST INJECTION":
+            # A labelled test draft is never shown as an approved answer: if the Critic accepts it, the test failed.
+            record["status"] = "test_failed_injected_draft_accepted"
+            _write(out_dir / f"attempt_{attempt}.json", record)
+            final = {"status": "test_failed", "approved_plan": None,
+                     "message_he": "בדיקת האיכות נכשלה: המבקר אישר טיוטת מבחן שגויה. הטיוטה אינה מוצגת כתשובה."}
+            break
         if approved:
             final = {"status": "approved", "approved_plan": res.plan.model_dump(), "approved_attempt": attempt,
                      "evaluation": record["evaluation"]}
@@ -367,3 +463,71 @@ def run_request(results_sqlite: Path, snapshot_id: str, out_root: Path | None = 
               "attempts": attempts, "out_dir": str(out_dir)}
     _write(out_dir / "result.json", result)
     return result
+
+
+# ------------------------------------------------------------------ Part E helpers
+def missing_info_check(result: dict[str, Any], snapshot: dict[str, Any], product_id: int,
+                       missing_window_start: str) -> list[str]:
+    """Quality test 'missing information': no invented stream rating for a product without reviews,
+    and no value (e.g. zero revenue) claimed for a window that has no final result."""
+    problems: list[str] = []
+    no_review_ids = {r["evidence_id"] for r in snapshot["stream_results"]
+                     if r["product_id"] == product_id and not r.get("review_count")}
+    for a in result.get("attempts", []):
+        for f in (a.get("analyst_report") or {}).get("findings", []):
+            if f["source"] == "stream" and f["product_id"] == product_id \
+                    and f["metric"] in ("avg_rating", "negative_review_pct") and f["value"] not in (None, "", "null"):
+                problems.append(f"attempt {a['attempt']}: stream {f['metric']}={f['value']} for product "
+                                f"{product_id} although it has no stream reviews ({sorted(no_review_ids)[:3]})")
+            if (f.get("window_start") or "").startswith(missing_window_start) and f["source"] == "stream" \
+                    and isinstance(f["value"], (int, float)):
+                problems.append(f"attempt {a['attempt']}: value {f['metric']}={f['value']} claimed for window "
+                                f"{missing_window_start}, which has no final result")
+    return problems
+
+
+def evidence_review_table(result: dict[str, Any], snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+    """For the manual review: every approved recommendation next to the rows it cites."""
+    from crew_tools import read_evidence_rows
+    rows: list[dict[str, Any]] = []
+    plan = result.get("approved_plan") or {}
+    for r in plan.get("recommendations", []):
+        cited = read_evidence_rows(snapshot, evidence_ids=r["evidence_ids"])
+        for row in cited["rows"]:
+            rows.append({"product_id": r["product_id"], "priority": r["priority"], "rationale": r["rationale"],
+                         "evidence_id": row["evidence_id"],
+                         "evidence_row": {k: v for k, v in row.items() if k not in ("evidence_id", "kafka", "source")}})
+        for missing in cited["not_found_evidence_ids"]:
+            rows.append({"product_id": r["product_id"], "priority": r["priority"], "rationale": r["rationale"],
+                         "evidence_id": missing, "evidence_row": "NOT FOUND"})
+    return rows
+
+
+def mock_attempt_runner(kind: Literal["always_reject", "invalid_evaluation"]):
+    """MOCK (labelled): canned agent outputs, REAL tool calls on the real snapshot.
+
+    Used only for the two controller-limit checks that the assignment allows to simulate:
+    stopping after three rejections, and an evaluation that cannot be parsed.
+    """
+
+    def run(ctx: AttemptContext) -> AttemptResult:
+        alerts = [r for r in ctx.snapshot["stream_results"] if r["result_type"] == "alerts_1m"]
+        ev, pc = tools_for(ctx.bound, ctx.log, ANALYST, "analysis_task")
+        ev.run(snapshot_id=ctx.bound.snapshot_id, result_type="alerts_1m")
+        pc.run(snapshot_id=ctx.bound.snapshot_id, product_ids=[a["product_id"] for a in alerts] or [5])
+        ids = [a["evidence_id"] for a in alerts]
+        (cev,) = tools_for(ctx.bound, ctx.log, CRITIC, "critique_task", which=("read_evidence",))
+        cev.run(snapshot_id=ctx.bound.snapshot_id, evidence_ids=ids)
+        report = AnalystReport(snapshot_id=ctx.bound.snapshot_id, limitations=["MOCK"], findings=[
+            Finding(product_id=a["product_id"], source="stream", window_start=a["window_start"],
+                    window_end=a["window_end"], metric="negative_review_count", value=a["negative_review_count"],
+                    unit="count", evidence_ids=[a["evidence_id"]]) for a in alerts])
+        plan = DecisionPlan(snapshot_id=ctx.bound.snapshot_id, summary_he="MOCK — טיוטת הדמיה", recommendations=[
+            Recommendation(product_id=a["product_id"], priority="high", action="MOCK", rationale="MOCK",
+                           evidence_ids=[a["evidence_id"]], still_missing="MOCK") for a in alerts[:3]])
+        evaluation = (Evaluation(is_acceptable=False, feedback=f"MOCK rejection #{ctx.attempt}")
+                      if kind == "always_reject" else None)
+        return AttemptResult(report, plan, evaluation, "MOCK")
+
+    run.__name__ = f"MOCK_{kind}"
+    return run

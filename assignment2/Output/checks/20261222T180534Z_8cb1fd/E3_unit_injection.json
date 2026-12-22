@@ -1,0 +1,14 @@
+{
+  "request_id": "S1-20261222T180703Z-9c1db0__20261222T183617Z_99770e",
+  "label": "TEST INJECTION",
+  "final_status": "approved",
+  "attempts": 2,
+  "same_snapshot": true,
+  "attempt1_plan_source": "TEST INJECTION",
+  "attempt1_critic_rejected": true,
+  "attempt1_python_unit_check": [
+    "summary_he: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)",
+    "recommendation p5: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)"
+  ],
+  "fixed_by_real_actor": true
+}

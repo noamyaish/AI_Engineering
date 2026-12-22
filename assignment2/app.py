@@ -236,12 +236,32 @@ def show(choice: str, result_path: str | None = None):
             _limitations_html(snap, result), attempts, calls, drafts)
 
 
+def request_choices(choice: str) -> list[tuple[str, str]]:
+    """Saved agent requests for the chosen snapshot, newest first (label · status · start time)."""
+    if not choice:
+        return []
+    db, sid = choice.split("|", 1)
+    bound = BoundSnapshot(Path(db), sid)
+    out = []
+    for path in saved_results(bound.load()["identity"]["run_id"], sid):
+        r = json.loads(path.read_text(encoding="utf-8"))
+        out.append((f"{r.get('label') or 'request'} · {r['status']} · {r['attempt_count']} attempts · "
+                    f"{r['started_at_utc'][11:19]} UTC", str(path)))
+    return out
+
+
+def refresh_requests(choice: str, select: str | None = None):
+    opts = request_choices(choice)
+    value = select if select else (opts[0][1] if opts else None)
+    return gr.update(choices=opts, value=value)
+
+
 def run_team(choice: str):
     if not choice:
-        return show(choice)
+        return gr.update()
     db, sid = choice.split("|", 1)
     result = shopil_crew.run_request(Path(db), sid, label="gradio")
-    return show(choice, str(Path(result["out_dir"]) / "result.json"))
+    return refresh_requests(choice, str(Path(result["out_dir"]) / "result.json"))
 
 
 def build_app() -> gr.Blocks:
@@ -253,6 +273,7 @@ def build_app() -> gr.Blocks:
             pick = gr.Dropdown(choices=choices, value=choices[-1][1] if choices else None,
                                label="צילום ראיות (שאלה)", scale=4)
             run_btn = gr.Button("הפעלת צוות CrewAI על הצילום", variant="primary", scale=1)
+        req = gr.Dropdown(choices=[], label="בקשה שמורה לצוות על הצילום הזה (החדשה ביותר למעלה)")
         header = gr.HTML()
         with gr.Tabs():
             with gr.Tab("תצוגת מנהל"):
@@ -281,9 +302,10 @@ def build_app() -> gr.Blocks:
                 gr.Markdown("### טיוטות, משוב ודוחות האנליסט")
                 drafts = gr.JSON()
         outputs = [header, answer, m1, m5, chart, alerts, top2, missing, recon, limits, attempts, calls, drafts]
-        pick.change(show, inputs=pick, outputs=outputs)
-        run_btn.click(run_team, inputs=pick, outputs=outputs)
-        demo.load(show, inputs=pick, outputs=outputs)
+        pick.change(refresh_requests, inputs=pick, outputs=req).then(show, inputs=[pick, req], outputs=outputs)
+        req.change(show, inputs=[pick, req], outputs=outputs)
+        run_btn.click(run_team, inputs=pick, outputs=req).then(show, inputs=[pick, req], outputs=outputs)
+        demo.load(refresh_requests, inputs=pick, outputs=req).then(show, inputs=[pick, req], outputs=outputs)
     return demo
 
 

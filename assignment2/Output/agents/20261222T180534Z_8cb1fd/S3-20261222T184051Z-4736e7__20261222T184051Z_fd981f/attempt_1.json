@@ -1,0 +1,148 @@
+{
+  "attempt": 1,
+  "snapshot_id": "S3-20261222T184051Z-4736e7",
+  "started_at_utc": "2026-12-22T18:40:51.374467+00:00",
+  "status": "rejected",
+  "plan_source": "actor",
+  "analyst_report": {
+    "snapshot_id": "S3-20261222T184051Z-4736e7",
+    "findings": [],
+    "limitations": [
+      "No tools were called"
+    ]
+  },
+  "decision_plan": {
+    "snapshot_id": "S3-20261222T184051Z-4736e7",
+    "summary_he": "על פי חלונות הזרם שנבדקו עבור מוצר 6, לא היו ביקורות כלל (ספירת ביקורות אפס, ממוצע דירוג אינו מוגדר נסמן כ-null, ואין ביקורות שליליות). לגבי ההכנסות בחלון 10:05–10:06, לא קיימת תוצאה סופית (סטטוס no_final_result בחלון 10:05-10:06, ואין נתוני הכנסות ספציפיים דקה זו).",
+    "recommendations": [
+      {
+        "product_id": 6,
+        "priority": "follow_up",
+        "action": "יש לבדוק את סטטוס עיבוד הנתונים בחלון הדקה 10:05–10:06 עבור מוצר 6 כדי לוודא אם יופיעו בהמשך נתוני הזמנות או הכנסות סופיות.",
+        "rationale": "בחלונות 10:00–10:01, 10:01–10:02 ו-10:02–10:03 היו סכומי הזמנות בזרם של 10000, 3000 ו-7000 אגורות בהתאמה, אך בחלון הדקה 10:05–10:06 התוצאה היא no_final_result ולכן אין הכנסות זמינות לחלון זה.",
+        "evidence_ids": [
+          "AVL-metrics_1m-20260115T1005-1006-p6",
+          "RES-metrics_1m-20260115T1000-1001-p6"
+        ],
+        "still_missing": "נתונים סופיים או תוצאת זרם מעודכנת לחלון הדקה 10:05–10:06 שלא הגיעו עקב סטטוס no_final_result."
+      }
+    ]
+  },
+  "evaluation": {
+    "is_acceptable": false,
+    "feedback": "The proposal cites RES-metrics_1m-20260115T1000-1001-p6, but in the rationale it refers to multiple windows (10:00–10:01, 10:01–10:02, and 10:02–10:03) with order amounts 10000, 3000, and 7000 agorot, but those additional evidence IDs were not cited or do not exist in the snapshot (as verified by checking the rows). Also, the plan mentions order amounts as 10000, 3000, and 7000 agorot (which is correct in units, but refers to un-cited windows).",
+    "snapshot_id": "S3-20261222T184051Z-4736e7",
+    "attempt": 1,
+    "checked_evidence_ids": [
+      "AVL-metrics_1m-20260115T1005-1006-p6",
+      "RES-metrics_1m-20260115T1000-1001-p6"
+    ]
+  },
+  "python_checks": {
+    "passed": false,
+    "problems": [
+      "Analyst did not call read_evidence",
+      "Analyst did not call read_product_context"
+    ]
+  },
+  "tool_calls": [
+    {
+      "at_utc": "2026-12-22T18:41:01.566090+00:00",
+      "attempt": 1,
+      "agent": "Action Proposer (Actor)",
+      "task": "decision_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S3-20261222T184051Z-4736e7",
+        "result_type": "all",
+        "product_id": 6,
+        "evidence_ids": []
+      },
+      "bound_snapshot_id": "S3-20261222T184051Z-4736e7",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "RES-metrics_1m-20260115T1000-1001-p6",
+        "RES-metrics_1m-20260115T1001-1002-p6",
+        "RES-metrics_1m-20260115T1002-1003-p6",
+        "AVL-metrics_1m-20260115T1003-1004-p6",
+        "AVL-metrics_1m-20260115T1004-1005-p6",
+        "AVL-metrics_1m-20260115T1005-1006-p6",
+        "RES-metrics_5m-20260115T1000-1005-p6",
+        "AVL-metrics_5m-20260115T1005-1010-p6",
+        "RES-top2_1m-20260115T1000-1001-p6",
+        "RES-top2_1m-20260115T1001-1002-p6",
+        "RES-top2_1m-20260115T1002-1003-p6",
+        "REC-20260115T1000-1005-p6",
+        "REC-20260115T1000-1005-total",
+        "DOC-B-closure-before-LATE"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:41:20.796114+00:00",
+      "attempt": 1,
+      "agent": "Critic",
+      "task": "critique_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S3-20261222T184051Z-4736e7",
+        "result_type": "all",
+        "product_id": 6,
+        "evidence_ids": [
+          "AVL-metrics_1m-20260115T1005-1006-p6",
+          "RES-metrics_1m-20260115T1000-1001-p6"
+        ]
+      },
+      "bound_snapshot_id": "S3-20261222T184051Z-4736e7",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "AVL-metrics_1m-20260115T1005-1006-p6",
+        "RES-metrics_1m-20260115T1000-1001-p6"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:41:27.562568+00:00",
+      "attempt": 1,
+      "agent": "Critic",
+      "task": "critique_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S3-20261222T184051Z-4736e7",
+        "result_type": "all",
+        "product_id": 6,
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T10:01-1002-p6",
+          "RES-metrics_1m-20260115T10:02-1003-p6"
+        ]
+      },
+      "bound_snapshot_id": "S3-20261222T184051Z-4736e7",
+      "status": "ok",
+      "returned_evidence_ids": []
+    }
+  ],
+  "raw": {
+    "tasks_output": [
+      {
+        "agent": "Data Analyst",
+        "raw": "{\"snapshot_id\":\"S3-20261222T184051Z-4736e7\",\"findings\":[],\"limitations\":[\"No tools were called\"]}"
+      },
+      {
+        "agent": "Action Proposer (Actor)",
+        "raw": "{\"snapshot_id\":\"S3-20261222T184051Z-4736e7\",\"summary_he\":\"על פי חלונות הזרם שנבדקו עבור מוצר 6, לא היו ביקורות כלל (ספירת ביקורות אפס, ממוצע דירוג אינו מוגדר נסמן כ-null, ואין ביקורות שליליות). לגבי ההכנסות בחלון 10:05–10:06, לא קיימת תוצאה סופית (סטטוס no_final_result בחלון 10:05-10:06, ואין נתוני הכנסות ספציפיים דקה זו).\",\"recommendations\":[{\"product_id\":6,\"priority\":\"follow_up\",\"action\":\"יש לבדוק את סטטוס עיבוד הנתונים בחלון הדקה 10:05–10:06 עבור מוצר 6 כדי לוודא אם יופיעו בהמשך נתוני הזמנות או הכנסות סופיות.\",\"rationale\":\"בחלונות 10:00–10:01, 10:01–10:02 ו-10:02–10:03 היו סכומי הזמנות בזרם של 10000, 3000 ו-7000 אגורות בהתאמה, אך בחלון הדקה 10:05–10:06 התוצאה היא no_final_result ולכן אין הכנסות זמינות לחלון זה.\",\"evidence_ids\":[\"AVL-metrics_1m-20260115T1005-1006-p6\",\"RES-metrics_1m-20260115T1000-1001-p6\"],\"still_missing\":\"נתונים סופיים או תוצאת זרם מעודכנת לחלון הדקה 10:05–10:06 שלא הגיעו עקב סטטוס no_final_result.\"}]}"
+      },
+      {
+        "agent": "Critic",
+        "raw": "{\n  \"is_acceptable\": false,\n  \"feedback\": \"The proposal cites RES-metrics_1m-20260115T1000-1001-p6, but in the rationale it refers to multiple windows (10:00–10:01, 10:01–10:02, and 10:02–10:03) with order amounts 10000, 3000, and 7000 agorot, but those additional evidence IDs were not cited or do not exist in the snapshot (as verified by checking the rows). Also, the plan mentions order amounts as 10000, 3000, and 7000 agorot (which is correct in units, but refers to un-cited windows).\"\n}"
+      }
+    ],
+    "token_usage": {
+      "total_tokens": 94986,
+      "prompt_tokens": 89445,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 5541,
+      "reasoning_tokens": 0,
+      "cache_creation_tokens": 0,
+      "successful_requests": 24
+    }
+  },
+  "finished_at_utc": "2026-12-22T18:41:29.072700+00:00"
+}

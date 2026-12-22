@@ -30,7 +30,7 @@ GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/opena
 # Hard limits for one model call (separate from the 3-attempt Critic loop).
 LLM_TIMEOUT_SECONDS = float(os.environ.get("SHOPIL_LLM_TIMEOUT", "120"))
 LLM_MAX_TOKENS = int(os.environ.get("SHOPIL_LLM_MAX_TOKENS", "4000"))
-LLM_HTTP_RETRIES = int(os.environ.get("SHOPIL_LLM_HTTP_RETRIES", "4"))  # transient 429/503 only
+LLM_HTTP_RETRIES = int(os.environ.get("SHOPIL_LLM_HTTP_RETRIES", "8"))  # transient 429/503 only
 
 
 def load_env() -> Path | None:
@@ -61,7 +61,7 @@ def model_settings() -> dict[str, Any]:
     )
 
 
-def build_llm(temperature: float = 0.0, native_gemini: bool = True) -> LLM:
+def build_llm(temperature: float = 0.0, native_gemini: bool = True, model: str | None = None) -> LLM:
     """A crewai.LLM for the configured key.
 
     OpenAI key -> OpenAI API. Gemini key -> CrewAI's native Gemini provider (google-genai) by default.
@@ -71,6 +71,8 @@ def build_llm(temperature: float = 0.0, native_gemini: bool = True) -> LLM:
     keeps the raw parts. ``native_gemini=False`` restores the assignment-1 route (fine without tools).
     """
     settings = model_settings()
+    if model:
+        settings["model"] = model
     if settings["base_url"] and native_gemini:
         return LLM(
             model="gemini/" + settings["model"],
@@ -80,7 +82,7 @@ def build_llm(temperature: float = 0.0, native_gemini: bool = True) -> LLM:
             client_params={"http_options": {
                 "timeout": int(LLM_TIMEOUT_SECONDS * 1000),
                 # bounded transport retry for transient overload only (not for bad output)
-                "retry_options": {"attempts": LLM_HTTP_RETRIES, "initial_delay": 2.0, "max_delay": 20.0,
+                "retry_options": {"attempts": LLM_HTTP_RETRIES, "initial_delay": 5.0, "max_delay": 60.0,
                                   "http_status_codes": [429, 503]},
             }},
         )

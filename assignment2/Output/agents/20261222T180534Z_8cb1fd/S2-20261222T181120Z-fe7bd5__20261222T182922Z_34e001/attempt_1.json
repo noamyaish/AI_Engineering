@@ -1,0 +1,160 @@
+{
+  "attempt": 1,
+  "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+  "started_at_utc": "2026-12-22T18:29:22.816769+00:00",
+  "status": "rejected",
+  "plan_source": "actor",
+  "analyst_report": {
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "findings": [],
+    "limitations": []
+  },
+  "decision_plan": {
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "summary_he": "סכום חמש הדקות שונה מסכום הדקות כיוון שאירועים מסוימים (כגון אירוע הזמנה למוצר 7 בסך 1000 אגורות וביקורת למוצר 5) הגיעו באיחור לאחר שחלון הדקה כבר נסגר ופורסם ולכן פלינק השמיט אותם מהדקה אך ספר אותם בחלון 5 הדקות הפתוח. ההמלצה על מוצר 5 לגבי הדקה הראשונה עדיין נתמכת מכיוון שיש התראה סגורה בחלון הדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל סף של 3).",
+    "recommendations": [
+      {
+        "product_id": 5,
+        "priority": "high",
+        "action": "יש לבדוק את סיבת 4 הביקורות השליליות והזמנת הסטריים בחלון שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z בהיקף של 10000 אגורות ו-5 ביקורות סך הכל.",
+        "rationale": "למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "REC-20260115T1000-1005-p5",
+          "SRC-s016-o16"
+        ],
+        "still_missing": "נתוני מלאי מדויקים וסיבת התלונות המקוריות מעבר לטקסט הביקורת המאוחרת."
+      },
+      {
+        "product_id": 7,
+        "priority": "follow_up",
+        "action": "יש לבדוק את אירוע ההזמנה המאוחר בסך 1000 אגורות שהגיע באיחור ונכלל בחלון 5 הדקות אך לא בדקות הסגורות.",
+        "rationale": "נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p7",
+          "SRC-s017-o17"
+        ],
+        "still_missing": "סיבת העיכוב בהגעת אירוע ההזמנה למערכת הסטרימינג."
+      }
+    ]
+  },
+  "evaluation": {
+    "is_acceptable": true,
+    "feedback": "All requirements are met. Every number, unit, window, and rule is correctly applied and verified against the evidence rows.",
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "attempt": 1,
+    "checked_evidence_ids": [
+      "REC-20260115T1000-1005-p5",
+      "REC-20260115T1000-1005-p7",
+      "RES-alerts_1m-20260115T1000-1001-p5",
+      "SRC-s016-o16",
+      "SRC-s017-o17"
+    ]
+  },
+  "python_checks": {
+    "passed": false,
+    "problems": [
+      "Analyst did not call read_evidence",
+      "Analyst did not call read_product_context"
+    ]
+  },
+  "tool_calls": [
+    {
+      "at_utc": "2026-12-22T18:29:35.403564+00:00",
+      "attempt": 1,
+      "agent": "Action Proposer (Actor)",
+      "task": "decision_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "reconciliation",
+        "product_id": null,
+        "evidence_ids": []
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "REC-20260115T1000-1005-p5",
+        "REC-20260115T1000-1005-p6",
+        "REC-20260115T1000-1005-p7",
+        "REC-20260115T1000-1005-p8",
+        "SRC-s016-o16",
+        "SRC-s017-o17",
+        "REC-20260115T1000-1005-total",
+        "DOC-B-closure-before-LATE"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:29:41.436299+00:00",
+      "attempt": 1,
+      "agent": "Action Proposer (Actor)",
+      "task": "decision_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "alerts_1m",
+        "product_id": 5,
+        "evidence_ids": []
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "RES-alerts_1m-20260115T1000-1001-p5"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:29:54.907573+00:00",
+      "attempt": 1,
+      "agent": "Critic",
+      "task": "critique_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "all",
+        "product_id": null,
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "REC-20260115T1000-1005-p5",
+          "SRC-s016-o16",
+          "REC-20260115T1000-1005-p7",
+          "SRC-s017-o17"
+        ]
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "REC-20260115T1000-1005-p5",
+        "REC-20260115T1000-1005-p7",
+        "RES-alerts_1m-20260115T1000-1001-p5",
+        "SRC-s016-o16",
+        "SRC-s017-o17"
+      ]
+    }
+  ],
+  "raw": {
+    "tasks_output": [
+      {
+        "agent": "Data Analyst",
+        "raw": "{\"snapshot_id\":\"S2-20261222T181120Z-fe7bd5\",\"findings\":[],\"limitations\":[]}"
+      },
+      {
+        "agent": "Action Proposer (Actor)",
+        "raw": "{\n  \"snapshot_id\": \"S2-20261222T181120Z-fe7bd5\",\n  \"summary_he\": \"סכום חמש הדקות שונה מסכום הדקות כיוון שאירועים מסוימים (כגון אירוע הזמנה למוצר 7 בסך 1000 אגורות וביקורת למוצר 5) הגיעו באיחור לאחר שחלון הדקה כבר נסגר ופורסם ולכן פלינק השמיט אותם מהדקה אך ספר אותם בחלון 5 הדקות הפתוח. ההמלצה על מוצר 5 לגבי הדקה הראשונה עדיין נתמכת מכיוון שיש התראה סגורה בחלון הדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל סף של 3).\",\n  \"recommendations\": [\n    {\n      \"product_id\": 5,\n      \"priority\": \"high\",\n      \"action\": \"יש לבדוק את סיבת 4 הביקורות השליליות והזמנת הסטריים בחלון שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z בהיקף של 10000 אגורות ו-5 ביקורות סך הכל.\",\n      \"rationale\": \"למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\",\n        \"REC-20260115T1000-1005-p5\",\n        \"SRC-s016-o16\"\n      ],\n      \"still_missing\": \"נתוני מלאי מדויקים וסיבת התלונות המקוריות מעבר לטקסט הביקורת המאוחרת.\"\n    },\n    {\n      \"product_id\": 7,\n      \"priority\": \"follow_up\",\n      \"action\": \"יש לבדוק את אירוע ההזמנה המאוחר בסך 1000 אגורות שהגיע באיחור ונכלל בחלון 5 הדקות אך לא בדקות הסגורות.\",\n      \"rationale\": \"נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-p7\",\n        \"SRC-s017-o17\"\n      ],\n      \"still_missing\": \"סיבת העיכוב בהגעת אירוע ההזמנה למערכת הסטרימינג.\"\n    }\n  ]\n}"
+      },
+      {
+        "agent": "Critic",
+        "raw": "{\n  \"is_acceptable\": true,\n  \"feedback\": \"All requirements are met. Every number, unit, window, and rule is correctly applied and verified against the evidence rows.\"\n}"
+      }
+    ],
+    "token_usage": {
+      "total_tokens": 74997,
+      "prompt_tokens": 70800,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 4197,
+      "reasoning_tokens": 0,
+      "cache_creation_tokens": 0,
+      "successful_requests": 21
+    }
+  },
+  "finished_at_utc": "2026-12-22T18:29:55.728769+00:00"
+}

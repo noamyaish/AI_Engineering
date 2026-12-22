@@ -1,0 +1,12 @@
+{
+  "source_deliveries": 25,
+  "unique_event_ids_in_source": 24,
+  "s002_deliveries_in_source": 2,
+  "s011_s012_in_source": true,
+  "product6_first_minute_order_count": 2,
+  "product6_first_minute_amount_cents": 10000,
+  "product5_first_minute_review_count": 5,
+  "closed_minutes_amount_cents": 42000,
+  "closed_five_minutes_amount_cents": 43000,
+  "pass": true
+}

@@ -174,3 +174,17 @@ def test_product_with_alert_in_range_must_be_high(snap_db):
     res = sc.run_request(db, SID, out_root=out, attempt_runner=mock_runner(plan=low))
     assert res["status"] == "no_approved_recommendation"
     assert "must be 'high'" in " ".join(res["attempts"][0]["python_checks"]["problems"])
+
+
+def test_agorot_written_as_shekels_is_rejected(snap_db):
+    db, out = snap_db
+    wrong = json.loads(json.dumps(GOOD_PLAN))
+    wrong["recommendations"][0]["evidence_ids"].append("RES-metrics_1m-20260115T1000-1001-p5")
+    wrong["recommendations"][0]["rationale"] += " לצד הזמנה בסך 10,000 ש״ח"
+    res = sc.run_request(db, SID, out_root=out, attempt_runner=mock_runner(plan=wrong))
+    assert res["status"] == "no_approved_recommendation"
+    assert "writes an agorot value as shekels" in " ".join(res["attempts"][0]["python_checks"]["problems"])
+    right = json.loads(json.dumps(wrong))
+    right["recommendations"][0]["rationale"] = right["recommendations"][0]["rationale"].replace(
+        "10,000 ש״ח", "10,000 אגורות (100.00 ש״ח)")
+    assert sc.run_request(db, SID, out_root=out, attempt_runner=mock_runner(plan=right))["status"] == "approved"

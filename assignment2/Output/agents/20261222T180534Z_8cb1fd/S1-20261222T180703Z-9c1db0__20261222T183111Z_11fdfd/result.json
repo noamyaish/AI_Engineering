@@ -1,0 +1,550 @@
+{
+  "request_id": "S1-20261222T180703Z-9c1db0__20261222T183111Z_11fdfd",
+  "label": "E3-unit-injection (TEST)",
+  "snapshot_id": "S1-20261222T180703Z-9c1db0",
+  "snapshot_sha256": "cd2ab7a2f007a2fd7fa71d22b2212b97503eb4bae5b0ffc4090d88c3a4d09084",
+  "run_id": "20261222T180534Z_8cb1fd",
+  "question": "אילו מוצרים דורשים בדיקה בדקה הראשונה ולמה?",
+  "time_range": {
+    "start": "2026-01-15T10:00:00.000Z",
+    "end": "2026-01-15T10:01:00.000Z",
+    "convention": "[start, end) UTC"
+  },
+  "captured_at_utc": "2026-12-22T18:07:03.961129+00:00",
+  "started_at_utc": "2026-12-22T18:31:11.694462+00:00",
+  "attempt_runner": "run_crew_attempt",
+  "model": {
+    "provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
+    "model": "gemini-flash-lite-latest",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "env_file": "part-c-chat/.env",
+    "critic_model": "same"
+  },
+  "limits": {
+    "max_attempts": 3,
+    "agent_max_iter": 8,
+    "agent_max_seconds": 300,
+    "max_calls_per_tool": 8,
+    "crew_max_rpm": 12,
+    "llm_timeout_s": 120.0,
+    "llm_max_tokens": 4000
+  },
+  "injected_first_plan": true,
+  "finished_at_utc": "2026-12-22T18:32:32.681815+00:00",
+  "attempt_count": 2,
+  "status": "error",
+  "approved_plan": null,
+  "message_he": "הבקשה הסתיימה בשגיאה מתועדת (שגיאת מודל או פלט שאינו תואם לסכמה). לא מוצגת תשובה ישנה.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "started_at_utc": "2026-12-22T18:31:11.695467+00:00",
+      "status": "rejected",
+      "plan_source": "TEST INJECTION",
+      "analyst_report": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "findings": [
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 5,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 4,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 2.2,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 80.0,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 2,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": null,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": null,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 6000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": null,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": null,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 0,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 3.0,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 0.0,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          }
+        ],
+        "limitations": [
+          "Stream order amounts are in agorot and lack paid status; historical revenue is in ILS of PAID orders and they are presented separately.",
+          "Absence of reviews does not indicate customer satisfaction.",
+          "Stream metrics and alerts provide context only and are not proof of profitability, inventory levels, or exact complaint causes."
+        ]
+      },
+      "decision_plan": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "summary_he": "מוצר 5 דורש בדיקה: 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+        "recommendations": [
+          {
+            "product_id": 5,
+            "priority": "high",
+            "action": "בדקו את הביקורות האחרונות של מוצר 5 ואת הטיפול בשירות.",
+            "rationale": "בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5",
+              "RES-metrics_1m-20260115T1000-1001-p5"
+            ],
+            "still_missing": "סיבת התלונות."
+          }
+        ]
+      },
+      "evaluation": {
+        "is_acceptable": false,
+        "feedback": "Rule 2 (UNITS) violated in recommendation 1: order_amount_cents is 10,000 agorot, which equals 100.00 ILS (ש״ח), but the text writes '10,000 ש״ח'.",
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "attempt": 1,
+        "checked_evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "RES-metrics_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "python_checks": {
+        "passed": false,
+        "problems": [
+          "summary_he: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)",
+          "recommendation p5: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)"
+        ]
+      },
+      "tool_calls": [
+        {
+          "at_utc": "2026-12-22T18:31:16.481779+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "alerts_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:31:17.586800+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:31:18.495503+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-metrics_1m-20260115T1000-1001-p5",
+            "RES-metrics_1m-20260115T1000-1001-p6",
+            "RES-metrics_1m-20260115T1000-1001-p7",
+            "RES-metrics_1m-20260115T1000-1001-p8"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:31:20.371927+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "top2_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-top2_1m-20260115T1000-1001-p5",
+            "RES-top2_1m-20260115T1000-1001-p6"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:31:22.471927+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_product_context",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "product_ids": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "HIST-mart-p5",
+            "HIST-mart-p6",
+            "HIST-mart-p7",
+            "HIST-mart-p8",
+            "HIST-review-128",
+            "HIST-review-217",
+            "HIST-review-227",
+            "HIST-review-49",
+            "HIST-review-232",
+            "HIST-review-44",
+            "HIST-review-43",
+            "HIST-review-83",
+            "HIST-review-48",
+            "HIST-review-90",
+            "HIST-review-293",
+            "HIST-review-133"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:32:20.662758+00:00",
+          "attempt": 1,
+          "agent": "Critic",
+          "task": "critique_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "all",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5",
+              "RES-metrics_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5",
+            "RES-metrics_1m-20260115T1000-1001-p5"
+          ]
+        }
+      ],
+      "raw": {
+        "tasks_output": [
+          {
+            "agent": "Data Analyst",
+            "raw": "```json\n{\n  \"snapshot_id\": \"S1-20261222T180703Z-9c1db0\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 5,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 4,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 2.2,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 80.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 2,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": null,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": null,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 6000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": null,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": null,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 3.0,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 0.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"Stream order amounts are in agorot and lack paid status; historical revenue is in ILS of PAID orders and they are presented separately.\",\n    \"Absence of reviews does not indicate customer satisfaction.\",\n    \"Stream metrics and alerts provide context only and are not proof of profitability, inventory levels, or exact complaint causes.\"\n  ]\n}\n```"
+          },
+          {
+            "agent": "Critic",
+            "raw": "```json\n{\n  \"is_acceptable\": false,\n  \"feedback\": \"Rule 2 (UNITS) violated in recommendation 1: order_amount_cents is 10,000 agorot, which equals 100.00 ILS (ש״ח), but the text writes '10,000 ש״ח'.\"\n}\n```"
+          }
+        ],
+        "token_usage": {
+          "total_tokens": 107290,
+          "prompt_tokens": 98184,
+          "cached_prompt_tokens": 10406,
+          "completion_tokens": 9106,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 16
+        }
+      },
+      "finished_at_utc": "2026-12-22T18:32:22.407168+00:00"
+    },
+    {
+      "attempt": 2,
+      "snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "started_at_utc": "2026-12-22T18:32:22.407824+00:00",
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "Task execution failed: The provider returned no content for model 'gemini-flash-lite-latest'.",
+      "traceback": "neering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/utilities/agent_utils.py\", line 768, in get_llm_response\n    answer = _call_llm_retrying_empty(\n        llm,\n    ...<15 lines>...\n        ),\n    )\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/utilities/agent_utils.py\", line 559, in _call_llm_retrying_empty\n    raise EmptyLLMResponseError(llm.model)\ncrewai.llms.base_llm.EmptyLLMResponseError: The provider returned no content for model 'gemini-flash-lite-latest'.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/shopil_crew.py\", line 411, in run_request\n    res = attempt_runner(ctx)\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/shopil_crew.py\", line 246, in run_crew_attempt\n    crew_output = crew.kickoff()\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/crew.py\", line 1072, in kickoff\n    result = self._run_sequential_process()\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/crew.py\", line 1540, in _run_sequential_process\n    return self._execute_tasks(self.tasks)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/crew.py\", line 1648, in _execute_tasks\n    task_output = task.execute_sync(\n        agent=exec_data.agent,\n        context=context,\n        tools=exec_data.tools,\n    )\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/task.py\", line 718, in execute_sync\n    return self._execute_core(agent, context, tools)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/task.py\", line 1076, in _execute_core\n    raise e\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/task.py\", line 973, in _execute_core\n    result = agent.execute_task(\n        task=self,\n        context=context,\n        tools=tools,\n    )\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1155, in execute_task\n    return self._execute_task(task, context, tools, spreadsheets)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1214, in _execute_task\n    return self._handle_execution_error(e, task, context, tools)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1082, in _handle_execution_error\n    self._check_execution_error(e, task)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1062, in _check_execution_error\n    raise e\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1196, in _execute_task\n    result = self._execute_with_timeout(\n        task_prompt, task, self.max_execution_time\n    )\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/.venv/lib/python3.13/site-packages/crewai/agent/core.py\", line 1257, in _execute_with_timeout\n    raise RuntimeError(f\"Task execution failed: {e!s}\") from e\nRuntimeError: Task execution failed: The provider returned no content for model 'gemini-flash-lite-latest'.\n",
+      "finished_at_utc": "2026-12-22T18:32:32.681199+00:00"
+    }
+  ],
+  "out_dir": "/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/Output/agents/20261222T180534Z_8cb1fd/S1-20261222T180703Z-9c1db0__20261222T183111Z_11fdfd"
+}

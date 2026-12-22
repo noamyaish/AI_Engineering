@@ -1,0 +1,37 @@
+{
+  "request_id": "S1-20261222T180703Z-9c1db0__20261222T180709Z_456623",
+  "label": "E2-S1-while-stream-advances",
+  "snapshot_id": "S1-20261222T180703Z-9c1db0",
+  "snapshot_sha256": "cd2ab7a2f007a2fd7fa71d22b2212b97503eb4bae5b0ffc4090d88c3a4d09084",
+  "run_id": "20261222T180534Z_8cb1fd",
+  "question": "אילו מוצרים דורשים בדיקה בדקה הראשונה ולמה?",
+  "time_range": {
+    "start": "2026-01-15T10:00:00.000Z",
+    "end": "2026-01-15T10:01:00.000Z",
+    "convention": "[start, end) UTC"
+  },
+  "captured_at_utc": "2026-12-22T18:07:03.961129+00:00",
+  "started_at_utc": "2026-12-22T18:07:09.889606+00:00",
+  "attempt_runner": "run_crew_attempt",
+  "model": {
+    "provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
+    "model": "gemini-flash-lite-latest",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "env_file": "part-c-chat/.env",
+    "critic_model": "same"
+  },
+  "limits": {
+    "max_attempts": 3,
+    "agent_max_iter": 8,
+    "agent_max_seconds": 300,
+    "max_calls_per_tool": 8,
+    "crew_max_rpm": 12,
+    "llm_timeout_s": 120.0,
+    "llm_max_tokens": 4000
+  },
+  "injected_first_plan": false,
+  "test_checkpoint": {
+    "waiting_since_utc": "2026-12-22T18:07:09.891371+00:00",
+    "released_at_utc": "2026-12-22T18:08:07.067068+00:00"
+  }
+}

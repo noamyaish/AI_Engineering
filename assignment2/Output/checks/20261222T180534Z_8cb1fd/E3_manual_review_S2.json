@@ -1,0 +1,103 @@
+{
+  "request_id": "S2-20261222T181120Z-fe7bd5__20261222T182922Z_34e001",
+  "rows": [
+    {
+      "product_id": 5,
+      "priority": "high",
+      "rationale": "למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.",
+      "evidence_id": "RES-alerts_1m-20260115T1000-1001-p5",
+      "evidence_row": {
+        "availability": "final",
+        "result_type": "alerts_1m",
+        "product_id": 5,
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "window_size_seconds": 60,
+        "order_count": 1,
+        "order_amount_cents": 10000,
+        "review_count": 5,
+        "negative_review_count": 4,
+        "avg_rating": 2.2,
+        "negative_review_pct": 80.0,
+        "alert_type": "negative_reviews",
+        "negative_review_threshold": 3
+      }
+    },
+    {
+      "product_id": 5,
+      "priority": "high",
+      "rationale": "למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.",
+      "evidence_id": "REC-20260115T1000-1005-p5",
+      "evidence_row": {
+        "product_id": 5,
+        "closed_minutes_amount_cents": 11000,
+        "five_minute_amount_cents": 11000,
+        "diff_amount_cents": 0,
+        "closed_minutes_order_count": 2,
+        "five_minute_order_count": 2,
+        "closed_minutes_review_count": 6,
+        "five_minute_review_count": 7,
+        "closed_minute_rows": 2,
+        "unit": "agorot"
+      }
+    },
+    {
+      "product_id": 5,
+      "priority": "high",
+      "rationale": "למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.",
+      "evidence_id": "SRC-s016-o16",
+      "evidence_row": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_events",
+        "partition": 0,
+        "kafka_offset": 16,
+        "event_id": "s016",
+        "kind": "review",
+        "event_time": "2026-01-15T10:00:30.000Z",
+        "product_id": 5,
+        "amount_cents": null,
+        "rating": 1,
+        "text": "ביקורת שלילית באיחור",
+        "consumed_at_utc": "2026-12-22T18:08:48.721511+00:00",
+        "unit_amount": "agorot"
+      }
+    },
+    {
+      "product_id": 7,
+      "priority": "follow_up",
+      "rationale": "נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.",
+      "evidence_id": "REC-20260115T1000-1005-p7",
+      "evidence_row": {
+        "product_id": 7,
+        "closed_minutes_amount_cents": 11000,
+        "five_minute_amount_cents": 12000,
+        "diff_amount_cents": 1000,
+        "closed_minutes_order_count": 4,
+        "five_minute_order_count": 5,
+        "closed_minutes_review_count": 1,
+        "five_minute_review_count": 1,
+        "closed_minute_rows": 2,
+        "unit": "agorot"
+      }
+    },
+    {
+      "product_id": 7,
+      "priority": "follow_up",
+      "rationale": "נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.",
+      "evidence_id": "SRC-s017-o17",
+      "evidence_row": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_events",
+        "partition": 0,
+        "kafka_offset": 17,
+        "event_id": "s017",
+        "kind": "order",
+        "event_time": "2026-01-15T10:00:25.000Z",
+        "product_id": 7,
+        "amount_cents": 1000,
+        "rating": null,
+        "text": null,
+        "consumed_at_utc": "2026-12-22T18:08:48.721710+00:00",
+        "unit_amount": "agorot"
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "send_order": 19,
+    "event_id": "s018",
+    "kind": "order",
+    "event_time": "2026-01-15 10:01:10.000",
+    "product_id": 5,
+    "amount_cents": 1000,
+    "rating": null,
+    "text": null
+  },
+  {
+    "send_order": 20,
+    "event_id": "s019",
+    "kind": "order",
+    "event_time": "2026-01-15 10:01:20.000",
+    "product_id": 6,
+    "amount_cents": 3000,
+    "rating": null,
+    "text": null
+  },
+  {
+    "send_order": 21,
+    "event_id": "s020",
+    "kind": "review",
+    "event_time": "2026-01-15 10:01:25.000",
+    "product_id": 5,
+    "amount_cents": null,
+    "rating": 2,
+    "text": "לא עמד בציפיות"
+  },
+  {
+    "send_order": 22,
+    "event_id": "s021",
+    "kind": "review",
+    "event_time": "2026-01-15 10:01:35.000",
+    "product_id": 7,
+    "amount_cents": null,
+    "rating": 1,
+    "text": "מוצר מאכזב"
+  },
+  {
+    "send_order": 23,
+    "event_id": "s022",
+    "kind": "order",
+    "event_time": "2026-01-15 10:01:40.000",
+    "product_id": 7,
+    "amount_cents": 4000,
+    "rating": null,
+    "text": null
+  },
+  {
+    "send_order": 24,
+    "event_id": "s023",
+    "kind": "order",
+    "event_time": "2026-01-15 10:02:06.000",
+    "product_id": 6,
+    "amount_cents": 7000,
+    "rating": null,
+    "text": null
+  },
+  {
+    "send_order": 25,
+    "event_id": "s024",
+    "kind": "order",
+    "event_time": "2026-01-15 10:05:06.000",
+    "product_id": 5,
+    "amount_cents": 100,
+    "rating": null,
+    "text": null
+  }
+]

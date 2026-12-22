@@ -1,0 +1,1361 @@
+{
+  "identity": {
+    "snapshot_id": "S3-20261222T185031Z-672f1f",
+    "label": "S3",
+    "question": "מה ידוע על הביקורות והדירוג של מוצר 6 בחלונות הזרם שנבדקו, ומה ההכנסות בחלון 10:05–10:06?",
+    "time_range": {
+      "start": "2026-01-15T10:00:00.000Z",
+      "end": "2026-01-15T10:06:00.000Z",
+      "convention": "[start, end) UTC"
+    },
+    "captured_at_utc": "2026-12-22T18:50:31.263458+00:00",
+    "run_id": "20261222T180534Z_8cb1fd",
+    "batch_version": {
+      "duckdb_path": "etl-course-demo/warehouse.duckdb",
+      "duckdb_sha256": "a322fb2c7cc248b997a3858047478eb3fa5f82d816a258e2b76fe47d2882f6be",
+      "last_dlt_load_id": "1797169219.904408",
+      "last_dlt_load_at": "2026-12-13T15:40:20.123637+02:00"
+    }
+  },
+  "units": {
+    "order_count": "count of valid unique order events (stream)",
+    "order_amount_cents": "agorot (1/100 ILS); stream order events, no paid status",
+    "review_count": "count of valid unique reviews (stream)",
+    "negative_review_count": "count of valid reviews with rating <= 2 (stream)",
+    "avg_rating": "stars 1-5, rounded to 2 decimals; NULL when review_count = 0",
+    "negative_review_pct": "percent 0-100, rounded to 2 decimals; NULL when review_count = 0",
+    "rank": "rank by order_amount_cents DESC then product_id ASC (1-minute windows, sold products only)",
+    "hist_revenue": "ILS; historical PAID orders only (batch, assignment 1)",
+    "hist_avg_rating": "stars 1-5 over all historical clean reviews (batch)"
+  },
+  "semantic_rules_he": [
+    "נתוני העבר הם הכנסות בשקלים מהזמנות ששולמו; בזרם יש סכומי אירועי הזמנה באגורות ללא מצב תשלום. מציגים בנפרד ואין לחבר.",
+    "אין לחבר סכום של דקה לסכום חמש הדקות המכילות אותה. אין להסיק מגמה מהשוואת פרקי זמן שונים בלי נרמול והצדקה.",
+    "היעדר ביקורות אינו מעיד על שביעות רצון. היעדר תוצאה סופית (no_final_result) אינו מעיד על אפס הזמנות או על דירוג כלשהו.",
+    "התראה מחוץ לטווח הזמן שנשאל אינה הופכת מוצר לבעל עדיפות גבוהה. סכומים, Top-2 וחמש דקות הם הקשר בלבד - לא הוכחה לרווחיות, מלאי או סיבת תלונה."
+  ],
+  "stream_results": [
+    {
+      "evidence_id": "RES-alerts_1m-20260115T1000-1001-p5",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "alerts_1m",
+      "product_id": 5,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 10000,
+      "review_count": 5,
+      "negative_review_count": 4,
+      "avg_rating": 2.2,
+      "negative_review_pct": 80.0,
+      "alert_type": "negative_reviews",
+      "negative_review_threshold": 3,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_alerts_1m",
+        "partition": 0,
+        "first_offset": 0,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1000-1001-p5",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 5,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 10000,
+      "review_count": 5,
+      "negative_review_count": 4,
+      "avg_rating": 2.2,
+      "negative_review_pct": 80.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 0,
+        "delivery_count": 2
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1000-1001-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 2,
+      "order_amount_cents": 10000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 1,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1000-1001-p7",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 7,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 6000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 3,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1000-1001-p8",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 8,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 0,
+      "order_amount_cents": 0,
+      "review_count": 1,
+      "negative_review_count": 0,
+      "avg_rating": 3.0,
+      "negative_review_pct": 0.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 2,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1001-1002-p5",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 5,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 1000,
+      "review_count": 1,
+      "negative_review_count": 1,
+      "avg_rating": 2.0,
+      "negative_review_pct": 100.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 7,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1001-1002-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 3000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 6,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1001-1002-p7",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 7,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 3,
+      "order_amount_cents": 5000,
+      "review_count": 1,
+      "negative_review_count": 1,
+      "avg_rating": 1.0,
+      "negative_review_pct": 100.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 5,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1001-1002-p8",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 8,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 0,
+      "order_amount_cents": 0,
+      "review_count": 1,
+      "negative_review_count": 0,
+      "avg_rating": 5.0,
+      "negative_review_pct": 0.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 4,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_1m-20260115T1002-1003-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 7000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "first_offset": 8,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_5m-20260115T1000-1005-p5",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_5m",
+      "product_id": 5,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "window_size_seconds": 300,
+      "order_count": 2,
+      "order_amount_cents": 11000,
+      "review_count": 7,
+      "negative_review_count": 6,
+      "avg_rating": 2.0,
+      "negative_review_pct": 85.71,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+        "partition": 0,
+        "first_offset": 0,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_5m-20260115T1000-1005-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_5m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "window_size_seconds": 300,
+      "order_count": 4,
+      "order_amount_cents": 20000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+        "partition": 0,
+        "first_offset": 1,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_5m-20260115T1000-1005-p7",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_5m",
+      "product_id": 7,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "window_size_seconds": 300,
+      "order_count": 5,
+      "order_amount_cents": 12000,
+      "review_count": 1,
+      "negative_review_count": 1,
+      "avg_rating": 1.0,
+      "negative_review_pct": 100.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+        "partition": 0,
+        "first_offset": 3,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-metrics_5m-20260115T1000-1005-p8",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "metrics_5m",
+      "product_id": 8,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "window_size_seconds": 300,
+      "order_count": 0,
+      "order_amount_cents": 0,
+      "review_count": 2,
+      "negative_review_count": 0,
+      "avg_rating": 4.0,
+      "negative_review_pct": 0.0,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+        "partition": 0,
+        "first_offset": 2,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-top2_1m-20260115T1000-1001-p5",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "top2_1m",
+      "product_id": 5,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 10000,
+      "review_count": 5,
+      "negative_review_count": 4,
+      "avg_rating": 2.2,
+      "negative_review_pct": 80.0,
+      "rank": 1,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "first_offset": 0,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-top2_1m-20260115T1000-1001-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "top2_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 2,
+      "order_amount_cents": 10000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "rank": 2,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "first_offset": 1,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-top2_1m-20260115T1001-1002-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "top2_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 3000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "rank": 2,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "first_offset": 3,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-top2_1m-20260115T1001-1002-p7",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "top2_1m",
+      "product_id": 7,
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 3,
+      "order_amount_cents": 5000,
+      "review_count": 1,
+      "negative_review_count": 1,
+      "avg_rating": 1.0,
+      "negative_review_pct": 100.0,
+      "rank": 1,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "first_offset": 2,
+        "delivery_count": 1
+      }
+    },
+    {
+      "evidence_id": "RES-top2_1m-20260115T1002-1003-p6",
+      "source": "kafka -> sqlite (Flink SQL output)",
+      "availability": "final",
+      "result_type": "top2_1m",
+      "product_id": 6,
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "window_size_seconds": 60,
+      "order_count": 1,
+      "order_amount_cents": 7000,
+      "review_count": 0,
+      "negative_review_count": 0,
+      "avg_rating": null,
+      "negative_review_pct": null,
+      "rank": 1,
+      "kafka": {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "first_offset": 4,
+        "delivery_count": 1
+      }
+    }
+  ],
+  "availability": [
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1000-1001-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "product_id": 5,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1000-1001-p5"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1000-1001-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "product_id": 6,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1000-1001-p6"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1000-1001-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "product_id": 7,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1000-1001-p7"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1000-1001-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:01:00.000Z",
+      "product_id": 8,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1000-1001-p8"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1001-1002-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "product_id": 5,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1001-1002-p5"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1001-1002-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "product_id": 6,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1001-1002-p6"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1001-1002-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "product_id": 7,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1001-1002-p7"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1001-1002-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:01:00.000Z",
+      "window_end": "2026-01-15T10:02:00.000Z",
+      "product_id": 8,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1001-1002-p8"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1002-1003-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "product_id": 5,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1002-1003-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "product_id": 6,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_1m-20260115T1002-1003-p6"
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1002-1003-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "product_id": 7,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1002-1003-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:02:00.000Z",
+      "window_end": "2026-01-15T10:03:00.000Z",
+      "product_id": 8,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1003-1004-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:03:00.000Z",
+      "window_end": "2026-01-15T10:04:00.000Z",
+      "product_id": 5,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1003-1004-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:03:00.000Z",
+      "window_end": "2026-01-15T10:04:00.000Z",
+      "product_id": 6,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1003-1004-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:03:00.000Z",
+      "window_end": "2026-01-15T10:04:00.000Z",
+      "product_id": 7,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1003-1004-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:03:00.000Z",
+      "window_end": "2026-01-15T10:04:00.000Z",
+      "product_id": 8,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1004-1005-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:04:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 5,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1004-1005-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:04:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 6,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1004-1005-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:04:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 7,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1004-1005-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:04:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 8,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1005-1006-p5",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:06:00.000Z",
+      "product_id": 5,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1005-1006-p6",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:06:00.000Z",
+      "product_id": 6,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1005-1006-p7",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:06:00.000Z",
+      "product_id": 7,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_1m-20260115T1005-1006-p8",
+      "result_type": "metrics_1m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:06:00.000Z",
+      "product_id": 8,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1000-1005-p5",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 5,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_5m-20260115T1000-1005-p5"
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1000-1005-p6",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 6,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_5m-20260115T1000-1005-p6"
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1000-1005-p7",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 7,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_5m-20260115T1000-1005-p7"
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1000-1005-p8",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:00:00.000Z",
+      "window_end": "2026-01-15T10:05:00.000Z",
+      "product_id": 8,
+      "status": "final",
+      "result_evidence_id": "RES-metrics_5m-20260115T1000-1005-p8"
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1005-1010-p5",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:10:00.000Z",
+      "product_id": 5,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1005-1010-p6",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:10:00.000Z",
+      "product_id": 6,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1005-1010-p7",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:10:00.000Z",
+      "product_id": 7,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    },
+    {
+      "evidence_id": "AVL-metrics_5m-20260115T1005-1010-p8",
+      "result_type": "metrics_5m",
+      "window_start": "2026-01-15T10:05:00.000Z",
+      "window_end": "2026-01-15T10:10:00.000Z",
+      "product_id": 8,
+      "status": "no_final_result",
+      "note_he": "לא נצפתה תוצאה סופית: ייתכן שהחלון עדיין פתוח או שלא היו למוצר אירועים תקינים בו. אין לפרש זאת כאפס."
+    }
+  ],
+  "batch": {
+    "batch_version": {
+      "duckdb_path": "etl-course-demo/warehouse.duckdb",
+      "duckdb_sha256": "a322fb2c7cc248b997a3858047478eb3fa5f82d816a258e2b76fe47d2882f6be",
+      "last_dlt_load_id": "1797169219.904408",
+      "last_dlt_load_at": "2026-12-13T15:40:20.123637+02:00"
+    },
+    "products": [
+      {
+        "evidence_id": "HIST-mart-p5",
+        "source": "duckdb marts.mart_product_reviews + staging.stg_products",
+        "product_id": 5,
+        "product_name": "מטען מהיר USB-C",
+        "category": "אלקטרוניקה",
+        "list_price_ils": 119.0,
+        "hist_review_count": 42,
+        "hist_avg_rating": 3.52,
+        "hist_negative_reviews": 8,
+        "hist_paid_orders": 56,
+        "hist_revenue_ils": 8925.0,
+        "units": {
+          "hist_revenue_ils": "ILS; historical PAID orders only (batch, assignment 1)",
+          "hist_avg_rating": "stars 1-5 over all historical clean reviews (batch)"
+        }
+      },
+      {
+        "evidence_id": "HIST-mart-p6",
+        "source": "duckdb marts.mart_product_reviews + staging.stg_products",
+        "product_id": 6,
+        "product_name": "ספל קרמיקה",
+        "category": "בית",
+        "list_price_ils": 49.9,
+        "hist_review_count": 41,
+        "hist_avg_rating": 3.71,
+        "hist_negative_reviews": 9,
+        "hist_paid_orders": 56,
+        "hist_revenue_ils": 3542.9,
+        "units": {
+          "hist_revenue_ils": "ILS; historical PAID orders only (batch, assignment 1)",
+          "hist_avg_rating": "stars 1-5 over all historical clean reviews (batch)"
+        }
+      },
+      {
+        "evidence_id": "HIST-mart-p7",
+        "source": "duckdb marts.mart_product_reviews + staging.stg_products",
+        "product_id": 7,
+        "product_name": "עכבר ארגונומי",
+        "category": "אלקטרוניקה",
+        "list_price_ils": 199.0,
+        "hist_review_count": 32,
+        "hist_avg_rating": 3.81,
+        "hist_negative_reviews": 6,
+        "hist_paid_orders": 47,
+        "hist_revenue_ils": 12338.0,
+        "units": {
+          "hist_revenue_ils": "ILS; historical PAID orders only (batch, assignment 1)",
+          "hist_avg_rating": "stars 1-5 over all historical clean reviews (batch)"
+        }
+      },
+      {
+        "evidence_id": "HIST-mart-p8",
+        "source": "duckdb marts.mart_product_reviews + staging.stg_products",
+        "product_id": 8,
+        "product_name": "מעמד לטלפון",
+        "category": "אביזרים",
+        "list_price_ils": 59.0,
+        "hist_review_count": 37,
+        "hist_avg_rating": 3.38,
+        "hist_negative_reviews": 7,
+        "hist_paid_orders": 52,
+        "hist_revenue_ils": 4307.0,
+        "units": {
+          "hist_revenue_ils": "ILS; historical PAID orders only (batch, assignment 1)",
+          "hist_avg_rating": "stars 1-5 over all historical clean reviews (batch)"
+        }
+      }
+    ],
+    "recent_clean_reviews": [
+      {
+        "evidence_id": "HIST-review-128",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 128,
+        "product_id": 5,
+        "rating": 5,
+        "text": "השירות היה מצוין",
+        "created_at": "2026-09-26T15:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-217",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 217,
+        "product_id": 5,
+        "rating": 5,
+        "text": "השירות היה מצוין",
+        "created_at": "2026-09-23T02:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-227",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 227,
+        "product_id": 5,
+        "rating": 5,
+        "text": "מוצר מעולה, הגיע מהר",
+        "created_at": "2026-09-16T23:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-49",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 49,
+        "product_id": 6,
+        "rating": 2,
+        "text": "הגיע שבור באריזה",
+        "created_at": "2026-10-01T10:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-232",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 232,
+        "product_id": 6,
+        "rating": 5,
+        "text": "קל לשימוש ונראה טוב",
+        "created_at": "2026-09-27T10:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-44",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 44,
+        "product_id": 6,
+        "rating": 5,
+        "text": "איכות גבוהה ממה שציפיתי",
+        "created_at": "2026-09-18T15:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-43",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 43,
+        "product_id": 7,
+        "rating": 2,
+        "text": "Stopped working after a week",
+        "created_at": "2026-10-06T09:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-83",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 83,
+        "product_id": 7,
+        "rating": 5,
+        "text": "מוצר מעולה, הגיע מהר",
+        "created_at": "2026-09-28T19:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-48",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 48,
+        "product_id": 7,
+        "rating": 3,
+        "text": "מוצר מעולה, הגיע מהר",
+        "created_at": "2026-09-02T23:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-90",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 90,
+        "product_id": 8,
+        "rating": 2,
+        "text": "המשלוח לקח שלושה שבועות",
+        "created_at": "2026-10-08T14:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-293",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 293,
+        "product_id": 8,
+        "rating": 5,
+        "text": "קל לשימוש ונראה טוב",
+        "created_at": "2026-09-26T10:00:00"
+      },
+      {
+        "evidence_id": "HIST-review-133",
+        "source": "duckdb staging.stg_reviews (clean)",
+        "review_id": 133,
+        "product_id": 8,
+        "rating": 3,
+        "text": "שירות הלקוחות לא ענה למיילים",
+        "created_at": "2026-09-20T13:00:00"
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "five_minute_window": {
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z"
+      },
+      "sql": "-- Defined query: closed one-minute windows vs. the five-minute window that contains them.\n-- Computed in SQL over the results that were actually read from Kafka; agents do not compute it.\nWITH minute AS (\n    SELECT product_id,\n           SUM(order_amount_cents)    AS minute_amount_cents,\n           SUM(order_count)           AS minute_order_count,\n           SUM(review_count)          AS minute_review_count,\n           COUNT(*)                   AS closed_minute_rows\n    FROM stream_results\n    WHERE run_id = :run_id AND result_type = 'metrics_1m'\n      AND window_start >= :w_start AND window_end <= :w_end\n    GROUP BY product_id\n),\nfive AS (\n    SELECT product_id,\n           order_amount_cents  AS five_amount_cents,\n           order_count         AS five_order_count,\n           review_count        AS five_review_count\n    FROM stream_results\n    WHERE run_id = :run_id AND result_type = 'metrics_5m'\n      AND window_start = :w_start AND window_end = :w_end\n),\nproducts AS (SELECT product_id FROM minute UNION SELECT product_id FROM five)\nSELECT p.product_id,\n       COALESCE(m.minute_amount_cents, 0)                                   AS closed_minutes_amount_cents,\n       f.five_amount_cents                                                  AS five_minute_amount_cents,\n       f.five_amount_cents - COALESCE(m.minute_amount_cents, 0)             AS diff_amount_cents,\n       COALESCE(m.minute_order_count, 0)                                    AS closed_minutes_order_count,\n       f.five_order_count                                                   AS five_minute_order_count,\n       COALESCE(m.minute_review_count, 0)                                   AS closed_minutes_review_count,\n       f.five_review_count                                                  AS five_minute_review_count,\n       COALESCE(m.closed_minute_rows, 0)                                    AS closed_minute_rows\nFROM products p\nLEFT JOIN minute m ON m.product_id = p.product_id\nLEFT JOIN five   f ON f.product_id = p.product_id\nORDER BY p.product_id",
+      "status": "available",
+      "by_product": [
+        {
+          "product_id": 5,
+          "closed_minutes_amount_cents": 11000,
+          "five_minute_amount_cents": 11000,
+          "diff_amount_cents": 0,
+          "closed_minutes_order_count": 2,
+          "five_minute_order_count": 2,
+          "closed_minutes_review_count": 6,
+          "five_minute_review_count": 7,
+          "closed_minute_rows": 2,
+          "evidence_id": "REC-20260115T1000-1005-p5",
+          "unit": "agorot"
+        },
+        {
+          "product_id": 6,
+          "closed_minutes_amount_cents": 20000,
+          "five_minute_amount_cents": 20000,
+          "diff_amount_cents": 0,
+          "closed_minutes_order_count": 4,
+          "five_minute_order_count": 4,
+          "closed_minutes_review_count": 0,
+          "five_minute_review_count": 0,
+          "closed_minute_rows": 3,
+          "evidence_id": "REC-20260115T1000-1005-p6",
+          "unit": "agorot"
+        },
+        {
+          "product_id": 7,
+          "closed_minutes_amount_cents": 11000,
+          "five_minute_amount_cents": 12000,
+          "diff_amount_cents": 1000,
+          "closed_minutes_order_count": 4,
+          "five_minute_order_count": 5,
+          "closed_minutes_review_count": 1,
+          "five_minute_review_count": 1,
+          "closed_minute_rows": 2,
+          "evidence_id": "REC-20260115T1000-1005-p7",
+          "unit": "agorot"
+        },
+        {
+          "product_id": 8,
+          "closed_minutes_amount_cents": 0,
+          "five_minute_amount_cents": 0,
+          "diff_amount_cents": 0,
+          "closed_minutes_order_count": 0,
+          "five_minute_order_count": 0,
+          "closed_minutes_review_count": 2,
+          "five_minute_review_count": 2,
+          "closed_minute_rows": 2,
+          "evidence_id": "REC-20260115T1000-1005-p8",
+          "unit": "agorot"
+        }
+      ],
+      "total": {
+        "evidence_id": "REC-20260115T1000-1005-total",
+        "closed_minutes_amount_cents": 42000,
+        "five_minute_amount_cents": 43000,
+        "unit": "agorot",
+        "diff_amount_cents": 1000
+      },
+      "late_source_records": [
+        {
+          "topic": "shopil_20261222T180534Z_8cb1fd_events",
+          "partition": 0,
+          "kafka_offset": 16,
+          "event_id": "s016",
+          "kind": "review",
+          "event_time": "2026-01-15T10:00:30.000Z",
+          "product_id": 5,
+          "amount_cents": null,
+          "rating": 1,
+          "text": "ביקורת שלילית באיחור",
+          "consumed_at_utc": "2026-12-22T18:08:48.721511+00:00",
+          "evidence_id": "SRC-s016-o16",
+          "unit_amount": "agorot"
+        },
+        {
+          "topic": "shopil_20261222T180534Z_8cb1fd_events",
+          "partition": 0,
+          "kafka_offset": 17,
+          "event_id": "s017",
+          "kind": "order",
+          "event_time": "2026-01-15T10:00:25.000Z",
+          "product_id": 7,
+          "amount_cents": 1000,
+          "rating": null,
+          "text": null,
+          "consumed_at_utc": "2026-12-22T18:08:48.721710+00:00",
+          "evidence_id": "SRC-s017-o17",
+          "unit_amount": "agorot"
+        }
+      ],
+      "b_closure_documentation": {
+        "evidence_id": "DOC-B-closure-before-LATE",
+        "first_minute_verified_at_utc": "2026-12-22T18:06:45.131177+00:00",
+        "first_minute_counts_at_verification": {
+          "metrics_1m": 4,
+          "metrics_5m": 0,
+          "top2_1m": 2,
+          "alerts_1m": 1
+        },
+        "late_sent_at_utc": "2026-12-22T18:07:51.110338+00:00",
+        "late_event_ids": [
+          "s016",
+          "s017"
+        ],
+        "b_verified_before_late_sent": true
+      }
+    },
+    {
+      "five_minute_window": {
+        "window_start": "2026-01-15T10:05:00.000Z",
+        "window_end": "2026-01-15T10:10:00.000Z"
+      },
+      "sql": "-- Defined query: closed one-minute windows vs. the five-minute window that contains them.\n-- Computed in SQL over the results that were actually read from Kafka; agents do not compute it.\nWITH minute AS (\n    SELECT product_id,\n           SUM(order_amount_cents)    AS minute_amount_cents,\n           SUM(order_count)           AS minute_order_count,\n           SUM(review_count)          AS minute_review_count,\n           COUNT(*)                   AS closed_minute_rows\n    FROM stream_results\n    WHERE run_id = :run_id AND result_type = 'metrics_1m'\n      AND window_start >= :w_start AND window_end <= :w_end\n    GROUP BY product_id\n),\nfive AS (\n    SELECT product_id,\n           order_amount_cents  AS five_amount_cents,\n           order_count         AS five_order_count,\n           review_count        AS five_review_count\n    FROM stream_results\n    WHERE run_id = :run_id AND result_type = 'metrics_5m'\n      AND window_start = :w_start AND window_end = :w_end\n),\nproducts AS (SELECT product_id FROM minute UNION SELECT product_id FROM five)\nSELECT p.product_id,\n       COALESCE(m.minute_amount_cents, 0)                                   AS closed_minutes_amount_cents,\n       f.five_amount_cents                                                  AS five_minute_amount_cents,\n       f.five_amount_cents - COALESCE(m.minute_amount_cents, 0)             AS diff_amount_cents,\n       COALESCE(m.minute_order_count, 0)                                    AS closed_minutes_order_count,\n       f.five_order_count                                                   AS five_minute_order_count,\n       COALESCE(m.minute_review_count, 0)                                   AS closed_minutes_review_count,\n       f.five_review_count                                                  AS five_minute_review_count,\n       COALESCE(m.closed_minute_rows, 0)                                    AS closed_minute_rows\nFROM products p\nLEFT JOIN minute m ON m.product_id = p.product_id\nLEFT JOIN five   f ON f.product_id = p.product_id\nORDER BY p.product_id",
+      "status": "not_available",
+      "reason_he": "חלון חמש הדקות 10:05-10:10 טרם נסגר או שתוצאתו טרם נצפתה; דוח ההתאמה זמין רק אחרי שנצפו התוצאות הסופיות הנחוצות."
+    }
+  ],
+  "read_point": {
+    "sqlite": "/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/Output/results/20261222T180534Z_8cb1fd/results.sqlite",
+    "consumer_offsets": [
+      {
+        "topic": "shopil_20261222T180534Z_8cb1fd_alerts_1m",
+        "partition": 0,
+        "next_offset": 1,
+        "updated_at_utc": "2026-12-22T18:07:03.905185+00:00"
+      },
+      {
+        "topic": "shopil_20261222T180534Z_8cb1fd_events",
+        "partition": 0,
+        "next_offset": 25,
+        "updated_at_utc": "2026-12-22T18:08:48.722682+00:00"
+      },
+      {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+        "partition": 0,
+        "next_offset": 10,
+        "updated_at_utc": "2026-12-22T18:11:16.518106+00:00"
+      },
+      {
+        "topic": "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+        "partition": 0,
+        "next_offset": 4,
+        "updated_at_utc": "2026-12-22T18:08:48.703335+00:00"
+      },
+      {
+        "topic": "shopil_20261222T180534Z_8cb1fd_top2_1m",
+        "partition": 0,
+        "next_offset": 5,
+        "updated_at_utc": "2026-12-22T18:08:48.710706+00:00"
+      }
+    ],
+    "consistency": "rows and offsets read in one SQLite read transaction"
+  },
+  "runtime_metrics": {
+    "note": "Flink REST metrics with their own observation time; NOT part of the SQLite transaction.",
+    "label": "snapshot_S3",
+    "observed_at_utc": "2026-12-22T18:50:31.026156+00:00",
+    "vertices": [
+      {
+        "name": "Source: KafkaSource-default_catalog.default_database.shopil_events -> Calc[24]",
+        "metrics": {
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.accumulatedIdleTimeMs": "0",
+          "0.numRecordsOutPerSecond": "0.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.numRecordsOutPerSecond": "0.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.numRecordsInPerSecond": "0.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.accumulatedActiveTimeMs": "2410159.0",
+          "0.Calc[24].numRecordsIn": "25",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.accumulatedPausedTimeMs": "0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.numRecordsOut": "25",
+          "0.Calc[24].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[24].currentOutputWatermark": "1768471501000",
+          "0.numRecordsInPerSecond": "0.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.activeTimeMsPerSecond": "1000.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.pausedTimeMsPerSecond": "0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.numRecordsIn": "25",
+          "0.numRecordsOut": "25",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.numRecordsInErrors": "0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.currentOutputWatermark": "1768471501000",
+          "0.Calc[24].numRecordsOut": "25",
+          "0.Calc[24].numRecordsOutPerSecond": "0.0",
+          "0.Calc[24].numRecordsInPerSecond": "0.0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.idleTimeMsPerSecond": "0",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.watermarkLag": "29491386595",
+          "0.Calc[24].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[24].currentInputWatermark": "1768471501000",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.currentWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Source__KafkaSource-default_catalog_default_database_shopil_events.split.shopil_20261222T180534Z_8cb1fd_events-0.watermark.currentWatermark": "1768471501000",
+          "0.numRecordsIn": "25"
+        }
+      },
+      {
+        "name": "Deduplicate[26] -> Calc[27] -> (LocalWindowAggregate[28], LocalWindowAggregate[33])",
+        "metrics": {
+          "0.numRecordsOutPerSecond": "0.0",
+          "0.LocalWindowAggregate[28].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.LocalWindowAggregate[28].currentInputWatermark": "1768471501000",
+          "0.Calc[27].numRecordsInPerSecond": "0.0",
+          "0.Deduplicate[26].numRecordsOut": "24",
+          "0.Deduplicate[26].numRecordsIn": "25",
+          "0.numRecordsInPerSecond": "0.0",
+          "0.Deduplicate[26].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Deduplicate[26].currentInputWatermark": "1768471501000",
+          "0.LocalWindowAggregate[33].numRecordsIn": "22",
+          "0.Calc[27].numRecordsOutPerSecond": "0.0",
+          "0.Calc[27].numRecordsOut": "22",
+          "0.Calc[27].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[27].currentInputWatermark": "1768471501000",
+          "0.numRecordsOut": "25",
+          "0.LocalWindowAggregate[28].numRecordsInPerSecond": "0.0",
+          "0.LocalWindowAggregate[33].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.LocalWindowAggregate[33].currentInputWatermark": "1768471501000",
+          "0.LocalWindowAggregate[33].numRecordsOut": "11",
+          "0.LocalWindowAggregate[33].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.LocalWindowAggregate[33].currentOutputWatermark": "1768471501000",
+          "0.Deduplicate[26].numRecordsInPerSecond": "0.0",
+          "0.LocalWindowAggregate[33].numRecordsInPerSecond": "0.0",
+          "0.LocalWindowAggregate[28].numRecordsIn": "22",
+          "0.LocalWindowAggregate[28].numRecordsOut": "14",
+          "0.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.currentInputWatermark": "1768471501000",
+          "0.Calc[27].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[27].currentOutputWatermark": "1768471501000",
+          "0.LocalWindowAggregate[33].numRecordsOutPerSecond": "0.0",
+          "0.numRecordsIn": "25",
+          "0.LocalWindowAggregate[28].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.LocalWindowAggregate[28].currentOutputWatermark": "1768471501000",
+          "0.Deduplicate[26].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Deduplicate[26].currentOutputWatermark": "1768471501000",
+          "0.Calc[27].numRecordsIn": "24",
+          "0.LocalWindowAggregate[28].numRecordsOutPerSecond": "0.0",
+          "0.Deduplicate[26].numRecordsOutPerSecond": "0.0"
+        }
+      },
+      {
+        "name": "GlobalWindowAggregate[30] -> (Calc[31] -> sink_metrics_1m[32]: Writer -> sink_metrics_1m[32]: Committer, Calc[38], Calc[43] -> sink_alerts_1m[44]: Writer -> sink_alerts_1m[44]: Committer)",
+        "metrics": {
+          "0.sink_alerts_1m[44]__Committer.numRecordsOut": "493",
+          "0.sink_metrics_1m[32]__Writer.numRecordsInPerSecond": "0.0",
+          "0.Calc[43].numRecordsIn": "9",
+          "0.Calc[43].numRecordsOut": "1",
+          "0.Calc[38].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[38].currentOutputWatermark": "1768471501000",
+          "0.Calc[38].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[38].currentInputWatermark": "1768471501000",
+          "0.GlobalWindowAggregate[30].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.GlobalWindowAggregate[30].currentOutputWatermark": "1768471501000",
+          "0.sink_metrics_1m[32]__Committer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_1m[32]__Committer.currentInputWatermark": "1768471501000",
+          "0.sink_metrics_1m[32]__Writer.numRecordsOutPerSecond": "0.0",
+          "0.numRecordsInPerSecond": "0.0",
+          "0.sink_metrics_1m[32]__Writer.numRecordsIn": "9",
+          "0.Calc[31].numRecordsOut": "9",
+          "0.numRecordsOut": "17",
+          "0.sink_alerts_1m[44]__Writer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_alerts_1m[44]__Writer.currentOutputWatermark": "1768471501000",
+          "0.sink_metrics_1m[32]__Committer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_1m[32]__Committer.currentOutputWatermark": "1768471501000",
+          "0.sink_alerts_1m[44]__Committer.numRecordsInPerSecond": "0.2",
+          "0.GlobalWindowAggregate[30].numRecordsIn": "14",
+          "0.GlobalWindowAggregate[30].watermarkLatency": "29493930044",
+          "0.Calc[38].numRecordsIn": "9",
+          "0.GlobalWindowAggregate[30].numRecordsOut": "9",
+          "0.GlobalWindowAggregate[30].numRecordsOutPerSecond": "0.0",
+          "0.Calc[43].numRecordsInPerSecond": "0.0",
+          "0.Calc[31].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[31].currentInputWatermark": "1768471501000",
+          "0.sink_alerts_1m[44]__Writer.numRecordsIn": "1",
+          "0.sink_alerts_1m[44]__Committer.numRecordsOutPerSecond": "0.2",
+          "0.Calc[31].numRecordsOutPerSecond": "0.0",
+          "0.sink_alerts_1m[44]__Committer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_alerts_1m[44]__Committer.currentInputWatermark": "1768471501000",
+          "0.sink_metrics_1m[32]__Committer.numRecordsOutPerSecond": "0.2",
+          "0.Calc[43].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[43].currentInputWatermark": "1768471501000",
+          "0.sink_alerts_1m[44]__Committer.numRecordsIn": "493",
+          "0.Calc[31].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[31].currentOutputWatermark": "1768471501000",
+          "0.Calc[38].numRecordsOut": "7",
+          "0.GlobalWindowAggregate[30].numRecordsInPerSecond": "0.0",
+          "0.sink_metrics_1m[32]__Committer.numRecordsOut": "493",
+          "0.numRecordsOutPerSecond": "0.0",
+          "0.GlobalWindowAggregate[30].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.GlobalWindowAggregate[30].currentInputWatermark": "1768471501000",
+          "0.sink_alerts_1m[44]__Committer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_alerts_1m[44]__Committer.currentOutputWatermark": "1768471501000",
+          "0.GlobalWindowAggregate[30].numLateRecordsDropped": "2",
+          "0.sink_metrics_1m[32]__Committer.numRecordsIn": "493",
+          "0.sink_alerts_1m[44]__Writer.numRecordsOutPerSecond": "0.0",
+          "0.Calc[43].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[43].currentOutputWatermark": "1768471501000",
+          "0.Calc[31].numRecordsInPerSecond": "0.0",
+          "0.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.currentInputWatermark": "1768471501000",
+          "0.sink_metrics_1m[32]__Committer.numRecordsInPerSecond": "0.2",
+          "0.sink_metrics_1m[32]__Writer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_1m[32]__Writer.currentOutputWatermark": "1768471501000",
+          "0.Calc[38].numRecordsOutPerSecond": "0.0",
+          "0.Calc[31].numRecordsIn": "9",
+          "0.Calc[43].numRecordsOutPerSecond": "0.0",
+          "0.sink_metrics_1m[32]__Writer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_1m[32]__Writer.currentInputWatermark": "1768471501000",
+          "0.sink_alerts_1m[44]__Writer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_alerts_1m[44]__Writer.currentInputWatermark": "1768471501000",
+          "0.numRecordsIn": "14",
+          "0.Calc[38].numRecordsInPerSecond": "0.0",
+          "0.sink_alerts_1m[44]__Writer.numRecordsInPerSecond": "0.0",
+          "0.GlobalWindowAggregate[30].lateRecordsDroppedRate": "0.0"
+        }
+      },
+      {
+        "name": "WindowRank[40] -> Calc[41] -> sink_top2_1m[42]: Writer -> sink_top2_1m[42]: Committer",
+        "metrics": {
+          "0.WindowRank[40].watermarkLatency": "29493930044",
+          "0.numRecordsOutPerSecond": "0.0",
+          "0.sink_top2_1m[42]__Writer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_top2_1m[42]__Writer.currentInputWatermark": "1768471501000",
+          "0.sink_top2_1m[42]__Committer.numRecordsOutPerSecond": "0.2",
+          "0.sink_top2_1m[42]__Writer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_top2_1m[42]__Writer.currentOutputWatermark": "1768471501000",
+          "0.Calc[41].numRecordsOutPerSecond": "0.0",
+          "0.WindowRank[40].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.WindowRank[40].currentOutputWatermark": "1768471501000",
+          "0.WindowRank[40].numRecordsInPerSecond": "0.0",
+          "0.sink_top2_1m[42]__Committer.numRecordsInPerSecond": "0.2",
+          "0.numRecordsInPerSecond": "0.0",
+          "0.sink_top2_1m[42]__Committer.numRecordsIn": "493",
+          "0.sink_top2_1m[42]__Writer.numRecordsInPerSecond": "0.0",
+          "0.WindowRank[40].numRecordsOutPerSecond": "0.0",
+          "0.WindowRank[40].lateRecordsDroppedRate": "0.0",
+          "0.sink_top2_1m[42]__Committer.numRecordsOut": "493",
+          "0.WindowRank[40].numLateRecordsDropped": "0",
+          "0.sink_top2_1m[42]__Writer.numRecordsOutPerSecond": "0.0",
+          "0.numRecordsOut": "5",
+          "0.WindowRank[40].numRecordsIn": "7",
+          "0.sink_top2_1m[42]__Committer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_top2_1m[42]__Committer.currentInputWatermark": "1768471501000",
+          "0.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.currentInputWatermark": "1768471501000",
+          "0.sink_top2_1m[42]__Writer.numRecordsIn": "5",
+          "0.Calc[41].numRecordsOut": "5",
+          "0.Calc[41].numRecordsInPerSecond": "0.0",
+          "0.sink_top2_1m[42]__Committer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_top2_1m[42]__Committer.currentOutputWatermark": "1768471501000",
+          "0.Calc[41].numRecordsIn": "5",
+          "0.numRecordsIn": "7",
+          "0.Calc[41].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[41].currentOutputWatermark": "1768471501000",
+          "0.Calc[41].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[41].currentInputWatermark": "1768471501000",
+          "0.WindowRank[40].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.WindowRank[40].currentInputWatermark": "1768471501000",
+          "0.WindowRank[40].numRecordsOut": "5"
+        }
+      },
+      {
+        "name": "GlobalWindowAggregate[35] -> Calc[36] -> sink_metrics_5m[37]: Writer -> sink_metrics_5m[37]: Committer",
+        "metrics": {
+          "0.numRecordsOutPerSecond": "0.0",
+          "0.GlobalWindowAggregate[35].numRecordsInPerSecond": "0.0",
+          "0.sink_metrics_5m[37]__Writer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_5m[37]__Writer.currentInputWatermark": "1768471501000",
+          "0.sink_metrics_5m[37]__Committer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_5m[37]__Committer.currentOutputWatermark": "1768471501000",
+          "0.GlobalWindowAggregate[35].watermarkLatency": "29493930043",
+          "0.sink_metrics_5m[37]__Committer.numRecordsOutPerSecond": "0.2",
+          "0.Calc[36].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[36].currentInputWatermark": "1768471501000",
+          "0.sink_metrics_5m[37]__Writer.numRecordsOutPerSecond": "0.0",
+          "0.Calc[36].numRecordsOutPerSecond": "0.0",
+          "0.GlobalWindowAggregate[35].currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.GlobalWindowAggregate[35].currentInputWatermark": "1768471501000",
+          "0.numRecordsInPerSecond": "0.0",
+          "0.Calc[36].numRecordsOut": "4",
+          "0.sink_metrics_5m[37]__Committer.numRecordsIn": "493",
+          "0.sink_metrics_5m[37]__Committer.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_5m[37]__Committer.currentInputWatermark": "1768471501000",
+          "0.numRecordsOut": "4",
+          "0.sink_metrics_5m[37]__Writer.numRecordsIn": "4",
+          "0.GlobalWindowAggregate[35].numRecordsOut": "4",
+          "0.Calc[36].numRecordsIn": "4",
+          "0.GlobalWindowAggregate[35].numRecordsIn": "11",
+          "0.GlobalWindowAggregate[35].numLateRecordsDropped": "0",
+          "0.currentInputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.currentInputWatermark": "1768471501000",
+          "0.Calc[36].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.Calc[36].currentOutputWatermark": "1768471501000",
+          "0.sink_metrics_5m[37]__Committer.numRecordsInPerSecond": "0.2",
+          "0.numRecordsIn": "11",
+          "0.sink_metrics_5m[37]__Writer.currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.sink_metrics_5m[37]__Writer.currentOutputWatermark": "1768471501000",
+          "0.GlobalWindowAggregate[35].currentOutputWatermark_utc": "2026-01-15T10:05:01.000Z",
+          "0.GlobalWindowAggregate[35].currentOutputWatermark": "1768471501000",
+          "0.GlobalWindowAggregate[35].lateRecordsDroppedRate": "0.0",
+          "0.sink_metrics_5m[37]__Writer.numRecordsInPerSecond": "0.0",
+          "0.GlobalWindowAggregate[35].numRecordsOutPerSecond": "0.0",
+          "0.sink_metrics_5m[37]__Committer.numRecordsOut": "493",
+          "0.Calc[36].numRecordsInPerSecond": "0.0"
+        }
+      }
+    ],
+    "job_state": "RUNNING",
+    "latest_completed_checkpoint": {
+      "id": 493,
+      "latest_ack_timestamp": 1797965427200,
+      "status": "COMPLETED"
+    }
+  }
+}

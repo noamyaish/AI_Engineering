@@ -1,0 +1,57 @@
+{
+  "tool_calls": 14,
+  "all_calls_used_S1": true,
+  "rejected_calls": 0,
+  "returned_ids_all_in_S1": true,
+  "results_in_sqlite_now": 19,
+  "results_in_S1": 7,
+  "c_only_results_in_sqlite": 12,
+  "c_only_results_returned_to_agents": 0,
+  "all_drafts_and_evaluations_on_S1": true,
+  "S1_sha256_unchanged": true,
+  "LATE_sent_while_request_open": true,
+  "C_sent_while_team_working": true,
+  "timeline": [
+    {
+      "event": "S1 captured",
+      "at_utc": "2026-12-22T18:07:03.961129+00:00"
+    },
+    {
+      "event": "S1 request opened (waiting at checkpoint)",
+      "at_utc": "2026-12-22T18:07:09.889606+00:00"
+    },
+    {
+      "event": "LATE sent",
+      "at_utc": "2026-12-22T18:07:51.110338+00:00"
+    },
+    {
+      "event": "checkpoint released - team starts on S1",
+      "at_utc": "2026-12-22T18:08:07.066887+00:00"
+    },
+    {
+      "event": "C sent",
+      "at_utc": "2026-12-22T18:08:07.593177+00:00"
+    },
+    {
+      "event": "C verified",
+      "at_utc": "2026-12-22T18:08:19.828898+00:00"
+    },
+    {
+      "event": "attempt 1 rejected",
+      "at_utc": "2026-12-22T18:08:36.256416+00:00"
+    },
+    {
+      "event": "attempt 2 rejected",
+      "at_utc": "2026-12-22T18:09:34.977753+00:00"
+    },
+    {
+      "event": "attempt 3 approved",
+      "at_utc": "2026-12-22T18:10:01.686409+00:00"
+    },
+    {
+      "event": "S1 request finished",
+      "at_utc": "2026-12-22T18:10:01.687226+00:00"
+    }
+  ],
+  "request_id": "S1-20261222T180703Z-9c1db0__20261222T180709Z_456623"
+}

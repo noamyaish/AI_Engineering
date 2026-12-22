@@ -1,0 +1,33 @@
+{
+  "request_id": "S3-20261222T183535Z-40b50e__20261222T183535Z_9cf3f1",
+  "label": "E3-missing-info",
+  "snapshot_id": "S3-20261222T183535Z-40b50e",
+  "snapshot_sha256": "3c2bf844b470803752e097e1dd2e25d1b78b58fa2feae5a93647de1f69a0ba23",
+  "run_id": "20261222T180534Z_8cb1fd",
+  "question": "מה ידוע על הביקורות והדירוג של מוצר 6 בחלונות הזרם שנבדקו, ומה ההכנסות בחלון 10:05–10:06?",
+  "time_range": {
+    "start": "2026-01-15T10:00:00.000Z",
+    "end": "2026-01-15T10:06:00.000Z",
+    "convention": "[start, end) UTC"
+  },
+  "captured_at_utc": "2026-12-22T18:35:35.181387+00:00",
+  "started_at_utc": "2026-12-22T18:35:35.237165+00:00",
+  "attempt_runner": "run_crew_attempt",
+  "model": {
+    "provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
+    "model": "gemini-flash-lite-latest",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "env_file": "part-c-chat/.env",
+    "critic_model": "same"
+  },
+  "limits": {
+    "max_attempts": 3,
+    "agent_max_iter": 8,
+    "agent_max_seconds": 300,
+    "max_calls_per_tool": 8,
+    "crew_max_rpm": 12,
+    "llm_timeout_s": 120.0,
+    "llm_max_tokens": 4000
+  },
+  "injected_first_plan": false
+}

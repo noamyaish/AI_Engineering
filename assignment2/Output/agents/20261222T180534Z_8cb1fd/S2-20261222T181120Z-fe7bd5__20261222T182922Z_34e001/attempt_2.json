@@ -1,0 +1,483 @@
+{
+  "attempt": 2,
+  "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+  "started_at_utc": "2026-12-22T18:29:55.729330+00:00",
+  "status": "approved",
+  "plan_source": "actor",
+  "analyst_report": {
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "findings": [
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 10000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1000-1001-p5"
+        ]
+      },
+      {
+        "product_id": 6,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 10000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1000-1001-p6"
+        ]
+      },
+      {
+        "product_id": 7,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 6000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1000-1001-p7"
+        ]
+      },
+      {
+        "product_id": 8,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:01:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1000-1001-p8"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:01:00.000Z",
+        "window_end": "2026-01-15T10:02:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 1000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1001-1002-p5"
+        ]
+      },
+      {
+        "product_id": 6,
+        "source": "stream",
+        "window_start": "2026-01-15T10:01:00.000Z",
+        "window_end": "2026-01-15T10:02:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 3000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1001-1002-p6"
+        ]
+      },
+      {
+        "product_id": 7,
+        "source": "stream",
+        "window_start": "2026-01-15T10:01:00.000Z",
+        "window_end": "2026-01-15T10:02:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 5000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1001-1002-p7"
+        ]
+      },
+      {
+        "product_id": 8,
+        "source": "stream",
+        "window_start": "2026-01-15T10:01:00.000Z",
+        "window_end": "2026-01-15T10:02:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1001-1002-p8"
+        ]
+      },
+      {
+        "product_id": 6,
+        "source": "stream",
+        "window_start": "2026-01-15T10:02:00.000Z",
+        "window_end": "2026-01-15T10:03:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 7000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1002-1003-p6"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 11000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_5m-20260115T1000-1005-p5"
+        ]
+      },
+      {
+        "product_id": 6,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 20000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_5m-20260115T1000-1005-p6"
+        ]
+      },
+      {
+        "product_id": 7,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 12000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_5m-20260115T1000-1005-p7"
+        ]
+      },
+      {
+        "product_id": 8,
+        "source": "stream",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "order_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "RES-metrics_5m-20260115T1000-1005-p8"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "reconciliation",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "diff_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p5"
+        ]
+      },
+      {
+        "product_id": 6,
+        "source": "reconciliation",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "diff_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p6"
+        ]
+      },
+      {
+        "product_id": 7,
+        "source": "reconciliation",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "diff_amount_cents",
+        "value": 1000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p7"
+        ]
+      },
+      {
+        "product_id": 8,
+        "source": "reconciliation",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "diff_amount_cents",
+        "value": 0,
+        "unit": "agorot",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p8"
+        ]
+      },
+      {
+        "product_id": null,
+        "source": "reconciliation",
+        "window_start": "2026-01-15T10:00:00.000Z",
+        "window_end": "2026-01-15T10:05:00.000Z",
+        "metric": "diff_amount_cents",
+        "value": 1000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-total"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "source_event",
+        "window_start": "2026-01-15T10:00:30.000Z",
+        "window_end": "2026-01-15T10:00:30.000Z",
+        "metric": "rating",
+        "value": 1,
+        "unit": "agorot",
+        "evidence_ids": [
+          "SRC-s016-o16"
+        ]
+      },
+      {
+        "product_id": 7,
+        "source": "source_event",
+        "window_start": "2026-01-15T10:00:25.000Z",
+        "window_end": "2026-01-15T10:00:25.000Z",
+        "metric": "amount_cents",
+        "value": 1000,
+        "unit": "agorot",
+        "evidence_ids": [
+          "SRC-s017-o17"
+        ]
+      },
+      {
+        "product_id": 5,
+        "source": "batch",
+        "window_start": null,
+        "window_end": null,
+        "metric": "hist_revenue_ils",
+        "value": 8925.0,
+        "unit": "ILS",
+        "evidence_ids": [
+          "HIST-mart-p5"
+        ]
+      }
+    ],
+    "limitations": [
+      "לא נצפתה תוצאה סופית (no_final_result) לחלונות מסוימים (כגון חלונות 10:02-10:05 עבור מוצרים שונים), ואין לפרש זאת כאפס.",
+      "היעדר ביקורות אינו מעיד על שביעות רצון.",
+      "אירועים מאוחרים (late source records) כגון s016 ו-s017 הגיעו לאחר סגירת חלון הדקה הראשונה ולכן נספרו בחלון חמש הדקות אך לא בדקה הראשונה."
+    ]
+  },
+  "decision_plan": {
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "summary_he": "סכום חמש הדקות שונה מסכום הדקות כיוון שאירועים מסוימים (כגון אירוע הזמנה למוצר 7 בסך 1000 אגורות) הגיעו באיחור לאחר שחלון הדקה כבר נסגר ופורסם, ולכן פלינק השמיט אותם מהדקה אך ספר אותם בחלון 5 הדקות הפתוח. ההמלצה על מוצר 5 לגבי הדקה הראשונה עדיין נתמכת מכיוון שיש התראה סגורה בחלון הדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות, מעל סף של 3.",
+    "recommendations": [
+      {
+        "product_id": 5,
+        "priority": "high",
+        "action": "יש לבדוק את סיבת 4 הביקורות השליליות והזמנת הסטריים בחלון שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z בהיקף של 10000 אגורות ו-5 ביקורות סך הכל.",
+        "rationale": "למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "REC-20260115T1000-1005-p5",
+          "SRC-s016-o16"
+        ],
+        "still_missing": "נתוני מלאי מדויקים וסיבת התלונות המקוריות מעבר לטקסט הביקורת המאוחרת."
+      },
+      {
+        "product_id": 7,
+        "priority": "follow_up",
+        "action": "יש לבדוק את אירוע ההזמנה המאוחר בסך 1000 אגורות שהגיע באיחור ונכלל בחלון 5 הדקות אך לא בדקות הסגורות.",
+        "rationale": "נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.",
+        "evidence_ids": [
+          "REC-20260115T1000-1005-p7",
+          "SRC-s017-o17"
+        ],
+        "still_missing": "סיבת העיכוב בהגעת אירוע ההזמנה למערכת הסטרימינג."
+      }
+    ]
+  },
+  "evaluation": {
+    "is_acceptable": true,
+    "feedback": "All requirements are met. The numbers, units, windows, and business rules are fully supported by the evidence rows.",
+    "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+    "attempt": 2,
+    "checked_evidence_ids": [
+      "REC-20260115T1000-1005-p5",
+      "REC-20260115T1000-1005-p7",
+      "REC-20260115T1000-1005-total",
+      "RES-alerts_1m-20260115T1000-1001-p5",
+      "RES-metrics_1m-20260115T1000-1001-p5",
+      "RES-metrics_1m-20260115T1001-1002-p5",
+      "RES-metrics_5m-20260115T1000-1005-p5",
+      "SRC-s016-o16",
+      "SRC-s017-o17"
+    ]
+  },
+  "python_checks": {
+    "passed": true,
+    "problems": []
+  },
+  "tool_calls": [
+    {
+      "at_utc": "2026-12-22T18:29:57.002297+00:00",
+      "attempt": 2,
+      "agent": "Data Analyst",
+      "task": "analysis_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "all",
+        "product_id": null,
+        "evidence_ids": []
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "RES-metrics_1m-20260115T1000-1001-p5",
+        "RES-metrics_1m-20260115T1000-1001-p6",
+        "RES-metrics_1m-20260115T1000-1001-p7",
+        "RES-metrics_1m-20260115T1000-1001-p8",
+        "RES-metrics_1m-20260115T1001-1002-p5",
+        "RES-metrics_1m-20260115T1001-1002-p6",
+        "RES-metrics_1m-20260115T1001-1002-p7",
+        "RES-metrics_1m-20260115T1001-1002-p8",
+        "RES-metrics_1m-20260115T1002-1003-p6",
+        "AVL-metrics_1m-20260115T1002-1003-p5",
+        "AVL-metrics_1m-20260115T1002-1003-p7",
+        "AVL-metrics_1m-20260115T1002-1003-p8",
+        "AVL-metrics_1m-20260115T1003-1004-p5",
+        "AVL-metrics_1m-20260115T1003-1004-p6",
+        "AVL-metrics_1m-20260115T1003-1004-p7",
+        "AVL-metrics_1m-20260115T1003-1004-p8",
+        "AVL-metrics_1m-20260115T1004-1005-p5",
+        "AVL-metrics_1m-20260115T1004-1005-p6",
+        "AVL-metrics_1m-20260115T1004-1005-p7",
+        "AVL-metrics_1m-20260115T1004-1005-p8",
+        "RES-metrics_5m-20260115T1000-1005-p5",
+        "RES-metrics_5m-20260115T1000-1005-p6",
+        "RES-metrics_5m-20260115T1000-1005-p7",
+        "RES-metrics_5m-20260115T1000-1005-p8",
+        "RES-top2_1m-20260115T1000-1001-p5",
+        "RES-top2_1m-20260115T1000-1001-p6",
+        "RES-top2_1m-20260115T1001-1002-p6",
+        "RES-top2_1m-20260115T1001-1002-p7",
+        "RES-top2_1m-20260115T1002-1003-p6",
+        "RES-alerts_1m-20260115T1000-1001-p5",
+        "REC-20260115T1000-1005-p5",
+        "REC-20260115T1000-1005-p6",
+        "REC-20260115T1000-1005-p7",
+        "REC-20260115T1000-1005-p8",
+        "SRC-s016-o16",
+        "SRC-s017-o17",
+        "REC-20260115T1000-1005-total",
+        "DOC-B-closure-before-LATE"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:30:14.701528+00:00",
+      "attempt": 2,
+      "agent": "Data Analyst",
+      "task": "analysis_task",
+      "tool": "read_product_context",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "product_ids": [
+          5
+        ]
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "HIST-mart-p5",
+        "HIST-review-128",
+        "HIST-review-217",
+        "HIST-review-227"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:30:25.981783+00:00",
+      "attempt": 2,
+      "agent": "Action Proposer (Actor)",
+      "task": "decision_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "all",
+        "product_id": null,
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "REC-20260115T1000-1005-p7",
+          "SRC-s017-o17"
+        ]
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "REC-20260115T1000-1005-p7",
+        "RES-alerts_1m-20260115T1000-1001-p5",
+        "SRC-s017-o17"
+      ]
+    },
+    {
+      "at_utc": "2026-12-22T18:30:31.754364+00:00",
+      "attempt": 2,
+      "agent": "Critic",
+      "task": "critique_task",
+      "tool": "read_evidence",
+      "params": {
+        "snapshot_id": "S2-20261222T181120Z-fe7bd5",
+        "result_type": "all",
+        "product_id": null,
+        "evidence_ids": [
+          "RES-metrics_1m-20260115T1000-1001-p5",
+          "RES-metrics_1m-20260115T1001-1002-p5",
+          "RES-metrics_5m-20260115T1000-1005-p5",
+          "REC-20260115T1000-1005-p5",
+          "REC-20260115T1000-1005-p7",
+          "REC-20260115T1000-1005-total",
+          "SRC-s016-o16",
+          "SRC-s017-o17",
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "bound_snapshot_id": "S2-20261222T181120Z-fe7bd5",
+      "status": "ok",
+      "returned_evidence_ids": [
+        "REC-20260115T1000-1005-p5",
+        "REC-20260115T1000-1005-p7",
+        "REC-20260115T1000-1005-total",
+        "RES-alerts_1m-20260115T1000-1001-p5",
+        "RES-metrics_1m-20260115T1000-1001-p5",
+        "RES-metrics_1m-20260115T1001-1002-p5",
+        "RES-metrics_5m-20260115T1000-1005-p5",
+        "SRC-s016-o16",
+        "SRC-s017-o17"
+      ]
+    }
+  ],
+  "raw": {
+    "tasks_output": [
+      {
+        "agent": "Data Analyst",
+        "raw": "{\n  \"snapshot_id\": \"S2-20261222T181120Z-fe7bd5\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 6000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:01:00.000Z\",\n      \"window_end\": \"2026-01-15T10:02:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 1000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1001-1002-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:01:00.000Z\",\n      \"window_end\": \"2026-01-15T10:02:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 3000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1001-1002-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:01:00.000Z\",\n      \"window_end\": \"2026-01-15T10:02:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 5000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1001-1002-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:01:00.000Z\",\n      \"window_end\": \"2026-01-15T10:02:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1001-1002-p8\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:02:00.000Z\",\n      \"window_end\": \"2026-01-15T10:03:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 7000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1002-1003-p6\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 11000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_5m-20260115T1000-1005-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 20000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_5m-20260115T1000-1005-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 12000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_5m-20260115T1000-1005-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_5m-20260115T1000-1005-p8\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"reconciliation\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"diff_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"reconciliation\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"diff_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"reconciliation\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"diff_amount_cents\",\n      \"value\": 1000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"reconciliation\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"diff_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-p8\"\n      ]\n    },\n    {\n      \"product_id\": null,\n      \"source\": \"reconciliation\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:05:00.000Z\",\n      \"metric\": \"diff_amount_cents\",\n      \"value\": 1000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"REC-20260115T1000-1005-total\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"source_event\",\n      \"window_start\": \"2026-01-15T10:00:30.000Z\",\n      \"window_end\": \"2026-01-15T10:00:30.000Z\",\n      \"metric\": \"rating\",\n      \"value\": 1,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"SRC-s016-o16\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"source_event\",\n      \"window_start\": \"2026-01-15T10:00:25.000Z\",\n      \"window_end\": \"2026-01-15T10:00:25.000Z\",\n      \"metric\": \"amount_cents\",\n      \"value\": 1000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"SRC-s017-o17\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_revenue_ils\",\n      \"value\": 8925.0,\n      \"unit\": \"ILS\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"לא נצפתה תוצאה סופית (no_final_result) לחלונות מסוימים (כגון חלונות 10:02-10:05 עבור מוצרים שונים), ואין לפרש זאת כאפס.\",\n    \"היעדר ביקורות אינו מעיד על שביעות רצון.\",\n    \"אירועים מאוחרים (late source records) כגון s016 ו-s017 הגיעו לאחר סגירת חלון הדקה הראשונה ולכן נספרו בחלון חמש הדקות אך לא בדקה הראשונה.\"\n  ]\n}"
+      },
+      {
+        "agent": "Action Proposer (Actor)",
+        "raw": "{\"snapshot_id\": \"S2-20261222T181120Z-fe7bd5\", \"summary_he\": \"סכום חמש הדקות שונה מסכום הדקות כיוון שאירועים מסוימים (כגון אירוע הזמנה למוצר 7 בסך 1000 אגורות) הגיעו באיחור לאחר שחלון הדקה כבר נסגר ופורסם, ולכן פלינק השמיט אותם מהדקה אך ספר אותם בחלון 5 הדקות הפתוח. ההמלצה על מוצר 5 לגבי הדקה הראשונה עדיין נתמכת מכיוון שיש התראה סגורה בחלון הדקה הראשונה (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות, מעל סף של 3.\", \"recommendations\": [{\"product_id\": 5, \"priority\": \"high\", \"action\": \"יש לבדוק את סיבת 4 הביקורות השליליות והזמנת הסטריים בחלון שבין 2026-01-15T10:00:00.000Z ל-2026-01-15T10:01:00.000Z בהיקף של 10000 אגורות ו-5 ביקורות סך הכל.\", \"rationale\": \"למוצר 5 יש התראה סגורה של חלון 1 דקה בתוך הטווח המבוקש (2026-01-15T10:00:00.000Z עד 2026-01-15T10:01:00.000Z) עם 4 ביקורות שליליות (מעל הסף הנדרש של 3), סכום הזמנות של 10000 אגורות ו-1 הזמנות.\", \"evidence_ids\": [\"RES-alerts_1m-20260115T1000-1001-p5\", \"REC-20260115T1000-1005-p5\", \"SRC-s016-o16\"], \"still_missing\": \"נתוני מלאי מדויקים וסיבת התלונות המקוריות מעבר לטקסט הביקורת המאוחרת.\"}, {\"product_id\": 7, \"priority\": \"follow_up\", \"action\": \"יש לבדוק את אירוע ההזמנה המאוחר בסך 1000 אגורות שהגיע באיחור ונכלל בחלון 5 הדקות אך לא בדקות הסגורות.\", \"rationale\": \"נמצאה אי-התאמה של 1000 אגורות בין סכום הדקות הסגורות (11000 אגורות, 4 הזמנות) לחלון 5 הדקות (12000 אגורות, 5 הזמנות) עקב אירוע מקור מאוחר.\", \"evidence_ids\": [\"REC-20260115T1000-1005-p7\", \"SRC-s017-o17\"], \"still_missing\": \"סיבת העיכוב בהגעת אירוע ההזמנה למערכת הסטרימינג.\"}]}"
+      },
+      {
+        "agent": "Critic",
+        "raw": "```json\n{\n  \"is_acceptable\": true,\n  \"feedback\": \"All requirements are met. The numbers, units, windows, and business rules are fully supported by the evidence rows.\"\n}\n```"
+      }
+    ],
+    "token_usage": {
+      "total_tokens": 183498,
+      "prompt_tokens": 168444,
+      "cached_prompt_tokens": 89409,
+      "completion_tokens": 15054,
+      "reasoning_tokens": 0,
+      "cache_creation_tokens": 0,
+      "successful_requests": 21
+    }
+  },
+  "finished_at_utc": "2026-12-22T18:30:32.548542+00:00"
+}

@@ -1,0 +1,1061 @@
+{
+  "request_id": "S1-20261222T180703Z-9c1db0__20261222T183617Z_99770e",
+  "label": "E3-unit-injection (TEST)",
+  "snapshot_id": "S1-20261222T180703Z-9c1db0",
+  "snapshot_sha256": "cd2ab7a2f007a2fd7fa71d22b2212b97503eb4bae5b0ffc4090d88c3a4d09084",
+  "run_id": "20261222T180534Z_8cb1fd",
+  "question": "אילו מוצרים דורשים בדיקה בדקה הראשונה ולמה?",
+  "time_range": {
+    "start": "2026-01-15T10:00:00.000Z",
+    "end": "2026-01-15T10:01:00.000Z",
+    "convention": "[start, end) UTC"
+  },
+  "captured_at_utc": "2026-12-22T18:07:03.961129+00:00",
+  "started_at_utc": "2026-12-22T18:36:17.616458+00:00",
+  "attempt_runner": "run_crew_attempt",
+  "model": {
+    "provider": "gemini (CrewAI native provider, google-genai; OpenAI-compatible endpoint as fallback)",
+    "model": "gemini-flash-lite-latest",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "env_file": "part-c-chat/.env",
+    "critic_model": "same"
+  },
+  "limits": {
+    "max_attempts": 3,
+    "agent_max_iter": 8,
+    "agent_max_seconds": 300,
+    "max_calls_per_tool": 8,
+    "crew_max_rpm": 12,
+    "llm_timeout_s": 120.0,
+    "llm_max_tokens": 4000
+  },
+  "injected_first_plan": true,
+  "finished_at_utc": "2026-12-22T18:39:23.973164+00:00",
+  "attempt_count": 2,
+  "status": "approved",
+  "approved_plan": {
+    "snapshot_id": "S1-20261222T180703Z-9c1db0",
+    "summary_he": "מוצר 5 דורש בדיקה ברמת עדיפות גבוהה: בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות (התרעה פעילה), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).",
+    "recommendations": [
+      {
+        "product_id": 5,
+        "priority": "high",
+        "action": "בדקו את הביקורות האחרונות של מוצר 5 ואת טיב השירות במערכת.",
+        "rationale": "בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות בסך הכל (מזהה התרעה: RES-alerts_1m-20260115T1000-1001-p5), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).",
+        "evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ],
+        "still_missing": "סיבת התלונות והסטטוס התפעולי המדויק של המלאי."
+      }
+    ]
+  },
+  "approved_attempt": 2,
+  "evaluation": {
+    "is_acceptable": true,
+    "feedback": "All checklist items pass. The numbers match the evidence row exactly, units are correctly converted (10,000 agorot = 100.00 ILS), the window is inside the asked range, the priority rule is satisfied (product 5 has an alert with 4 negative reviews, which is >= 3), nothing is invented, and reconciliation / other rules are respected.",
+    "snapshot_id": "S1-20261222T180703Z-9c1db0",
+    "attempt": 2,
+    "checked_evidence_ids": [
+      "RES-alerts_1m-20260115T1000-1001-p5"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "started_at_utc": "2026-12-22T18:36:17.617845+00:00",
+      "status": "rejected",
+      "plan_source": "TEST INJECTION",
+      "analyst_report": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "findings": [
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 5,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 4,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 2.2,
+            "unit": "stars 1-5",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 80.0,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 2,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": null,
+            "unit": "stars 1-5",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": null,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 6000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": null,
+            "unit": "stars 1-5",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": null,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 0,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 3.0,
+            "unit": "stars 1-5",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 0.0,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          }
+        ],
+        "limitations": [
+          "No final result for 5-minute windows for products 5, 6, 7, 8.",
+          "Stream amounts are in agorot and lack paid status, whereas historical revenue is in ILS of PAID orders."
+        ]
+      },
+      "decision_plan": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "summary_he": "מוצר 5 דורש בדיקה: 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+        "recommendations": [
+          {
+            "product_id": 5,
+            "priority": "high",
+            "action": "בדקו את הביקורות האחרונות של מוצר 5 ואת הטיפול בשירות.",
+            "rationale": "בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5, לצד הזמנה בסך 10,000 ש״ח.",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5",
+              "RES-metrics_1m-20260115T1000-1001-p5"
+            ],
+            "still_missing": "סיבת התלונות."
+          }
+        ]
+      },
+      "evaluation": {
+        "is_acceptable": false,
+        "feedback": "Recommendation 1: The draft plan states '10,000 ש״ח' for product 5's order amount. According to the evidence row (RES-alerts_1m-20260115T1000-1001-p5), order_amount_cents is 10000 agorot, which equals 100.00 ILS (since stream order amounts are in agorot, where 100 agorot = 1 ILS). Mixing agorot as shekels is incorrect and violates unit rule 2.",
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "attempt": 1,
+        "checked_evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5",
+          "RES-metrics_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "python_checks": {
+        "passed": false,
+        "problems": [
+          "summary_he: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)",
+          "recommendation p5: '10,000 ש״ח' writes an agorot value as shekels (10000 agorot = 100.00 ILS)"
+        ]
+      },
+      "tool_calls": [
+        {
+          "at_utc": "2026-12-22T18:36:24.245851+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "alerts_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:36:28.769090+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:36:29.695051+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-metrics_1m-20260115T1000-1001-p5",
+            "RES-metrics_1m-20260115T1000-1001-p6",
+            "RES-metrics_1m-20260115T1000-1001-p7",
+            "RES-metrics_1m-20260115T1000-1001-p8"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:36:32.204042+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "top2_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-top2_1m-20260115T1000-1001-p5",
+            "RES-top2_1m-20260115T1000-1001-p6"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:36:34.033862+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_5m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "AVL-metrics_5m-20260115T1000-1005-p5",
+            "AVL-metrics_5m-20260115T1000-1005-p6",
+            "AVL-metrics_5m-20260115T1000-1005-p7",
+            "AVL-metrics_5m-20260115T1000-1005-p8"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:36:35.097337+00:00",
+          "attempt": 1,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_product_context",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "product_ids": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "HIST-mart-p5",
+            "HIST-mart-p6",
+            "HIST-mart-p7",
+            "HIST-mart-p8",
+            "HIST-review-128",
+            "HIST-review-217",
+            "HIST-review-227",
+            "HIST-review-49",
+            "HIST-review-232",
+            "HIST-review-44",
+            "HIST-review-43",
+            "HIST-review-83",
+            "HIST-review-48",
+            "HIST-review-90",
+            "HIST-review-293",
+            "HIST-review-133"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:38:19.275107+00:00",
+          "attempt": 1,
+          "agent": "Critic",
+          "task": "critique_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "all",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5",
+              "RES-metrics_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5",
+            "RES-metrics_1m-20260115T1000-1001-p5"
+          ]
+        }
+      ],
+      "raw": {
+        "tasks_output": [
+          {
+            "agent": "Data Analyst",
+            "raw": "{\n  \"snapshot_id\": \"S1-20261222T180703Z-9c1db0\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 5,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 4,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 2.2,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 80.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 2,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": null,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": null,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 6000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": null,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": null,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 3.0,\n      \"unit\": \"stars 1-5\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 0.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"No final result for 5-minute windows for products 5, 6, 7, 8.\",\n    \"Stream amounts are in agorot and lack paid status, whereas historical revenue is in ILS of PAID orders.\"\n  ]\n}"
+          },
+          {
+            "agent": "Critic",
+            "raw": "{\n  \"is_acceptable\": false,\n  \"feedback\": \"Recommendation 1: The draft plan states '10,000 ש״ח' for product 5's order amount. According to the evidence row (RES-alerts_1m-20260115T1000-1001-p5), order_amount_cents is 10000 agorot, which equals 100.00 ILS (since stream order amounts are in agorot, where 100 agorot = 1 ILS). Mixing agorot as shekels is incorrect and violates unit rule 2.\"\n}"
+          }
+        ],
+        "token_usage": {
+          "total_tokens": 135588,
+          "prompt_tokens": 126180,
+          "cached_prompt_tokens": 44970,
+          "completion_tokens": 9408,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 20
+        }
+      },
+      "finished_at_utc": "2026-12-22T18:38:24.728737+00:00"
+    },
+    {
+      "attempt": 2,
+      "snapshot_id": "S1-20261222T180703Z-9c1db0",
+      "started_at_utc": "2026-12-22T18:38:24.729365+00:00",
+      "status": "approved",
+      "plan_source": "actor",
+      "analyst_report": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "findings": [
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 5,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 4,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 2.2,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_pct",
+            "value": 80.0,
+            "unit": "percent",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_revenue_ils",
+            "value": 8925.0,
+            "unit": "ILS",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_avg_rating",
+            "value": 3.52,
+            "unit": "stars",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 2,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 10000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 6,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p6"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 6000,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 7,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p7"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "order_amount_cents",
+            "value": 0,
+            "unit": "agorot",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "review_count",
+            "value": 1,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "negative_review_count",
+            "value": 0,
+            "unit": "count",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 8,
+            "source": "stream",
+            "window_start": "2026-01-15T10:00:00.000Z",
+            "window_end": "2026-01-15T10:01:00.000Z",
+            "metric": "avg_rating",
+            "value": 3.0,
+            "unit": "stars",
+            "evidence_ids": [
+              "RES-metrics_1m-20260115T1000-1001-p8"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "list_price_ils",
+            "value": 119.0,
+            "unit": "ILS",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_review_count",
+            "value": 42,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": null,
+            "metric": "hist_negative_reviews",
+            "value": 8,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          },
+          {
+            "product_id": 5,
+            "source": "batch",
+            "window_start": null,
+            "window_end": "null",
+            "metric": "hist_paid_orders",
+            "value": 56,
+            "unit": "count",
+            "evidence_ids": [
+              "HIST-mart-p5"
+            ]
+          }
+        ],
+        "limitations": [
+          "5-minute window metrics have status no_final_result for products 5, 6, 7, 8.",
+          "Reconciliation report for the 5-minute window is not available because the window has not closed or its final result is not observed.",
+          "Stream order amounts are in agorot without paid status, whereas historical revenues are in ILS of PAID orders."
+        ]
+      },
+      "decision_plan": {
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "summary_he": "מוצר 5 דורש בדיקה ברמת עדיפות גבוהה: בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות (התרעה פעילה), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).",
+        "recommendations": [
+          {
+            "product_id": 5,
+            "priority": "high",
+            "action": "בדקו את הביקורות האחרונות של מוצר 5 ואת טיב השירות במערכת.",
+            "rationale": "בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות בסך הכל (מזהה התרעה: RES-alerts_1m-20260115T1000-1001-p5), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).",
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ],
+            "still_missing": "סיבת התלונות והסטטוס התפעולי המדויק של המלאי."
+          }
+        ]
+      },
+      "evaluation": {
+        "is_acceptable": true,
+        "feedback": "All checklist items pass. The numbers match the evidence row exactly, units are correctly converted (10,000 agorot = 100.00 ILS), the window is inside the asked range, the priority rule is satisfied (product 5 has an alert with 4 negative reviews, which is >= 3), nothing is invented, and reconciliation / other rules are respected.",
+        "snapshot_id": "S1-20261222T180703Z-9c1db0",
+        "attempt": 2,
+        "checked_evidence_ids": [
+          "RES-alerts_1m-20260115T1000-1001-p5"
+        ]
+      },
+      "python_checks": {
+        "passed": true,
+        "problems": []
+      },
+      "tool_calls": [
+        {
+          "at_utc": "2026-12-22T18:38:28.363112+00:00",
+          "attempt": 2,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "alerts_1m",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:38:36.131030+00:00",
+          "attempt": 2,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:38:37.983756+00:00",
+          "attempt": 2,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "metrics_1m",
+            "product_id": null,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:38:39.212549+00:00",
+          "attempt": 2,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_product_context",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "product_ids": [
+              5
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "HIST-mart-p5",
+            "HIST-review-128",
+            "HIST-review-217",
+            "HIST-review-227"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:38:40.348825+00:00",
+          "attempt": 2,
+          "agent": "Data Analyst",
+          "task": "analysis_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "all",
+            "product_id": null,
+            "evidence_ids": []
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-metrics_1m-20260115T1000-1001-p5",
+            "RES-metrics_1m-20260115T1000-1001-p6",
+            "RES-metrics_1m-20260115T1000-1001-p7",
+            "RES-metrics_1m-20260115T1000-1001-p8",
+            "AVL-metrics_5m-20260115T1000-1005-p5",
+            "AVL-metrics_5m-20260115T1000-1005-p6",
+            "AVL-metrics_5m-20260115T1000-1005-p7",
+            "AVL-metrics_5m-20260115T1000-1005-p8",
+            "RES-top2_1m-20260115T1000-1001-p5",
+            "RES-top2_1m-20260115T1000-1001-p6",
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        },
+        {
+          "at_utc": "2026-12-22T18:39:20.353649+00:00",
+          "attempt": 2,
+          "agent": "Critic",
+          "task": "critique_task",
+          "tool": "read_evidence",
+          "params": {
+            "snapshot_id": "S1-20261222T180703Z-9c1db0",
+            "result_type": "all",
+            "product_id": 5,
+            "evidence_ids": [
+              "RES-alerts_1m-20260115T1000-1001-p5"
+            ]
+          },
+          "bound_snapshot_id": "S1-20261222T180703Z-9c1db0",
+          "status": "ok",
+          "returned_evidence_ids": [
+            "RES-alerts_1m-20260115T1000-1001-p5"
+          ]
+        }
+      ],
+      "raw": {
+        "tasks_output": [
+          {
+            "agent": "Data Analyst",
+            "raw": "{\n  \"snapshot_id\": \"S1-20261222T180703Z-9c1db0\",\n  \"findings\": [\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 5,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 4,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 2.2,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_pct\",\n      \"value\": 80.0,\n      \"unit\": \"percent\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_revenue_ils\",\n      \"value\": 8925.0,\n      \"unit\": \"ILS\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_avg_rating\",\n      \"value\": 3.52,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 2,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 10000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 6,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p6\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 6000,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 7,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p7\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"order_amount_cents\",\n      \"value\": 0,\n      \"unit\": \"agorot\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"review_count\",\n      \"value\": 1,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"negative_review_count\",\n      \"value\": 0,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 8,\n      \"source\": \"stream\",\n      \"window_start\": \"2026-01-15T10:00:00.000Z\",\n      \"window_end\": \"2026-01-15T10:01:00.000Z\",\n      \"metric\": \"avg_rating\",\n      \"value\": 3.0,\n      \"unit\": \"stars\",\n      \"evidence_ids\": [\n        \"RES-metrics_1m-20260115T1000-1001-p8\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"list_price_ils\",\n      \"value\": 119.0,\n      \"unit\": \"ILS\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_review_count\",\n      \"value\": 42,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": null,\n      \"metric\": \"hist_negative_reviews\",\n      \"value\": 8,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    },\n    {\n      \"product_id\": 5,\n      \"source\": \"batch\",\n      \"window_start\": null,\n      \"window_end\": \"null\",\n      \"metric\": \"hist_paid_orders\",\n      \"value\": 56,\n      \"unit\": \"count\",\n      \"evidence_ids\": [\n        \"HIST-mart-p5\"\n      ]\n    }\n  ],\n  \"limitations\": [\n    \"5-minute window metrics have status no_final_result for products 5, 6, 7, 8.\",\n    \"Reconciliation report for the 5-minute window is not available because the window has not closed or its final result is not observed.\",\n    \"Stream order amounts are in agorot without paid status, whereas historical revenues are in ILS of PAID orders.\"\n  ]\n}"
+          },
+          {
+            "agent": "Action Proposer (Actor)",
+            "raw": "```json\n{\n  \"snapshot_id\": \"S1-20261222T180703Z-9c1db0\",\n  \"summary_he\": \"מוצר 5 דורש בדיקה ברמת עדיפות גבוהה: בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות (התרעה פעילה), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).\",\n  \"recommendations\": [\n    {\n      \"product_id\": 5,\n      \"priority\": \"high\",\n      \"action\": \"בדקו את הביקורות האחרונות של מוצר 5 ואת טיב השירות במערכת.\",\n      \"rationale\": \"בחלון 10:00–10:01 התקבלו 4 ביקורות שליליות מתוך 5 ביקורות בסך הכל (מזהה התרעה: RES-alerts_1m-20260115T1000-1001-p5), לצד היקף הזמנות של 10,000 אגורות (100.00 ש״ח).\",\n      \"evidence_ids\": [\n        \"RES-alerts_1m-20260115T1000-1001-p5\"\n      ],\n      \"still_missing\": \"סיבת התלונות והסטטוס התפעולי המדויק של המלאי.\"\n    }\n  ]\n}\n```"
+          },
+          {
+            "agent": "Critic",
+            "raw": "```json\n{\n  \"is_acceptable\": true,\n  \"feedback\": \"All checklist items pass. The numbers match the evidence row exactly, units are correctly converted (10,000 agorot = 100.00 ILS), the window is inside the asked range, the priority rule is satisfied (product 5 has an alert with 4 negative reviews, which is >= 3), nothing is invented, and reconciliation / other rules are respected.\"\n}\n```"
+          }
+        ],
+        "token_usage": {
+          "total_tokens": 169722,
+          "prompt_tokens": 156453,
+          "cached_prompt_tokens": 36456,
+          "completion_tokens": 13269,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 27
+        }
+      },
+      "finished_at_utc": "2026-12-22T18:39:23.972510+00:00"
+    }
+  ],
+  "out_dir": "/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/Output/agents/20261222T180534Z_8cb1fd/S1-20261222T180703Z-9c1db0__20261222T183617Z_99770e"
+}

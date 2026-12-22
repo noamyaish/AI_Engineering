@@ -66,7 +66,7 @@ uv sync --locked
   - הסיבה: מודלי thinking של Gemini מצמידים `thought_signature` לכל קריאה לכלי. ב־endpoint התואם CrewAI משמיט את החתימה, והקריאה נכשלת ב־HTTP 400.
   - מפתח OpenAI ממשיך לעבוד כמו במטלה 1.
 - הטלמטריה של CrewAI ו־OpenTelemetry כבויה.
-- גבולות לקריאה בודדת: `SHOPIL_LLM_TIMEOUT` ‏(120 שניות), `SHOPIL_LLM_MAX_TOKENS` ‏(4000), ו־`SHOPIL_LLM_HTTP_RETRIES` ‏(4). הניסיון החוזר חל רק על 429 ו־503 זמניים.
+- גבולות לקריאה בודדת: `SHOPIL_LLM_TIMEOUT` ‏(120 שניות), `SHOPIL_LLM_MAX_TOKENS` ‏(4000), ו־`SHOPIL_LLM_HTTP_RETRIES` ‏(8, המתנה מ־5 עד 60 שניות). הניסיון החוזר חל רק על 429 ו־503 זמניים.
 - גבולות לקריאות פנימיות, בנפרד מלולאת המבקר:
   - `max_iter` ‏8 לכל סוכן
   - `max_execution_time` ‏300 שניות לכל סוכן

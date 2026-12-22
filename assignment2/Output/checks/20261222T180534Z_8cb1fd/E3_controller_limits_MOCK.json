@@ -1,0 +1,18 @@
+[
+  {
+    "test": "MOCK: 3 rejections",
+    "runner": "MOCK_always_reject",
+    "status": "no_approved_recommendation",
+    "attempts": 3,
+    "approved_plan_shown": false,
+    "message_he": "לא התקבלה המלצה מאושרת אחרי 3 ניסיונות. הטיוטה האחרונה נדחתה ומוצגת רק בתצוגת הבדיקה."
+  },
+  {
+    "test": "MOCK: invalid evaluation",
+    "runner": "MOCK_invalid_evaluation",
+    "status": "error",
+    "attempts": 1,
+    "approved_plan_shown": false,
+    "message_he": "הבקשה הסתיימה בשגיאה מתועדת (שגיאת מודל או פלט שאינו תואם לסכמה). לא מוצגת תשובה ישנה."
+  }
+]

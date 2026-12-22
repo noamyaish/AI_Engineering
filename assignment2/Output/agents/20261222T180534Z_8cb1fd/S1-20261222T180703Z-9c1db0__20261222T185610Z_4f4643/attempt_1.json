@@ -1,0 +1,10 @@
+{
+  "attempt": 1,
+  "snapshot_id": "S1-20261222T180703Z-9c1db0",
+  "started_at_utc": "2026-12-22T18:56:10.791655+00:00",
+  "status": "error",
+  "error_type": "ValueError",
+  "error": "An agent output could not be parsed into its Pydantic schema (analyst=True, plan=True, evaluation=False)",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/shopil_crew.py\", line 420, in run_request\n    raise ValueError(\"An agent output could not be parsed into its Pydantic schema \"\n                     f\"(analyst={res.analyst is not None}, plan={res.plan is not None}, \"\n                     f\"evaluation={res.evaluation is not None})\")\nValueError: An agent output could not be parsed into its Pydantic schema (analyst=True, plan=True, evaluation=False)\n",
+  "finished_at_utc": "2026-12-22T18:56:10.798354+00:00"
+}

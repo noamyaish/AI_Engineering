@@ -1,0 +1,12 @@
+{
+  "run_id": "20261222T180534Z_8cb1fd",
+  "job_cancelled": "acfbb1b0c036d6e70f0772b7216281bb",
+  "removed_topics": [
+    "shopil_20261222T180534Z_8cb1fd_events",
+    "shopil_20261222T180534Z_8cb1fd_metrics_1m",
+    "shopil_20261222T180534Z_8cb1fd_metrics_5m",
+    "shopil_20261222T180534Z_8cb1fd_top2_1m",
+    "shopil_20261222T180534Z_8cb1fd_alerts_1m"
+  ],
+  "evidence_preserved": "/Users/nya/Documents/College/AIEngineering/assignment1/assignment2/Output"
+}
