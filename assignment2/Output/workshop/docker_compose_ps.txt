@@ -1,0 +1,9 @@
+# captured_at_utc: 2026-12-22T10:25:06Z
+# compose project: flink-lesson (kafka-python-lesson/flink_workshop/docker-compose.yml)
+SERVICE       IMAGE                                                                                        STATUS                    PORTS
+jobmanager    flink-lesson-runtime:2.3.0-kafka5.1.0                                                        Up 28 seconds             127.0.0.1:18081->8081/tcp
+kafka         apache/kafka:4.1.2@sha256:5cc2a2fd93fa2687b44015eee04fb2c3edd9e526bd64bf8bec5ff1e268772e0e   Up 34 seconds (healthy)   127.0.0.1:29094->29094/tcp
+sql-gateway   flink-lesson-runtime:2.3.0-kafka5.1.0                                                        Up 28 seconds             127.0.0.1:18083->8083/tcp
+taskmanager   flink-lesson-runtime:2.3.0-kafka5.1.0                                                        Up 28 seconds             6123/tcp, 8081/tcp
+
+docker server 29.9.3

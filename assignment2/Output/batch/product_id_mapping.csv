@@ -1,0 +1,5 @@
+stream_product_id,batch_product_id,status,product_name,category,hist_review_count,hist_avg_rating,hist_negative_reviews,hist_paid_orders,hist_revenue_ils,hist_revenue_unit
+5,5,mapped,מטען מהיר USB-C,אלקטרוניקה,42,3.52,8,56,8925.0,"ILS (paid orders only, historical batch)"
+6,6,mapped,ספל קרמיקה,בית,41,3.71,9,56,3542.9,"ILS (paid orders only, historical batch)"
+7,7,mapped,עכבר ארגונומי,אלקטרוניקה,32,3.81,6,47,12338.0,"ILS (paid orders only, historical batch)"
+8,8,mapped,מעמד לטלפון,אביזרים,37,3.38,7,52,4307.0,"ILS (paid orders only, historical batch)"

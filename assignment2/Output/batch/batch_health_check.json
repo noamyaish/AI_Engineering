@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-22T09:59:55.564111+00:00",
+  "batch_version": {
+    "duckdb_path": "etl-course-demo/warehouse.duckdb",
+    "duckdb_sha256": "a322fb2c7cc248b997a3858047478eb3fa5f82d816a258e2b76fe47d2882f6be",
+    "last_dlt_load_id": "1797169219.904408",
+    "last_dlt_load_at": "2026-12-13T15:40:20.123637+02:00"
+  },
+  "row_counts": {
+    "staging.stg_products": 8,
+    "staging.stg_reviews": 289,
+    "marts.fct_orders": 549,
+    "marts.mart_product_reviews": 8
+  },
+  "checks": {
+    "mart_one_row_per_product": true,
+    "mart_covers_all_products": true,
+    "mart_no_null_keys": true,
+    "ratings_in_range_1_5": true,
+    "no_negative_revenue": true,
+    "review_count_matches_staging": true
+  },
+  "all_passed": true,
+  "product_mapping_summary": {
+    "stream_products": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_mapped": true,
+    "id_rule": "stream product_id == batch product_id (same integer key, stg_products)"
+  },
+  "units": {
+    "batch_revenue": "ILS (paid orders only, historical batch)",
+    "stream_amount": "agorot / cents (order events, no paid status, stream)"
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "send_order": 8,
+    "phase": "LATE",
+    "event_id": "e08",
+    "wiki": "hewiki",
+    "bot": false,
+    "event_time": "2026-01-01 10:00:30.000"
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "run_id": "20261222102926_dc7830",
+  "created_at": "2026-12-22T10:29:26.491723+00:00",
+  "gateway_url": "http://127.0.0.1:18083/v1",
+  "flink_rest_url": "http://127.0.0.1:18081",
+  "bootstrap_servers": "127.0.0.1:29094",
+  "internal_bootstrap_servers": "kafka:19092",
+  "source_topic": "flink_lesson_20261222102926_dc7830_events",
+  "sink_topic": "flink_lesson_20261222102926_dc7830_windows",
+  "phases": {
+    "A": {
+      "status": "sent",
+      "event_ids": [
+        "e01",
+        "e02",
+        "e03",
+        "e04",
+        "e05",
+        "e06"
+      ],
+      "deliveries": [
+        {
+          "partition": 0,
+          "offset": 0
+        },
+        {
+          "partition": 0,
+          "offset": 1
+        },
+        {
+          "partition": 0,
+          "offset": 2
+        },
+        {
+          "partition": 0,
+          "offset": 3
+        },
+        {
+          "partition": 0,
+          "offset": 4
+        },
+        {
+          "partition": 0,
+          "offset": 5
+        }
+      ]
+    },
+    "B": {
+      "status": "sent",
+      "event_ids": [
+        "e07"
+      ],
+      "deliveries": [
+        {
+          "partition": 0,
+          "offset": 6
+        }
+      ]
+    },
+    "LATE": {
+      "status": "sent",
+      "event_ids": [
+        "e08"
+      ],
+      "deliveries": [
+        {
+          "partition": 0,
+          "offset": 7
+        }
+      ]
+    },
+    "C": {
+      "status": "sent",
+      "event_ids": [
+        "e09",
+        "e10",
+        "e11",
+        "e12"
+      ],
+      "deliveries": [
+        {
+          "partition": 0,
+          "offset": 8
+        },
+        {
+          "partition": 0,
+          "offset": 9
+        },
+        {
+          "partition": 0,
+          "offset": 10
+        },
+        {
+          "partition": 0,
+          "offset": 11
+        }
+      ]
+    }
+  },
+  "operations": [
+    {
+      "label": "source_ddl",
+      "handle": "89d465fe-7ec9-415b-935a-a98f7d193e34"
+    },
+    {
+      "label": "sink_ddl",
+      "handle": "115e0b26-a97d-431c-86df-2270d3d2db6a"
+    },
+    {
+      "label": "window_job",
+      "handle": "b80d7e47-fecd-4660-b43b-eac10dfa2864"
+    }
+  ],
+  "input_sha256": "8d1ae6011a294a0bbf529ab88717244c15bf387cc5448e4440259569fc8bc62c",
+  "cleaned": true,
+  "session": "d7a6e17a-0ee8-4645-a8d6-f33dcefd4063",
+  "topics_created": true,
+  "tables_created": true,
+  "job_id": "cd238a1236342eec80734b2805e3130f",
+  "first_window_verified": true,
+  "verified": true
+}

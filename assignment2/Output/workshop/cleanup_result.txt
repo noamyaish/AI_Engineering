@@ -1,0 +1,11 @@
+ממשיכים את הריצה השמורה: 20261222102926_dc7830
+{
+  "run_id": "20261222102926_dc7830",
+  "removed_topics": [
+    "flink_lesson_20261222102926_dc7830_events",
+    "flink_lesson_20261222102926_dc7830_windows"
+  ],
+  "job_cancelled": "cd238a1236342eec80734b2805e3130f",
+  "evidence_preserved": "/Users/nya/Documents/College/AIEngineering/kafka-python-lesson/flink_workshop/Output/docker/20261222102926_dc7830"
+}
+job state after cleanup: CANCELED

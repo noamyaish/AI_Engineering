@@ -1,0 +1,312 @@
+[
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.numRecordsOutPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.numRecordsInPerSecond",
+    "value": "0.06666666666666667"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.idleTimeMsPerSecond",
+    "value": "0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.numRecordsOut",
+    "value": "12"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.accumulatedIdleTimeMs",
+    "value": "0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].numRecordsOutPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.numRecordsInPerSecond",
+    "value": "0.06666666666666667"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].numRecordsInPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.currentWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.numRecordsInErrors",
+    "value": "0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.numRecordsOut",
+    "value": "7"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.watermarkLag",
+    "value": "30673751637"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].numRecordsOut",
+    "value": "7"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].numRecordsOut",
+    "value": "10"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.accumulatedActiveTimeMs",
+    "value": "106736.0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.numRecordsOutPerSecond",
+    "value": "0.06666666666666667"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].numRecordsOutPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].numRecordsInPerSecond",
+    "value": "0.06666666666666667"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.numRecordsIn",
+    "value": "12"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].numRecordsIn",
+    "value": "12"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Calc[2].currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.activeTimeMsPerSecond",
+    "value": "1000.0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.LocalWindowAggregate[3].numRecordsIn",
+    "value": "10"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.pausedTimeMsPerSecond",
+    "value": "0"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.numRecordsIn",
+    "value": "12"
+  },
+  {
+    "operator": "Source: KafkaSource-default_catalog.default_database.lesson_events -> Calc[2] -> LocalWindowAggregate[3]",
+    "id": "0.Source__KafkaSource-default_catalog_default_database_lesson_events.split.flink_lesson_20261222102926_dc7830_events-0.watermark.accumulatedPausedTimeMs",
+    "value": "0"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.numRecordsOutPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].lateRecordsDroppedRate",
+    "value": "0.016666666666666666"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].numRecordsOutPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.numRecordsOutPerSecond",
+    "value": "0.2"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].numLateRecordsDropped",
+    "value": "1"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.numRecordsInPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.numRecordsOut",
+    "value": "22"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.numRecordsOut",
+    "value": "4"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.numRecordsIn",
+    "value": "22"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].numRecordsInPerSecond",
+    "value": "0.05"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.numRecordsOutPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.numRecordsOut",
+    "value": "0"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].currentOutputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].numRecordsOut",
+    "value": "4"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.numRecordsInPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].watermarkLatency",
+    "value": "30673794986"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Committer.numRecordsInPerSecond",
+    "value": "0.2"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].numRecordsInPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].numRecordsIn",
+    "value": "7"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.numRecordsIn",
+    "value": "7"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].numRecordsOut",
+    "value": "4"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.GlobalWindowAggregate[5].numRecordsOutPerSecond",
+    "value": "0.03333333333333333"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].currentInputWatermark",
+    "value": "1767261721000"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.lesson_windows[7]__Writer.numRecordsIn",
+    "value": "4"
+  },
+  {
+    "operator": "GlobalWindowAggregate[5] -> Calc[6] -> lesson_windows[7]: Writer -> lesson_windows[7]: Committer",
+    "id": "0.Calc[6].numRecordsIn",
+    "value": "4"
+  }
+]

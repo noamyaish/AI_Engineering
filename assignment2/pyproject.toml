@@ -1,0 +1,26 @@
+[project]
+name = "shopil-assignment2"
+version = "0.1.0"
+description = "ShopIL assignment 2: Kafka + Flink SQL tumbling windows + CrewAI agent team"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "confluent-kafka>=2.12,<3",
+    "crewai>=1.0",
+    "duckdb>=1.4",
+    "gradio>=5.0",
+    "ipykernel>=6.30,<8",
+    "matplotlib>=3.10,<4",
+    "pandas>=2.3,<4",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "requests>=2.32.5,<3",
+]
+
+[dependency-groups]
+dev = [
+    "nbclient>=0.10,<0.11",
+    "nbformat>=5.10,<6",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,10 @@
+{
+  "gateway": {
+    "productName": "Apache Flink",
+    "version": "2.3.0"
+  },
+  "flink_version": "2.3.0",
+  "taskmanagers": 1,
+  "slots": 2,
+  "kafka_brokers": 1
+}
