@@ -1,0 +1,402 @@
+{
+  "run_id": "20261222T150424Z_d6a466",
+  "created_at_utc": "2026-12-22T15:04:24.683062+00:00",
+  "gateway_url": "http://127.0.0.1:18083/v1",
+  "flink_rest_url": "http://127.0.0.1:18081",
+  "bootstrap_servers": "127.0.0.1:29094",
+  "internal_bootstrap_servers": "kafka:19092",
+  "topic_prefix": "shopil_20261222T150424Z_d6a466_",
+  "source_topic": "shopil_20261222T150424Z_d6a466_events",
+  "result_topics": {
+    "metrics_1m": "shopil_20261222T150424Z_d6a466_metrics_1m",
+    "metrics_5m": "shopil_20261222T150424Z_d6a466_metrics_5m",
+    "top2_1m": "shopil_20261222T150424Z_d6a466_top2_1m",
+    "alerts_1m": "shopil_20261222T150424Z_d6a466_alerts_1m"
+  },
+  "source_group_id": "shopil_flink_20261222T150424Z_d6a466",
+  "input_sha256": "1734ae1ff3b2617de0d09e6055e65ca3f9979078cc6125a1fee0ea809c1a58f9",
+  "contract_dataset_id": "shopil_flink_assignment2_v1",
+  "infrastructure": {
+    "flink": "2.3.0",
+    "kafka": "4.1.2",
+    "kafka_sql_connector": "5.1.0-2.3",
+    "compose_project": "shopil-flink"
+  },
+  "phases": {
+    "A": {
+      "status": "sent",
+      "send_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "event_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s006",
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s002",
+        "s011",
+        "s012",
+        "s013",
+        "s014"
+      ],
+      "started_at_utc": "2026-12-22T15:08:16.205670+00:00",
+      "sent_at_utc": "2026-12-22T15:08:16.727495+00:00",
+      "deliveries": [
+        {
+          "event_id": "s001",
+          "partition": 0,
+          "offset": 0
+        },
+        {
+          "event_id": "s002",
+          "partition": 0,
+          "offset": 1
+        },
+        {
+          "event_id": "s003",
+          "partition": 0,
+          "offset": 2
+        },
+        {
+          "event_id": "s004",
+          "partition": 0,
+          "offset": 3
+        },
+        {
+          "event_id": "s005",
+          "partition": 0,
+          "offset": 4
+        },
+        {
+          "event_id": "s006",
+          "partition": 0,
+          "offset": 5
+        },
+        {
+          "event_id": "s007",
+          "partition": 0,
+          "offset": 6
+        },
+        {
+          "event_id": "s008",
+          "partition": 0,
+          "offset": 7
+        },
+        {
+          "event_id": "s009",
+          "partition": 0,
+          "offset": 8
+        },
+        {
+          "event_id": "s010",
+          "partition": 0,
+          "offset": 9
+        },
+        {
+          "event_id": "s002",
+          "partition": 0,
+          "offset": 10
+        },
+        {
+          "event_id": "s011",
+          "partition": 0,
+          "offset": 11
+        },
+        {
+          "event_id": "s012",
+          "partition": 0,
+          "offset": 12
+        },
+        {
+          "event_id": "s013",
+          "partition": 0,
+          "offset": 13
+        },
+        {
+          "event_id": "s014",
+          "partition": 0,
+          "offset": 14
+        }
+      ],
+      "source_next_offset": 15,
+      "max_source_event_time": "2026-01-15T10:01:04.000Z",
+      "derived_watermark_target": "2026-01-15T10:00:59.000Z"
+    },
+    "B": {
+      "status": "sent",
+      "send_orders": [
+        16
+      ],
+      "event_ids": [
+        "s015"
+      ],
+      "started_at_utc": "2026-12-22T15:28:08.143396+00:00",
+      "sent_at_utc": "2026-12-22T15:28:08.661145+00:00",
+      "deliveries": [
+        {
+          "event_id": "s015",
+          "partition": 0,
+          "offset": 15
+        }
+      ],
+      "source_next_offset": 16,
+      "max_source_event_time": "2026-01-15T10:01:06.000Z",
+      "derived_watermark_target": "2026-01-15T10:01:01.000Z"
+    },
+    "LATE": {
+      "status": "sent",
+      "send_orders": [
+        17,
+        18
+      ],
+      "event_ids": [
+        "s016",
+        "s017"
+      ],
+      "started_at_utc": "2026-12-22T15:28:27.827000+00:00",
+      "sent_at_utc": "2026-12-22T15:28:28.339946+00:00",
+      "deliveries": [
+        {
+          "event_id": "s016",
+          "partition": 0,
+          "offset": 16
+        },
+        {
+          "event_id": "s017",
+          "partition": 0,
+          "offset": 17
+        }
+      ],
+      "source_next_offset": 18,
+      "max_source_event_time": "2026-01-15T10:01:06.000Z",
+      "derived_watermark_target": "2026-01-15T10:01:01.000Z"
+    },
+    "C": {
+      "status": "sent",
+      "send_orders": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "event_ids": [
+        "s018",
+        "s019",
+        "s020",
+        "s021",
+        "s022",
+        "s023",
+        "s024"
+      ],
+      "started_at_utc": "2026-12-22T15:29:05.666400+00:00",
+      "sent_at_utc": "2026-12-22T15:29:06.179912+00:00",
+      "deliveries": [
+        {
+          "event_id": "s018",
+          "partition": 0,
+          "offset": 18
+        },
+        {
+          "event_id": "s019",
+          "partition": 0,
+          "offset": 19
+        },
+        {
+          "event_id": "s020",
+          "partition": 0,
+          "offset": 20
+        },
+        {
+          "event_id": "s021",
+          "partition": 0,
+          "offset": 21
+        },
+        {
+          "event_id": "s022",
+          "partition": 0,
+          "offset": 22
+        },
+        {
+          "event_id": "s023",
+          "partition": 0,
+          "offset": 23
+        },
+        {
+          "event_id": "s024",
+          "partition": 0,
+          "offset": 24
+        }
+      ],
+      "source_next_offset": 25,
+      "max_source_event_time": "2026-01-15T10:05:06.000Z",
+      "derived_watermark_target": "2026-01-15T10:05:01.000Z"
+    }
+  },
+  "verified": {
+    "A": {
+      "at_utc": "2026-12-22T15:08:28.983869+00:00",
+      "counts": {
+        "metrics_1m": 0,
+        "metrics_5m": 0,
+        "top2_1m": 0,
+        "alerts_1m": 0
+      }
+    },
+    "B": {
+      "at_utc": "2026-12-22T15:28:20.910161+00:00",
+      "counts": {
+        "metrics_1m": 4,
+        "metrics_5m": 0,
+        "top2_1m": 2,
+        "alerts_1m": 1
+      }
+    },
+    "LATE": {
+      "at_utc": "2026-12-22T15:28:40.593620+00:00",
+      "counts": {
+        "metrics_1m": 4,
+        "metrics_5m": 0,
+        "top2_1m": 2,
+        "alerts_1m": 1
+      }
+    },
+    "C": {
+      "at_utc": "2026-12-22T15:29:18.409379+00:00",
+      "counts": {
+        "metrics_1m": 9,
+        "metrics_5m": 4,
+        "top2_1m": 5,
+        "alerts_1m": 1
+      }
+    }
+  },
+  "operations": [
+    {
+      "index": 1,
+      "label": "source",
+      "handle": "b74c8fb8-3621-4dda-92ee-1bec3004fde1",
+      "submitted_at_utc": "2026-12-22T15:04:41.098254+00:00"
+    },
+    {
+      "index": 2,
+      "label": "sink_metrics_1m",
+      "handle": "5a4a68af-84f5-4c6c-92a0-92303d08eb91",
+      "submitted_at_utc": "2026-12-22T15:04:41.760388+00:00"
+    },
+    {
+      "index": 3,
+      "label": "sink_metrics_5m",
+      "handle": "aecf8c81-ab44-4f67-871a-7c5864353fe1",
+      "submitted_at_utc": "2026-12-22T15:04:42.088236+00:00"
+    },
+    {
+      "index": 4,
+      "label": "sink_top2_1m",
+      "handle": "5195bade-5598-4f37-86d4-0130979482c2",
+      "submitted_at_utc": "2026-12-22T15:04:42.415364+00:00"
+    },
+    {
+      "index": 5,
+      "label": "sink_alerts_1m",
+      "handle": "a99639b1-017f-42f4-a140-e94af94c3dc6",
+      "submitted_at_utc": "2026-12-22T15:04:42.744633+00:00"
+    },
+    {
+      "index": 6,
+      "label": "dedup_view",
+      "handle": "71c67edc-fe57-4f19-85af-3619110112d3",
+      "submitted_at_utc": "2026-12-22T15:04:43.071015+00:00"
+    },
+    {
+      "index": 7,
+      "label": "valid_view",
+      "handle": "99319e12-d2dc-4b71-8857-426c0198700a",
+      "submitted_at_utc": "2026-12-22T15:04:43.391434+00:00"
+    },
+    {
+      "index": 8,
+      "label": "metrics_1m_view",
+      "handle": "0d8e0dca-4940-4e7d-8438-506b733ae7de",
+      "submitted_at_utc": "2026-12-22T15:04:43.707806+00:00"
+    },
+    {
+      "index": 9,
+      "label": "metrics_5m_view",
+      "handle": "bea031fb-ee53-42ec-9dc5-17ff56489c99",
+      "submitted_at_utc": "2026-12-22T15:04:44.021485+00:00"
+    },
+    {
+      "index": 10,
+      "label": "top2_view",
+      "handle": "e53bd140-3ab2-4da4-8cb9-744deac8016a",
+      "submitted_at_utc": "2026-12-22T15:04:44.341649+00:00"
+    },
+    {
+      "index": 11,
+      "label": "alerts_view",
+      "handle": "3ae23577-e953-4b94-807d-1b92fe32eca6",
+      "submitted_at_utc": "2026-12-22T15:04:44.670283+00:00"
+    },
+    {
+      "index": 12,
+      "label": "describe_shopil_valid_events",
+      "handle": "2b3593b2-cccf-48dc-8275-f1c4de03aeb8",
+      "submitted_at_utc": "2026-12-22T15:04:48.921131+00:00"
+    },
+    {
+      "index": 13,
+      "label": "explain_changelog_mode",
+      "handle": "f8b58251-1831-4948-9a6c-a78313651f27",
+      "submitted_at_utc": "2026-12-22T15:04:49.262198+00:00"
+    },
+    {
+      "index": 14,
+      "label": "statement_set",
+      "handle": "1db38eb7-681d-492f-990e-46bdd6485299",
+      "submitted_at_utc": "2026-12-22T15:05:16.833290+00:00"
+    }
+  ],
+  "cleaned": true,
+  "session": "0663ade3-71cc-494a-b149-2b96e7a81e5c",
+  "topics_created": true,
+  "ddl_done": [
+    "alerts_view",
+    "dedup_view",
+    "metrics_1m_view",
+    "metrics_5m_view",
+    "sink_alerts_1m",
+    "sink_metrics_1m",
+    "sink_metrics_5m",
+    "sink_top2_1m",
+    "source",
+    "top2_view",
+    "valid_view"
+  ],
+  "tables_created": true,
+  "job_id": "e8df565bbf2e1ed27c0a2447d905dbd8",
+  "job_started_at_utc": "2026-12-22T15:05:18.384489+00:00",
+  "cleaned_at_utc": "2026-12-22T15:30:10.349596+00:00"
+}

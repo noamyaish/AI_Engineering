@@ -1,0 +1,28 @@
+{
+  "resultType": "PAYLOAD",
+  "isQueryResult": false,
+  "resultKind": "SUCCESS",
+  "results": {
+    "columns": [
+      {
+        "name": "result",
+        "logicalType": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "length": 2147483647
+        },
+        "comment": null
+      }
+    ],
+    "rowFormat": "JSON",
+    "data": [
+      {
+        "kind": "INSERT",
+        "fields": [
+          "OK"
+        ]
+      }
+    ]
+  },
+  "nextResultUri": "/v1/sessions/0663ade3-71cc-494a-b149-2b96e7a81e5c/operations/5a4a68af-84f5-4c6c-92a0-92303d08eb91/result/1"
+}

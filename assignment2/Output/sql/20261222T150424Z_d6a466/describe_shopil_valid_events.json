@@ -1,0 +1,58 @@
+[
+  {
+    "name": "event_id",
+    "type": "STRING",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "kind",
+    "type": "STRING",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "event_time",
+    "type": "TIMESTAMP(3) *ROWTIME*",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "product_id",
+    "type": "INT",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "amount_cents",
+    "type": "BIGINT",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "rating",
+    "type": "INT",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  },
+  {
+    "name": "text",
+    "type": "STRING",
+    "null": true,
+    "key": null,
+    "extras": null,
+    "watermark": null
+  }
+]

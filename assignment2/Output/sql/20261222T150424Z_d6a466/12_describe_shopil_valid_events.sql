@@ -1,0 +1,1 @@
+DESCRIBE shopil_valid_events;
