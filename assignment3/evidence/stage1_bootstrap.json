@@ -1,0 +1,53 @@
+{
+  "step": "bootstrap",
+  "started_at": "2026-12-27T13:49:20.185207+00:00",
+  "minio_bucket": {
+    "bucket": "league-warehouse",
+    "status": "exists"
+  },
+  "polaris": {
+    "catalog": "league",
+    "catalog_status": "exists",
+    "namespace": "bank_service",
+    "namespace_status": "exists",
+    "principals": [
+      {
+        "principal": "flink_writer",
+        "status": "exists",
+        "principal_role": "league_writer_pr",
+        "catalog_role": "league_writer",
+        "privileges": [
+          "CATALOG_MANAGE_CONTENT"
+        ]
+      },
+      {
+        "principal": "doris_reader",
+        "status": "exists",
+        "principal_role": "league_reader_pr",
+        "catalog_role": "league_reader",
+        "privileges": [
+          "CATALOG_READ_PROPERTIES",
+          "NAMESPACE_LIST",
+          "NAMESPACE_READ_PROPERTIES",
+          "TABLE_LIST",
+          "TABLE_READ_PROPERTIES",
+          "TABLE_READ_DATA"
+        ]
+      }
+    ]
+  },
+  "doris": {
+    "root_password": "existing",
+    "catalog": "lake",
+    "catalog_status": "exists",
+    "lake_databases": [
+      "bank_service",
+      "information_schema",
+      "mysql"
+    ],
+    "cube_user": "cube_reader",
+    "cube_user_status": "exists",
+    "cube_user_grant": "SELECT_PRIV ON lake.bank_service.*"
+  },
+  "finished_at": "2026-12-27T13:49:20.446160+00:00"
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "case_pack_id": "BANK-SERVICE-LEAGUE-2026-V1",
+  "language": "he",
+  "synthetic_only": true,
+  "official_case_count": 20,
+  "rounds": 2,
+  "league_denominator": 20,
+  "mapping_instructions_he": "כל קבוצה מקבלת מופע אחד של כל מקרה. יש למפות branch_slot A/B לשני סניפים אמיתיים בסביבת ההדגמה, ואת customer_slot ללקוח באותו סניף. הנציג והמעריך נבחרים לפי ההרשאות; ציונים אינם כלולים בחבילה זו.",
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "round": 1,
+      "branch_slot": "A",
+      "customer_slot": 1,
+      "service_type": "account_information",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בקשת הסבר על רכיבי דף חשבון",
+      "success_criterion_he": "הסבר את התנועות ואת היתרה מתוך נתוני הדוגמה; ציין את מועד הנתונים."
+    },
+    {
+      "case_id": "CASE-02",
+      "round": 1,
+      "branch_slot": "B",
+      "customer_slot": 1,
+      "service_type": "statement_copy",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בקשת העתק דף חשבון",
+      "success_criterion_he": "אתר את התקופה הנכונה וספק הפניה למסמך סינתטי עם תיעוד מסירה."
+    },
+    {
+      "case_id": "CASE-03",
+      "round": 1,
+      "branch_slot": "A",
+      "customer_slot": 2,
+      "service_type": "card_block",
+      "priority": "urgent",
+      "first_response_target_minutes": 5,
+      "title_he": "דיווח על כרטיס שאבד",
+      "success_criterion_he": "זהה צורך בחסימה מדומה, תעד את הפעולה והסבר את הצעד הבא."
+    },
+    {
+      "case_id": "CASE-04",
+      "round": 1,
+      "branch_slot": "B",
+      "customer_slot": 2,
+      "service_type": "transfer_status",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "בירור סטטוס העברה",
+      "success_criterion_he": "אתר את ההעברה המדומה, הסבר את הסטטוס ותעד המשך בירור במידת הצורך."
+    },
+    {
+      "case_id": "CASE-05",
+      "round": 1,
+      "branch_slot": "A",
+      "customer_slot": 1,
+      "service_type": "contact_update",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "עדכון כתובת התקשרות",
+      "success_criterion_he": "אמת את הבקשה בערוץ ההדגמה, עדכן פרטי דוגמה ותעד אישור."
+    },
+    {
+      "case_id": "CASE-06",
+      "round": 1,
+      "branch_slot": "B",
+      "customer_slot": 1,
+      "service_type": "fee_explanation",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בירור עמלה",
+      "success_criterion_he": "הסבר את בסיס החיוב מתוך טבלת התעריפים הסינתטית ואת ערוץ הערעור."
+    },
+    {
+      "case_id": "CASE-07",
+      "round": 1,
+      "branch_slot": "A",
+      "customer_slot": 2,
+      "service_type": "digital_access",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "תקלה בגישה לאזור האישי",
+      "success_criterion_he": "תעד אבחון ופתרון או הסלמה; אל תבקש סיסמה של הלקוח."
+    },
+    {
+      "case_id": "CASE-08",
+      "round": 1,
+      "branch_slot": "B",
+      "customer_slot": 2,
+      "service_type": "appointment",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "תיאום פגישה בסניף",
+      "success_criterion_he": "קבע פגישה מדומה, ציין מועד וסניף ותעד אישור לקוח."
+    },
+    {
+      "case_id": "CASE-09",
+      "round": 1,
+      "branch_slot": "A",
+      "customer_slot": 1,
+      "service_type": "standing_order",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "בירור הוראת קבע",
+      "success_criterion_he": "אתר את ההוראה המדומה והסבר את מצבה ואת אפשרויות ההמשך."
+    },
+    {
+      "case_id": "CASE-10",
+      "round": 1,
+      "branch_slot": "B",
+      "customer_slot": 1,
+      "service_type": "document_receipt",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "אישור קבלת מסמך",
+      "success_criterion_he": "אשר איזה מסמך התקבל, מה חסר ומי מטפל בהמשך."
+    },
+    {
+      "case_id": "CASE-11",
+      "round": 2,
+      "branch_slot": "A",
+      "customer_slot": 2,
+      "service_type": "duplicate_charge",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "דיווח על חיוב כפול",
+      "success_criterion_he": "זהה זוג תנועות חשוד, פתח בירור מתועד והסבר ללקוח את התהליך המדומה."
+    },
+    {
+      "case_id": "CASE-12",
+      "round": 2,
+      "branch_slot": "B",
+      "customer_slot": 2,
+      "service_type": "card_delivery",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בירור מסירת כרטיס",
+      "success_criterion_he": "הצג סטטוס משלוח סינתטי ופעולה הבאה אם המשלוח מתעכב."
+    },
+    {
+      "case_id": "CASE-13",
+      "round": 2,
+      "branch_slot": "A",
+      "customer_slot": 1,
+      "service_type": "transaction_alert",
+      "priority": "urgent",
+      "first_response_target_minutes": 5,
+      "title_he": "התראה על פעולה לא מוכרת",
+      "success_criterion_he": "תעד את הדיווח, הגבל פעולה מדומה לפי התרחיש והעבר לבדיקה."
+    },
+    {
+      "case_id": "CASE-14",
+      "round": 2,
+      "branch_slot": "B",
+      "customer_slot": 1,
+      "service_type": "account_confirmation",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בקשת אישור ניהול חשבון",
+      "success_criterion_he": "הפק אישור סינתטי למידע המורשה ותעד מסירה ללקוח."
+    },
+    {
+      "case_id": "CASE-15",
+      "round": 2,
+      "branch_slot": "A",
+      "customer_slot": 2,
+      "service_type": "cash_withdrawal",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "דיווח על תקלה במשיכת מזומן",
+      "success_criterion_he": "תעד מיקום וזמן סינתטיים, פתח בירור והסבר המשך טיפול."
+    },
+    {
+      "case_id": "CASE-16",
+      "round": 2,
+      "branch_slot": "B",
+      "customer_slot": 2,
+      "service_type": "accessibility_support",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בקשת סיוע נגיש",
+      "success_criterion_he": "בחר ערוץ מתאים מתוך התרחיש ותעד פתרון ונגישות ללא מידע רגיש נוסף."
+    },
+    {
+      "case_id": "CASE-17",
+      "round": 2,
+      "branch_slot": "A",
+      "customer_slot": 1,
+      "service_type": "service_complaint",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "תלונה על טיפול קודם",
+      "success_criterion_he": "אתר את השירות המדומה הקודם, תעד תלונה ואחראי להמשך."
+    },
+    {
+      "case_id": "CASE-18",
+      "round": 2,
+      "branch_slot": "B",
+      "customer_slot": 1,
+      "service_type": "beneficiary_update",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "בקשה לעדכון מוטב",
+      "success_criterion_he": "אמת בתהליך הדוגמה את הבקשה ועדכן רשומה סינתטית עם תיעוד."
+    },
+    {
+      "case_id": "CASE-19",
+      "round": 2,
+      "branch_slot": "A",
+      "customer_slot": 2,
+      "service_type": "notification_failure",
+      "priority": "high",
+      "first_response_target_minutes": 10,
+      "title_he": "אי קבלת הודעת שירות",
+      "success_criterion_he": "אבחן פרטי קשר והגדרות דוגמה, בדוק משלוח מדומה וסכם טיפול."
+    },
+    {
+      "case_id": "CASE-20",
+      "round": 2,
+      "branch_slot": "B",
+      "customer_slot": 2,
+      "service_type": "follow_up_closure",
+      "priority": "normal",
+      "first_response_target_minutes": 30,
+      "title_he": "מעקב וסגירת טיפול שהוסלם",
+      "success_criterion_he": "אסוף את תוצאת הטיפול, הודע ללקוח ותעד את תנאי הסגירה."
+    }
+  ]
+}

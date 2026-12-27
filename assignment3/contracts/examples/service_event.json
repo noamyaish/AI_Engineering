@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "event_id": "T01-E0001",
+  "service_id": "T01-S0001",
+  "case_id": "CASE-01",
+  "team_id": "T01",
+  "branch_id": "101",
+  "manager_id": "M101",
+  "representative_id": "R101A",
+  "customer_id": "C101A",
+  "event_type": "service_opened",
+  "event_version": 1,
+  "occurred_at": "2026-12-15T08:00:00Z",
+  "ingested_at": "2026-12-15T08:00:01Z",
+  "service_type": "account_information",
+  "priority": "normal",
+  "channel": "chat",
+  "status": "open"
+}

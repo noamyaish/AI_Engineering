@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a3.bank-league.local/contracts/team_service_results.schema.json",
+  "title": "team_service_results.jsonl line, shared contract version 1",
+  "description": "Exactly 20 lines per team, one per case_id of the official pack, including untouched cases (service null, evaluations empty). No ready-made score field: the central copy recomputes Q/C/S/D from these levels and the official SLA targets. Identity, case pack, the 20 unique ids and evaluator authority are verified on import.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "case_pack_id", "team_id", "case_id", "result_version",
+    "submission_commit", "service", "evaluations", "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "case_pack_id": {"const": "BANK-SERVICE-LEAGUE-2026-V1"},
+    "team_id": {"type": "string", "pattern": "^T[0-9]{2}$"},
+    "case_id": {"type": "string", "pattern": "^CASE-(0[1-9]|1[0-9]|20)$"},
+    "result_version": {"type": "integer", "minimum": 1, "description": "Grows on every change of this case snapshot; content of a published version never changes."},
+    "submission_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Full Git SHA of the submission."},
+    "service": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service_id", "branch_id", "customer_id", "representative_id", "manager_id",
+            "state_version", "status", "opened_at", "first_response_at", "closure_ref"
+          ],
+          "properties": {
+            "service_id": {"type": "string", "pattern": "^T[0-9]{2}-S[0-9]{4,}$"},
+            "branch_id": {"type": "string", "pattern": "^[0-9]{3}$"},
+            "customer_id": {"type": "string", "pattern": "^C[0-9]{3}[A-Z]$"},
+            "representative_id": {"type": "string", "pattern": "^R[0-9]{3}[A-Z]$"},
+            "manager_id": {"type": "string", "pattern": "^M[0-9]{3}$"},
+            "state_version": {"type": "integer", "minimum": 1},
+            "status": {"enum": ["open", "in_progress", "resolved", "closed"]},
+            "opened_at": {"$ref": "#/$defs/utc_timestamp"},
+            "first_response_at": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/utc_timestamp"}]},
+            "closure_ref": {
+              "oneOf": [
+                {"type": "null"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["event_id", "event_version"],
+                  "properties": {
+                    "event_id": {"type": "string", "pattern": "^T[0-9]{2}-E[0-9]{4,}$"},
+                    "event_version": {"type": "integer", "minimum": 1}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evaluation_id", "evaluation_version", "status", "evaluator_id", "approver_id",
+          "q_levels", "d_levels", "customer_rating", "evaluated_service_version",
+          "evaluated_closure_event_id", "data_origin"
+        ],
+        "properties": {
+          "evaluation_id": {"type": "string", "pattern": "^T[0-9]{2}-V[0-9]{4,}$"},
+          "evaluation_version": {"type": "integer", "minimum": 1},
+          "status": {"enum": ["draft", "approved", "superseded", "revoked"]},
+          "evaluator_id": {"type": "string", "minLength": 1, "maxLength": 64},
+          "approver_id": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1, "maxLength": 64}]},
+          "q_levels": {"$ref": "#/$defs/q_levels"},
+          "d_levels": {"$ref": "#/$defs/d_levels"},
+          "customer_rating": {"type": "integer", "minimum": 1, "maximum": 5},
+          "evaluated_service_version": {"type": "integer", "minimum": 1},
+          "evaluated_closure_event_id": {"type": "string", "pattern": "^T[0-9]{2}-E[0-9]{4,}$"},
+          "data_origin": {"enum": ["demo", "official"]}
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "ref"],
+        "properties": {
+          "kind": {"enum": ["kafka_offset", "flink_job", "iceberg_snapshot", "test_run", "document"]},
+          "ref": {"type": "string", "minLength": 1, "maxLength": 300}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "level": {"enum": ["missing", "partial", "complete"]},
+    "q_levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_identification", "solution_correctness", "handling_completeness", "explanation_clarity"],
+      "properties": {
+        "request_identification": {"$ref": "#/$defs/level"},
+        "solution_correctness": {"$ref": "#/$defs/level"},
+        "handling_completeness": {"$ref": "#/$defs/level"},
+        "explanation_clarity": {"$ref": "#/$defs/level"}
+      }
+    },
+    "d_levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_description", "actions_taken", "handling_outcome", "follow_up_or_closure"],
+      "properties": {
+        "request_description": {"$ref": "#/$defs/level"},
+        "actions_taken": {"$ref": "#/$defs/level"},
+        "handling_outcome": {"$ref": "#/$defs/level"},
+        "follow_up_or_closure": {"$ref": "#/$defs/level"}
+      }
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    }
+  }
+}

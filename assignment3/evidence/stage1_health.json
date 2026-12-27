@@ -1,0 +1,147 @@
+{
+  "step": "health",
+  "checked_at": "2026-12-27T14:28:54.548479+00:00",
+  "compose_project": "a3-bank-league",
+  "services": {
+    "cube": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "cubejs/cube:v1.8.39@sha256:86879980192b42d915ee85981137a77fb4757cee816e2159ab08d5f28be7b0f8"
+    },
+    "doris": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "apache/doris:all-in-one-4.1.5@sha256:7c9c0348659d3229c667246926bb8cc72d0593cef9945126c5cf8fda92fcebab"
+    },
+    "jobmanager": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "a3-flink:1.20.3-iceberg1.9.2"
+    },
+    "kafka": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed"
+    },
+    "kafka-init": {
+      "state": "exited",
+      "health": null,
+      "exit_code": 0,
+      "image": "apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed"
+    },
+    "minio": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "a3-minio:RELEASE.2025-10-15T17-29-55Z"
+    },
+    "polaris": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "apache/polaris:1.9.1@sha256:f2a9a03f4e6ef40045c629bbd0d83d404f638e5900759438f5f4b6711a93d61c"
+    },
+    "polaris-bootstrap": {
+      "state": "exited",
+      "health": null,
+      "exit_code": 0,
+      "image": "apache/polaris-admin-tool:1.9.1@sha256:813fddcd6e335e31e754d50fd47c3a3fb3e7fbbd20f015556a45990152c57e56"
+    },
+    "postgres": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "postgres:17.7@sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4"
+    },
+    "sqlgateway": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "a3-flink:1.20.3-iceberg1.9.2"
+    },
+    "superset": {
+      "state": "running",
+      "health": "healthy",
+      "exit_code": 0,
+      "image": "a3-superset:6.1.0"
+    },
+    "superset-init": {
+      "state": "exited",
+      "health": null,
+      "exit_code": 0,
+      "image": "a3-superset:6.1.0"
+    },
+    "taskmanager": {
+      "state": "running",
+      "health": null,
+      "exit_code": 0,
+      "image": "a3-flink:1.20.3-iceberg1.9.2"
+    }
+  },
+  "checks": {
+    "minio": {
+      "ok": true
+    },
+    "polaris": {
+      "ok": true,
+      "catalog": "league",
+      "namespaces": [
+        "bank_service"
+      ],
+      "principals": [
+        "doris_reader",
+        "flink_writer",
+        "root"
+      ],
+      "doris_reader_create_namespace_status": 403
+    },
+    "kafka": {
+      "ok": true,
+      "brokers": 1,
+      "topics": {
+        "bank.service.events": 3,
+        "bank.service.evaluations": 3,
+        "bank.service.rejected": 3
+      }
+    },
+    "flink": {
+      "ok": true,
+      "flink_version": "1.20.3",
+      "taskmanagers": 1,
+      "slots_total": 2,
+      "jobs_running": 0,
+      "sql_gateway": {
+        "productName": "Apache Flink",
+        "version": "1.20.3"
+      }
+    },
+    "doris": {
+      "ok": true,
+      "version": "5.7.99",
+      "alive_frontends": 1,
+      "alive_backends": 1,
+      "cube_user_sees": [
+        "bank_service"
+      ]
+    },
+    "cube": {
+      "ok": true,
+      "meta_status": 200,
+      "cubes": [],
+      "forged_token_status": 403
+    },
+    "cube_sql": {
+      "ok": true,
+      "select_1": 1,
+      "wrong_password_rejected": true
+    },
+    "superset": {
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a3.bank-league.local/contracts/service_evaluation.schema.json",
+  "title": "Service evaluation message (topic bank.service.evaluations, key team_id:service_id)",
+  "description": "Lifecycle of a versioned evaluation: a version is submitted (draft), then approved or revoked. There is no score field: the score is computed once, in Cube, from the levels and the official SLA of the case pack. Authority (who may approve) is checked by the application, not trusted from this message.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "message_id", "action", "evaluation_id", "evaluation_version",
+    "team_id", "case_id", "service_id", "evaluated_service_version",
+    "evaluated_closure_event_id", "actor_id", "actor_role", "data_origin", "occurred_at"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "message_id": {"type": "string", "pattern": "^T[0-9]{2}-EV[0-9]{4,}$", "description": "Stable id for deduplication."},
+    "action": {"enum": ["submitted", "approved", "revoked"]},
+    "evaluation_id": {"type": "string", "pattern": "^T[0-9]{2}-V[0-9]{4,}$"},
+    "evaluation_version": {"type": "integer", "minimum": 1},
+    "team_id": {"type": "string", "pattern": "^T[0-9]{2}$"},
+    "case_id": {"type": "string", "pattern": "^CASE-(0[1-9]|1[0-9]|20)$"},
+    "service_id": {"type": "string", "pattern": "^T[0-9]{2}-S[0-9]{4,}$"},
+    "evaluated_service_version": {"type": "integer", "minimum": 1, "description": "event_version of the closing event that was evaluated."},
+    "evaluated_closure_event_id": {"type": "string", "pattern": "^T[0-9]{2}-E[0-9]{4,}$"},
+    "actor_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "actor_role": {"enum": ["evaluator", "competition_admin"]},
+    "data_origin": {"enum": ["demo", "official"], "description": "Local demo evaluations are marked demo and never count in the official league."},
+    "occurred_at": {"$ref": "#/$defs/utc_timestamp"},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 500},
+    "q_levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_identification", "solution_correctness", "handling_completeness", "explanation_clarity"],
+      "properties": {
+        "request_identification": {"$ref": "#/$defs/level"},
+        "solution_correctness": {"$ref": "#/$defs/level"},
+        "handling_completeness": {"$ref": "#/$defs/level"},
+        "explanation_clarity": {"$ref": "#/$defs/level"}
+      }
+    },
+    "d_levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_description", "actions_taken", "handling_outcome", "follow_up_or_closure"],
+      "properties": {
+        "request_description": {"$ref": "#/$defs/level"},
+        "actions_taken": {"$ref": "#/$defs/level"},
+        "handling_outcome": {"$ref": "#/$defs/level"},
+        "follow_up_or_closure": {"$ref": "#/$defs/level"}
+      }
+    },
+    "customer_rating": {"type": "integer", "minimum": 1, "maximum": 5},
+    "rating_source": {"enum": ["simulated_customer", "examiner"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"action": {"const": "submitted"}}},
+      "then": {
+        "required": ["q_levels", "d_levels", "customer_rating", "rating_source", "rationale"],
+        "properties": {"actor_role": {"const": "evaluator"}}
+      },
+      "else": {
+        "not": {"anyOf": [
+          {"required": ["q_levels"]}, {"required": ["d_levels"]},
+          {"required": ["customer_rating"]}, {"required": ["rating_source"]}
+        ]}
+      }
+    },
+    {
+      "if": {"properties": {"action": {"const": "revoked"}}},
+      "then": {"required": ["rationale"]}
+    }
+  ],
+  "$defs": {
+    "level": {"enum": ["missing", "partial", "complete"], "description": "0, 12.5 or 25 points."},
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    }
+  }
+}

@@ -1,0 +1,334 @@
+# Assignment 3 - bank service league. One isolated Compose project.
+# Every published port binds to 127.0.0.1 only. Secrets come from .env
+# (create it with: uv run python -m league.init_env).
+# Versions and images follow paulavrahami/kafka-python-lesson @ fe0271c.
+name: a3-bank-league
+
+x-polaris-db: &polaris-db
+  POLARIS_PERSISTENCE_TYPE: relational-jdbc
+  POLARIS_PERSISTENCE_RELATIONAL_JDBC_DATABASE_TYPE: postgresql
+  QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/polaris?currentSchema=polaris_schema
+  QUARKUS_DATASOURCE_USERNAME: polaris
+  QUARKUS_DATASOURCE_PASSWORD: ${A3_POLARIS_DB_PASSWORD:?run league.init_env}
+
+x-flink: &flink
+  image: a3-flink:1.20.3-iceberg1.9.2
+  build:
+    context: ./docker
+    dockerfile: Flink.Dockerfile
+  volumes:
+    - flink-state:/opt/flink/var
+  environment:
+    # S3FileIO inside Flink writes Iceberg files to MinIO (no STS in the lab).
+    AWS_ACCESS_KEY_ID: ${A3_MINIO_ROOT_USER:?run league.init_env}
+    AWS_SECRET_ACCESS_KEY: ${A3_MINIO_ROOT_PASSWORD:?run league.init_env}
+    AWS_REGION: us-east-1
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jobmanager
+      rest.address: jobmanager
+      rest.bind-address: 0.0.0.0
+      jobmanager.memory.process.size: 1024m
+      taskmanager.memory.process.size: 1536m
+      taskmanager.numberOfTaskSlots: 2
+      parallelism.default: 1
+      state.backend.type: hashmap
+      state.checkpoint-storage: filesystem
+      state.checkpoints.dir: file:///opt/flink/var/checkpoints
+      state.savepoints.dir: file:///opt/flink/var/savepoints
+      execution.checkpointing.interval: 10s
+      execution.checkpointing.mode: EXACTLY_ONCE
+      execution.checkpointing.externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+
+services:
+  # --- Catalog metadata (not the business warehouse) -----------------------
+  postgres:
+    image: postgres:17.7@sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4
+    environment:
+      POSTGRES_DB: polaris
+      POSTGRES_USER: polaris
+      POSTGRES_PASSWORD: ${A3_POLARIS_DB_PASSWORD:?run league.init_env}
+    volumes:
+      - polaris-db:/var/lib/postgresql/data
+      - ./docker/polaris-init.sql:/docker-entrypoint-initdb.d/01-polaris.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U polaris -d polaris']
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  polaris-bootstrap:
+    image: apache/polaris-admin-tool:1.9.1@sha256:813fddcd6e335e31e754d50fd47c3a3fb3e7fbbd20f015556a45990152c57e56
+    environment:
+      <<: *polaris-db
+      JAVA_OPTS_APPEND: -Xmx384m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Idempotent: an already bootstrapped realm is reported and left unchanged.
+    command: [bootstrap, '--realm=POLARIS', '--credential=POLARIS,${A3_POLARIS_ROOT_CLIENT_ID:-root},${A3_POLARIS_ROOT_CLIENT_SECRET:?run league.init_env}']
+    restart: 'no'
+
+  # --- Object storage for Iceberg ------------------------------------------
+  minio:
+    image: a3-minio:RELEASE.2025-10-15T17-29-55Z
+    build:
+      context: ./docker
+      dockerfile: Minio.Dockerfile
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER: ${A3_MINIO_ROOT_USER:?run league.init_env}
+      MINIO_ROOT_PASSWORD: ${A3_MINIO_ROOT_PASSWORD:?run league.init_env}
+    ports:
+      - '127.0.0.1:${A3_MINIO_PORT:-29000}:9000'
+      - '127.0.0.1:${A3_MINIO_CONSOLE_PORT:-29001}:9001'
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, 'http://localhost:9000/minio/health/ready']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  # --- Iceberg REST catalog --------------------------------------------------
+  polaris:
+    image: apache/polaris:1.9.1@sha256:f2a9a03f4e6ef40045c629bbd0d83d404f638e5900759438f5f4b6711a93d61c
+    depends_on:
+      polaris-bootstrap:
+        condition: service_completed_successfully
+      minio:
+        condition: service_healthy
+    environment:
+      <<: *polaris-db
+      POLARIS_REALM_CONTEXT_REALMS: POLARIS
+      POLARIS_REALM_CONTEXT_REQUIRE_HEADER: 'false'
+      QUARKUS_OTEL_SDK_DISABLED: 'true'
+      JAVA_OPTS_APPEND: -Xmx512m
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${A3_MINIO_ROOT_USER:?run league.init_env}
+      AWS_SECRET_ACCESS_KEY: ${A3_MINIO_ROOT_PASSWORD:?run league.init_env}
+    ports:
+      - '127.0.0.1:${A3_POLARIS_PORT:-28181}:8181'
+      - '127.0.0.1:${A3_POLARIS_HEALTH_PORT:-28182}:8182'
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, 'http://localhost:8182/q/health']
+      interval: 5s
+      timeout: 10s
+      retries: 40
+      start_period: 20s
+
+  # --- Event stream ----------------------------------------------------------
+  kafka:
+    image: apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed
+    hostname: kafka
+    ports:
+      - '127.0.0.1:${A3_KAFKA_PORT:-29092}:29092'
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://127.0.0.1:${A3_KAFKA_PORT:-29092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      CLUSTER_ID: QTNCYW5rTGVhZ3VlMjAyNg
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-broker-api-versions.sh, --bootstrap-server, 'localhost:9092']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: [/bin/sh, -ec]
+    # Key = team_id:service_id, so 3 partitions keep each service ordered.
+    command:
+      - |
+        for topic in bank.service.events bank.service.evaluations bank.service.rejected; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+            --topic "$$topic" --partitions 3 --replication-factor 1
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe
+    restart: 'no'
+
+  # --- Stream processing -----------------------------------------------------
+  jobmanager:
+    <<: *flink
+    command: jobmanager
+    ports:
+      - '127.0.0.1:${A3_FLINK_PORT:-28081}:8081'
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://localhost:8081/overview']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+
+  taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+
+  sqlgateway:
+    <<: *flink
+    command: [/opt/flink/bin/sql-gateway.sh, start-foreground, '-Dsql-gateway.endpoint.rest.address=sqlgateway', '-Dsql-gateway.endpoint.rest.bind-address=0.0.0.0', '-Dsql-gateway.endpoint.rest.port=8083', '-Dsql-gateway.session.idle-timeout=2h']
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+      taskmanager:
+        condition: service_started
+      polaris:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:${A3_FLINK_GATEWAY_PORT:-28083}:8083'
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://localhost:8083/v1/info']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+
+  # --- SQL over external Iceberg ---------------------------------------------
+  doris:
+    # Official single-container FE+BE image (amd64 + arm64); includes Iceberg.
+    image: apache/doris:all-in-one-4.1.5@sha256:7c9c0348659d3229c667246926bb8cc72d0593cef9945126c5cf8fda92fcebab
+    depends_on:
+      polaris:
+        condition: service_healthy
+    environment:
+      DORIS_ROLE: all
+      FE_HEAP: 1024m
+      BE_HEAP: 512m
+      BE_CONFIG_EXTRA: |
+        mem_limit = 2G
+    mem_limit: 4g
+    cpus: 2.0
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - '127.0.0.1:${A3_DORIS_HTTP_PORT:-28030}:8030'
+      - '127.0.0.1:${A3_DORIS_MYSQL_PORT:-29030}:9030'
+    volumes:
+      - doris-fe-meta:/opt/apache-doris/fe/doris-meta
+      - doris-be-storage:/opt/apache-doris/be/storage
+    # The image HEALTHCHECK covers FE, BE and backend registration.
+
+  # --- Semantic layer --------------------------------------------------------
+  cube:
+    image: cubejs/cube:v1.8.39@sha256:86879980192b42d915ee85981137a77fb4757cee816e2159ab08d5f28be7b0f8
+    depends_on:
+      doris:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      CUBEJS_DEV_MODE: 'false'
+      CUBEJS_DB_TYPE: mysql
+      CUBEJS_DB_HOST: doris
+      CUBEJS_DB_PORT: '9030'
+      CUBEJS_DB_NAME: information_schema
+      CUBEJS_DB_USER: ${A3_DORIS_CUBE_USER:-cube_reader}
+      CUBEJS_DB_PASS: ${A3_DORIS_CUBE_PASSWORD:?run league.init_env}
+      CUBEJS_DB_MAX_POOL: '2'
+      CUBEJS_DB_MYSQL_USE_NAMED_TIMEZONES: 'false'
+      CUBEJS_CONCURRENCY: '2'
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+      CUBEJS_REFRESH_WORKER: 'false'
+      CUBEJS_TELEMETRY: 'false'
+      CUBEJS_DEFAULT_API_SCOPES: meta,data,sql
+      CUBEJS_SCHEMA_PATH: model
+      CUBEJS_API_SECRET: ${A3_CUBE_API_SECRET:?run league.init_env}
+      # Postgres-wire SQL API for Superset; credentials are checked in cube.js.
+      CUBEJS_PG_SQL_PORT: '15432'
+      CUBEJS_MAX_SESSIONS: '16'
+      A3_CUBE_SQL_LEAGUE_USER: ${A3_CUBE_SQL_LEAGUE_USER:-league_viewer}
+      A3_CUBE_SQL_LEAGUE_PASSWORD: ${A3_CUBE_SQL_LEAGUE_PASSWORD:?run league.init_env}
+    ports:
+      - '127.0.0.1:${A3_CUBE_PORT:-24000}:4000'
+      - '127.0.0.1:${A3_CUBE_SQL_PORT:-25432}:15432'
+    volumes:
+      - ./cube/cube.js:/cube/conf/cube.js:ro
+      - ./cube/model:/cube/conf/model:ro
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://127.0.0.1:4000/readyz', r => {r.resume();process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1));"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
+  # --- Dashboards ------------------------------------------------------------
+  superset-init:
+    image: a3-superset:6.1.0
+    build:
+      context: ./docker/superset
+    environment: &superset-env
+      FLASK_APP: superset
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: ${A3_SUPERSET_SECRET_KEY:?run league.init_env}
+      A3_SUPERSET_ADMIN_USER: ${A3_SUPERSET_ADMIN_USER:-admin}
+      A3_SUPERSET_ADMIN_PASSWORD: ${A3_SUPERSET_ADMIN_PASSWORD:?run league.init_env}
+    volumes:
+      - superset-home:/app/superset_home
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        superset db upgrade
+        superset fab create-admin --username "$$A3_SUPERSET_ADMIN_USER" --password "$$A3_SUPERSET_ADMIN_PASSWORD" \
+          --firstname League --lastname Admin --email admin@league.invalid
+        superset init
+    restart: 'no'
+    mem_limit: 1g
+
+  superset:
+    image: a3-superset:6.1.0
+    build:
+      context: ./docker/superset
+    environment: *superset-env
+    volumes:
+      - superset-home:/app/superset_home
+    command: [gunicorn, --bind, '0.0.0.0:8088', --workers, '1', --threads, '2', --timeout, '180', 'superset.app:create_app()']
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+      cube:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${A3_SUPERSET_PORT:-28088}:8088'
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health',timeout=5).read()"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  polaris-db:
+  minio-data:
+  kafka-data:
+  flink-state:
+  doris-fe-meta:
+  doris-be-storage:
+  superset-home:

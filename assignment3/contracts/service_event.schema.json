@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a3.bank-league.local/contracts/service_event.schema.json",
+  "title": "Service event (topic bank.service.events, key team_id:service_id)",
+  "description": "One change or action on a service. Structure only: ownership consistency (branch/manager/representative/customer in the same team and branch), versions, duplicates and late arrivals are enforced by the Flink job. Records that fail go to bank.service.rejected with a reason.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "service_id", "case_id", "team_id", "branch_id",
+    "manager_id", "representative_id", "customer_id", "event_type", "event_version",
+    "occurred_at", "ingested_at", "service_type", "priority", "channel", "status"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "pattern": "^T[0-9]{2}-E[0-9]{4,}$", "description": "Stable id; a resend of the same event_id never adds a service or points."},
+    "service_id": {"type": "string", "pattern": "^T[0-9]{2}-S[0-9]{4,}$"},
+    "case_id": {"type": "string", "pattern": "^CASE-(0[1-9]|1[0-9]|20)$"},
+    "team_id": {"type": "string", "pattern": "^T[0-9]{2}$"},
+    "branch_id": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "manager_id": {"type": "string", "pattern": "^M[0-9]{3}$"},
+    "representative_id": {"type": "string", "pattern": "^R[0-9]{3}[A-Z]$"},
+    "customer_id": {"type": "string", "pattern": "^C[0-9]{3}[A-Z]$"},
+    "event_type": {
+      "enum": ["service_opened", "first_response", "status_changed", "service_reopened", "documentation_added"],
+      "description": "first_response is a separate event from the status flow; service_reopened cancels score finality until a new close and a new approved evaluation."
+    },
+    "event_version": {"type": "integer", "minimum": 1, "description": "Per-service business order. State is decided by version, not by arrival time."},
+    "occurred_at": {"$ref": "#/$defs/utc_timestamp"},
+    "ingested_at": {"$ref": "#/$defs/utc_timestamp"},
+    "service_type": {
+      "enum": [
+        "accessibility_support", "account_confirmation", "account_information", "appointment",
+        "beneficiary_update", "card_block", "card_delivery", "cash_withdrawal", "contact_update",
+        "digital_access", "document_receipt", "duplicate_charge", "fee_explanation",
+        "follow_up_closure", "notification_failure", "service_complaint", "standing_order",
+        "statement_copy", "transaction_alert", "transfer_status"
+      ]
+    },
+    "priority": {"enum": ["normal", "high", "urgent"]},
+    "channel": {"enum": ["chat", "phone", "branch", "email", "app"]},
+    "status": {
+      "enum": ["open", "in_progress", "resolved", "closed"],
+      "description": "Service status after this event. Allowed flow: open -> in_progress -> resolved -> closed; service_reopened returns to open."
+    }
+  },
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+      "description": "ISO-8601 in UTC with a Z suffix."
+    }
+  }
+}

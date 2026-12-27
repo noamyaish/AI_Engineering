@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "message_id": "T01-EV0001",
+  "action": "submitted",
+  "evaluation_id": "T01-V0001",
+  "evaluation_version": 1,
+  "team_id": "T01",
+  "case_id": "CASE-01",
+  "service_id": "T01-S0001",
+  "evaluated_service_version": 5,
+  "evaluated_closure_event_id": "T01-E0005",
+  "actor_id": "EVAL01",
+  "actor_role": "evaluator",
+  "data_origin": "demo",
+  "occurred_at": "2026-12-15T09:00:00Z",
+  "rationale": "Demo evaluation: request identified, one explanation step unclear.",
+  "q_levels": {
+    "request_identification": "complete",
+    "solution_correctness": "complete",
+    "handling_completeness": "complete",
+    "explanation_clarity": "partial"
+  },
+  "d_levels": {
+    "request_description": "complete",
+    "actions_taken": "complete",
+    "handling_outcome": "complete",
+    "follow_up_or_closure": "complete"
+  },
+  "customer_rating": 4,
+  "rating_source": "simulated_customer"
+}

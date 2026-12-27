@@ -1,0 +1,26 @@
+[project]
+name = "bank-service-league-assignment3"
+version = "0.1.0"
+description = "Assignment 3: bank service league - Kafka, Flink, Iceberg, Polaris, Doris, Cube, Superset, MCP"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "confluent-kafka>=2.12,<3",
+    "jsonschema>=4.23,<5",
+    "psycopg[binary]>=3.2,<4",
+    "pyjwt>=2.10,<3",
+    "pymysql>=1.1,<2",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32.5,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
