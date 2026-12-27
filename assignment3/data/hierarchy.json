@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "synthetic_only": true,
+  "description": "Synthetic demo hierarchy. T01 and T02 are demo league teams (section 8: at least two synthetic teams). T99 holds acceptance-test fixtures and is never part of the league.",
+  "teams": [
+    {"team_id": "T01", "team_name": "קבוצת הדגמה 1", "league_member": true, "is_demo": true},
+    {"team_id": "T02", "team_name": "קבוצת הדגמה 2", "league_member": true, "is_demo": true},
+    {"team_id": "T99", "team_name": "קבוצת בדיקות קבלה", "league_member": false, "is_demo": true}
+  ],
+  "branches": [
+    {"branch_id": "101", "team_id": "T01", "branch_name": "סניף הדגמה 101"},
+    {"branch_id": "102", "team_id": "T01", "branch_name": "סניף הדגמה 102"},
+    {"branch_id": "201", "team_id": "T02", "branch_name": "סניף הדגמה 201"},
+    {"branch_id": "202", "team_id": "T02", "branch_name": "סניף הדגמה 202"},
+    {"branch_id": "991", "team_id": "T99", "branch_name": "סניף בדיקות 991"}
+  ],
+  "managers": [
+    {"manager_id": "M101", "branch_id": "101", "manager_name": "מנהל/ת סניף 101"},
+    {"manager_id": "M102", "branch_id": "102", "manager_name": "מנהל/ת סניף 102"},
+    {"manager_id": "M201", "branch_id": "201", "manager_name": "מנהל/ת סניף 201"},
+    {"manager_id": "M202", "branch_id": "202", "manager_name": "מנהל/ת סניף 202"},
+    {"manager_id": "M991", "branch_id": "991", "manager_name": "מנהל/ת סניף בדיקות 991"}
+  ],
+  "representatives": [
+    {"representative_id": "R101A", "manager_id": "M101", "representative_name": "נציג/ה 101-A"},
+    {"representative_id": "R101B", "manager_id": "M101", "representative_name": "נציג/ה 101-B"},
+    {"representative_id": "R102A", "manager_id": "M102", "representative_name": "נציג/ה 102-A"},
+    {"representative_id": "R102B", "manager_id": "M102", "representative_name": "נציג/ה 102-B"},
+    {"representative_id": "R201A", "manager_id": "M201", "representative_name": "נציג/ה 201-A"},
+    {"representative_id": "R201B", "manager_id": "M201", "representative_name": "נציג/ה 201-B"},
+    {"representative_id": "R202A", "manager_id": "M202", "representative_name": "נציג/ה 202-A"},
+    {"representative_id": "R202B", "manager_id": "M202", "representative_name": "נציג/ה 202-B"},
+    {"representative_id": "R991A", "manager_id": "M991", "representative_name": "נציג/ת בדיקות 991-A"},
+    {"representative_id": "R991B", "manager_id": "M991", "representative_name": "נציג/ת בדיקות 991-B"}
+  ],
+  "customers": [
+    {"customer_id": "C101A", "branch_id": "101", "customer_name": "לקוח/ה סינתטי/ת 101-A"},
+    {"customer_id": "C101B", "branch_id": "101", "customer_name": "לקוח/ה סינתטי/ת 101-B"},
+    {"customer_id": "C102A", "branch_id": "102", "customer_name": "לקוח/ה סינתטי/ת 102-A"},
+    {"customer_id": "C102B", "branch_id": "102", "customer_name": "לקוח/ה סינתטי/ת 102-B"},
+    {"customer_id": "C201A", "branch_id": "201", "customer_name": "לקוח/ה סינתטי/ת 201-A"},
+    {"customer_id": "C201B", "branch_id": "201", "customer_name": "לקוח/ה סינתטי/ת 201-B"},
+    {"customer_id": "C202A", "branch_id": "202", "customer_name": "לקוח/ה סינתטי/ת 202-A"},
+    {"customer_id": "C202B", "branch_id": "202", "customer_name": "לקוח/ה סינתטי/ת 202-B"},
+    {"customer_id": "C991A", "branch_id": "991", "customer_name": "לקוח/ת בדיקות 991-A"},
+    {"customer_id": "C991B", "branch_id": "991", "customer_name": "לקוח/ת בדיקות 991-B"}
+  ]
+}

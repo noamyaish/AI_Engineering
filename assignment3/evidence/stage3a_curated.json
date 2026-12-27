@@ -1,0 +1,498 @@
+{
+  "step": "stage3a_curated",
+  "started_at": "2026-12-27T15:34:12.032430+00:00",
+  "test_team": "T99 (league_member = false)",
+  "dimensions": {
+    "job_name": "a3-load-dimensions",
+    "job_id": "f963601008cf494f880b45d1dd29b70a",
+    "rows": {
+      "dim_teams": 3,
+      "dim_branches": 5,
+      "dim_managers": 5,
+      "dim_representatives": 10,
+      "dim_customers": 10,
+      "dim_cases": 20,
+      "dim_case_assignments": 40
+    },
+    "source": {
+      "hierarchy": "data/hierarchy.json",
+      "cases": "assignment_03_bank_service_cases.json"
+    }
+  },
+  "pipeline": {
+    "job_name": "a3-curated-service-events",
+    "job_id": "db5fe1c40097f948afb81dd1571fa10f",
+    "state": "RUNNING",
+    "status": "already_running",
+    "tables": [
+      "league.bank_service.service_events",
+      "league.bank_service.service_current",
+      "league.bank_service.service_events_rejected",
+      "league.bank_service.event_id_quality"
+    ],
+    "reject_topic": "bank.service.rejected",
+    "consumer_group": "a3-curated-service-events"
+  },
+  "dimension_counts_in_doris": {
+    "dim_teams": 3,
+    "dim_branches": 5,
+    "dim_managers": 5,
+    "dim_representatives": 10,
+    "dim_customers": 10,
+    "dim_cases": 20,
+    "dim_case_assignments": 40
+  },
+  "lifecycle_publish": [
+    {
+      "event_id": "T99-E9001",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 0,
+      "key": "T99:T99-S9001"
+    },
+    {
+      "event_id": "T99-E9002",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 1,
+      "key": "T99:T99-S9001"
+    },
+    {
+      "event_id": "T99-E9003",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 2,
+      "key": "T99:T99-S9001"
+    },
+    {
+      "event_id": "T99-E9004",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 3,
+      "key": "T99:T99-S9001"
+    }
+  ],
+  "lifecycle_state": {
+    "seconds_until_visible": 8.4,
+    "service_current": {
+      "service_id": "T99-S9001",
+      "team_id": "T99",
+      "case_id": "CASE-01",
+      "branch_id": "991",
+      "manager_id": "M991",
+      "representative_id": "R991A",
+      "customer_id": "C991A",
+      "service_type": "account_information",
+      "priority": "normal",
+      "channel": "chat",
+      "opening_event_id": "T99-E9001",
+      "opening_version": "1",
+      "state_version": "4",
+      "status": "closed",
+      "last_event_id": "T99-E9004",
+      "last_event_type": "status_changed",
+      "last_occurred_at": "2026-12-15 10:30:00.000000+00:00",
+      "opened_at": "2026-12-15 09:00:00.000000+00:00",
+      "first_response_at": "2026-12-15 09:20:00.000000+00:00",
+      "is_closed": "1",
+      "closure_event_id": "T99-E9004",
+      "closure_version": "4",
+      "closed_at": "2026-12-15 10:30:00.000000+00:00",
+      "reopen_count": "0",
+      "event_count": "4",
+      "distinct_versions": "4",
+      "ownership_variants": "1",
+      "updated_at": "2026-12-27 15:34:18.518000+00:00"
+    }
+  },
+  "S1_duplicate": {
+    "sent": {
+      "event_id": "T99-E9002",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 4,
+      "key": "T99:T99-S9001"
+    },
+    "seconds_until_processed": 8.3,
+    "before": {
+      "service_current": {
+        "service_id": "T99-S9001",
+        "team_id": "T99",
+        "case_id": "CASE-01",
+        "branch_id": "991",
+        "manager_id": "M991",
+        "representative_id": "R991A",
+        "customer_id": "C991A",
+        "service_type": "account_information",
+        "priority": "normal",
+        "channel": "chat",
+        "opening_event_id": "T99-E9001",
+        "opening_version": "1",
+        "state_version": "4",
+        "status": "closed",
+        "last_event_id": "T99-E9004",
+        "last_event_type": "status_changed",
+        "last_occurred_at": "2026-12-15 10:30:00.000000+00:00",
+        "opened_at": "2026-12-15 09:00:00.000000+00:00",
+        "first_response_at": "2026-12-15 09:20:00.000000+00:00",
+        "is_closed": "1",
+        "closure_event_id": "T99-E9004",
+        "closure_version": "4",
+        "closed_at": "2026-12-15 10:30:00.000000+00:00",
+        "reopen_count": "0",
+        "event_count": "4",
+        "distinct_versions": "4",
+        "ownership_variants": "1",
+        "updated_at": "2026-12-27 15:34:18.518000+00:00"
+      },
+      "totals": {
+        "services": 1,
+        "events": 4,
+        "cases": 1
+      }
+    },
+    "after": {
+      "service_current": {
+        "service_id": "T99-S9001",
+        "team_id": "T99",
+        "case_id": "CASE-01",
+        "branch_id": "991",
+        "manager_id": "M991",
+        "representative_id": "R991A",
+        "customer_id": "C991A",
+        "service_type": "account_information",
+        "priority": "normal",
+        "channel": "chat",
+        "opening_event_id": "T99-E9001",
+        "opening_version": "1",
+        "state_version": "4",
+        "status": "closed",
+        "last_event_id": "T99-E9004",
+        "last_event_type": "status_changed",
+        "last_occurred_at": "2026-12-15 10:30:00.000000+00:00",
+        "opened_at": "2026-12-15 09:00:00.000000+00:00",
+        "first_response_at": "2026-12-15 09:20:00.000000+00:00",
+        "is_closed": "1",
+        "closure_event_id": "T99-E9004",
+        "closure_version": "4",
+        "closed_at": "2026-12-15 10:30:00.000000+00:00",
+        "reopen_count": "0",
+        "event_count": "4",
+        "distinct_versions": "4",
+        "ownership_variants": "1",
+        "updated_at": "2026-12-27 15:34:18.518000+00:00"
+      },
+      "totals": {
+        "services": 1,
+        "events": 4,
+        "cases": 1
+      }
+    },
+    "event_id_quality": {
+      "event_id": "T99-E9002",
+      "copies": "2",
+      "distinct_contents": "1",
+      "first_seen_at": "2026-12-27 15:34:18.518000+00:00",
+      "last_seen_at": "2026-12-27 15:34:27.992000+00:00"
+    }
+  },
+  "S1b_same_id_other_content": {
+    "sent": {
+      "event_id": "T99-E9003",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 5,
+      "key": "T99:T99-S9001"
+    },
+    "seconds_until_flagged": 8.4,
+    "stored_rows": [
+      {
+        "content_hash": "99ba8bfd6d9ca529e4709e4d358da10d",
+        "channel": "chat",
+        "status": "resolved"
+      }
+    ],
+    "original_hash": "99ba8bfd6d9ca529e4709e4d358da10d",
+    "event_id_quality": {
+      "event_id": "T99-E9003",
+      "copies": "2",
+      "distinct_contents": "2",
+      "first_seen_at": "2026-12-27 15:34:18.518000+00:00",
+      "last_seen_at": "2026-12-27 15:34:37.207000+00:00"
+    }
+  },
+  "S2_publish": [
+    {
+      "event_id": "T99-E9101",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 6,
+      "key": "T99:T99-S9002"
+    }
+  ],
+  "S2_second_service_same_case": {
+    "services_for_case": [
+      {
+        "service_id": "T99-S9001",
+        "opened_at": "2026-12-15 09:00:00.000000+00:00",
+        "opening_event_id": "T99-E9001",
+        "eligibility_rank": 1
+      },
+      {
+        "service_id": "T99-S9002",
+        "opened_at": "2026-12-15 11:00:00.000000+00:00",
+        "opening_event_id": "T99-E9101",
+        "eligibility_rank": 2
+      }
+    ],
+    "policy": "both services are kept (history is not deleted); only rank 1 - the earliest opened_at, tie broken by service_id - is eligible for points. Applied in the Cube model (stage 4)."
+  },
+  "S3_publish": [
+    {
+      "event_id": "T99-E9005",
+      "error": null,
+      "topic": "bank.service.events",
+      "partition": 1,
+      "offset": 7,
+      "key": "T99:T99-S9001"
+    }
+  ],
+  "S3_late_old_version": {
+    "late_event": {
+      "event_id": "T99-E9005",
+      "event_version": 2,
+      "status": "in_progress"
+    },
+    "before": {
+      "state_version": "4",
+      "status": "closed",
+      "last_event_id": "T99-E9004",
+      "event_count": "4"
+    },
+    "after": {
+      "state_version": "4",
+      "status": "closed",
+      "last_event_id": "T99-E9004",
+      "event_count": "5",
+      "distinct_versions": "4"
+    },
+    "policy": "stored in service_events (history); service_current keeps the highest version"
+  },
+  "S4_ownership_mismatch": {
+    "sent": [
+      {
+        "event_id": "T01-E9001",
+        "error": null,
+        "topic": "bank.service.events",
+        "partition": 0,
+        "offset": 0,
+        "key": "T01:T01-S9001"
+      },
+      {
+        "event_id": "T01-E9002",
+        "error": null,
+        "topic": "bank.service.events",
+        "partition": 0,
+        "offset": 1,
+        "key": "T01:T01-S9001"
+      }
+    ],
+    "rejected": [
+      {
+        "reason_code": "REPRESENTATIVE_OWNERSHIP_MISMATCH",
+        "reason_detail": "representative R202A does not report to manager M101 in branch 101",
+        "event_id": "T01-E9001",
+        "kafka_partition": 0,
+        "kafka_offset": 0
+      },
+      {
+        "reason_code": "CUSTOMER_BRANCH_MISMATCH",
+        "reason_detail": "customer C202A is not in branch 101",
+        "event_id": "T01-E9002",
+        "kafka_partition": 0,
+        "kafka_offset": 1
+      }
+    ],
+    "rows_in_service_events": []
+  },
+  "S5_malformed": {
+    "sent": [
+      {
+        "event_id": "T99-E9201",
+        "error": null,
+        "topic": "bank.service.events",
+        "partition": 1,
+        "offset": 8,
+        "key": "T99:T99-S9003"
+      },
+      {
+        "event_id": "T99-E9202",
+        "error": null,
+        "topic": "bank.service.events",
+        "partition": 2,
+        "offset": 1,
+        "key": "T99:T99-S9004"
+      },
+      {
+        "topic": "bank.service.events",
+        "key": "T99:T99-S9005",
+        "error": null,
+        "partition": 2,
+        "offset": 2
+      }
+    ],
+    "rejected": [
+      {
+        "reason_code": "MISSING_FIELD",
+        "reason_detail": "missing: customer_id",
+        "event_id": "T99-E9201",
+        "kafka_partition": 1,
+        "kafka_offset": 8
+      },
+      {
+        "reason_code": "CASE_ATTRIBUTE_MISMATCH",
+        "reason_detail": "CASE-01 does not have service_type=card_block priority=normal",
+        "event_id": "T99-E9202",
+        "kafka_partition": 2,
+        "kafka_offset": 1
+      },
+      {
+        "reason_code": "INVALID_JSON",
+        "reason_detail": "INVALID_JSON",
+        "event_id": null,
+        "kafka_partition": 2,
+        "kafka_offset": 2
+      }
+    ]
+  },
+  "rejected_topic": {
+    "topic": "bank.service.rejected",
+    "messages": [
+      {
+        "rejected_topic_partition": 0,
+        "rejected_topic_offset": 0,
+        "key": "T99:T99-S9004",
+        "reason_code": "CASE_ATTRIBUTE_MISMATCH",
+        "source_partition": 2,
+        "source_offset": 1
+      },
+      {
+        "rejected_topic_partition": 2,
+        "rejected_topic_offset": 0,
+        "key": "T01:T01-S9001",
+        "reason_code": "REPRESENTATIVE_OWNERSHIP_MISMATCH",
+        "source_partition": 0,
+        "source_offset": 0
+      },
+      {
+        "rejected_topic_partition": 2,
+        "rejected_topic_offset": 1,
+        "key": "T01:T01-S9001",
+        "reason_code": "CUSTOMER_BRANCH_MISMATCH",
+        "source_partition": 0,
+        "source_offset": 1
+      },
+      {
+        "rejected_topic_partition": 2,
+        "rejected_topic_offset": 2,
+        "key": "T99:T99-S9003",
+        "reason_code": "MISSING_FIELD",
+        "source_partition": 1,
+        "source_offset": 8
+      },
+      {
+        "rejected_topic_partition": 2,
+        "rejected_topic_offset": 3,
+        "key": "T99:T99-S9005",
+        "reason_code": "INVALID_JSON",
+        "source_partition": 2,
+        "source_offset": 2
+      }
+    ]
+  },
+  "flink": {
+    "job_name": "a3-curated-service-events",
+    "job_id": "db5fe1c40097f948afb81dd1571fa10f",
+    "state": "RUNNING",
+    "checkpoints": {
+      "restored": 0,
+      "total": 8,
+      "in_progress": 0,
+      "completed": 8,
+      "failed": 0
+    },
+    "latest_checkpoint_id": 8
+  },
+  "iceberg_latest_snapshots": {
+    "service_events": {
+      "snapshot_id": 5081576114504909991,
+      "committed_at": "2026-12-27 15:35:05.210000+00:00",
+      "operation": "overwrite"
+    },
+    "service_current": {
+      "snapshot_id": 1451114074713294335,
+      "committed_at": "2026-12-27 15:35:05.211000+00:00",
+      "operation": "overwrite"
+    },
+    "service_events_rejected": {
+      "snapshot_id": 5423328863310856133,
+      "committed_at": "2026-12-27 15:35:25.205000+00:00",
+      "operation": "overwrite"
+    },
+    "event_id_quality": {
+      "snapshot_id": 495813216244414790,
+      "committed_at": "2026-12-27 15:34:45.242000+00:00",
+      "operation": "overwrite"
+    }
+  },
+  "totals": {
+    "T99": {
+      "services": 2,
+      "events": 6,
+      "cases": 1
+    },
+    "rejected_by_reason": [
+      {
+        "reason_code": "CASE_ATTRIBUTE_MISMATCH",
+        "n": 1
+      },
+      {
+        "reason_code": "CUSTOMER_BRANCH_MISMATCH",
+        "n": 1
+      },
+      {
+        "reason_code": "INVALID_JSON",
+        "n": 1
+      },
+      {
+        "reason_code": "MISSING_FIELD",
+        "n": 1
+      },
+      {
+        "reason_code": "REPRESENTATIVE_OWNERSHIP_MISMATCH",
+        "n": 1
+      }
+    ]
+  },
+  "checks": {
+    "dimensions_loaded": true,
+    "lifecycle_closed_v4": true,
+    "S1_duplicate_state_unchanged": true,
+    "S1b_first_copy_kept_and_flagged": true,
+    "S2_both_kept_one_eligible": true,
+    "S3_late_does_not_override": true,
+    "S4_rejected_with_reason": true,
+    "S5_rejected_with_reason": true,
+    "rejects_on_kafka_topic": true,
+    "flink_job_running": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T15:35:29.180384+00:00"
+}

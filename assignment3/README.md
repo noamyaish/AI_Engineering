@@ -80,7 +80,7 @@ PostgreSQL של Polaris אינו מפורסם למחשב. בתוך רשת Compos
 | רכיב | מגבלה |
 |---|---|
 | Doris | ‏5GB, ‏2 CPU (ה־BE מוגבל ל־3GB) |
-| Flink (JobManager + TaskManager + SQL Gateway) | ‏1GB + 1.5GB + ‏~1GB |
+| Flink (JobManager + TaskManager + SQL Gateway) | ‏1GB + 1.5GB + ‏~1GB. ‏TaskManager עם 4 slots |
 | Cube, Superset | ‏1GB כל אחד |
 | Polaris, Kafka, MinIO, PostgreSQL | ‏~0.5GB כל אחד |
 
@@ -198,6 +198,128 @@ uv run python -m league.stage2_e2e
 - ‏[`evidence/screenshots/stage2_minio_iceberg_data.webp`](evidence/screenshots/stage2_minio_iceberg_data.webp) — תיקיית `data/` של הטבלה ב־MinIO: קובץ Parquet אחד (‏6.4KB), אותו קובץ שמופיע ב־`example_data_file` בראיה, ובשמו מספר ה־checkpoint (‏`00014`) שבו נכתב.
 - ‏[`evidence/screenshots/stage2_minio_iceberg_metadata.webp`](evidence/screenshots/stage2_minio_iceberg_metadata.webp) — תיקיית `metadata/` של הטבלה. כל קובץ `NNNNN-….metadata.json` הוא מצב הטבלה אחרי commit אחד. גם כשאין נתונים חדשים, ה־sink של Iceberg ב־Flink מבצע commit ריק אחת לעשרה checkpoints (‏`flink.max-continuous-empty-commits`, ברירת מחדל 10), כלומר בערך כל 100 שניות, כדי לשמור את מזהה ה־checkpoint האחרון. לכן מספר הקבצים גדל גם במנוחה.
 
+## שלב 3א — נתוני ממד ושכבה מאוצרת
+
+</div>
+
+```bash
+uv run python -m league.hierarchy
+```
+
+```bash
+uv run python -m league.dimensions
+```
+
+```bash
+uv run python -m league.curated
+```
+
+```bash
+uv run python -m league.stage3_e2e
+```
+
+```bash
+uv run python -m league.replay_check
+```
+
+<div dir="rtl">
+
+1. `league.hierarchy` — בודק את `data/hierarchy.json` מול כללי סעיף 4: לפחות שני סניפים לקבוצה, מנהל אחד לכל סניף, שני נציגים לכל מנהל ולפחות שני לקוחות בכל סניף.
+2. `league.dimensions` — טוען את טבלאות הממד ל־Iceberg ב־job אצווה אחד של Flink, עם `INSERT OVERWRITE`, כך שטעינה חוזרת מחליפה את התוכן ולא מכפילה אותו.
+3. `league.curated` — מפעיל את ה־job המאוצר `a3-curated-service-events`. אם הוא כבר רץ, לא נשלח job נוסף. ‏`--reset` מבטל את ה־job, מוחק את ארבע הטבלאות המאוצרות ומפעיל אותו מחדש (replay מלא מ־Kafka). הטבלה הגולמית וטבלאות הממד לא נמחקות.
+4. `league.stage3_e2e` — מריץ את תרחישי הקצה ושומר ראיה ב־`evidence/stage3a_curated.json`. הרצה חוזרת שולחת את אותם מזהים, והראיה שלה נשמרת ב־`evidence/stage3a_curated_rerun.json`.
+5. `league.replay_check` — בדיקת replay. ראו בהמשך.
+
+### נתוני ממד
+
+הקובץ `data/hierarchy.json` הוא מקור האמת היחיד. כל השמות בו סינתטיים.
+
+| קבוצה | סניפים | מנהלים | נציגים | לקוחות | בליגה |
+|---|---|---|---|---|---|
+| ‏T01 | ‏101, ‏102 | ‏M101, ‏M102 | ‏R101A/B, ‏R102A/B | ‏C101A/B, ‏C102A/B | כן |
+| ‏T02 | ‏201, ‏202 | ‏M201, ‏M202 | ‏R201A/B, ‏R202A/B | ‏C201A/B, ‏C202A/B | כן |
+| ‏T99 | ‏991 | ‏M991 | ‏R991A/B | ‏C991A/B | לא — קבוצת בדיקות הקבלה |
+
+טבלאות הממד ב־`league.bank_service`: ‏`dim_teams`, ‏`dim_branches`, ‏`dim_managers`, ‏`dim_representatives`, ‏`dim_customers`, ‏`dim_cases` (‏20 המקרים מהחבילה, ללא שינוי) ו־`dim_case_assignments`. בכל טבלה מופיעים גם מפתחות ההורה (סניף וקבוצה), כדי שאפשר יהיה לבדוק קשרים בלי שרשרת חיבורים.
+
+`dim_case_assignments` ממפה כל מקרה לכל קבוצה בליגה, לפי הוראות החבילה: ‏`branch_slot` A/B הוא הסניף הראשון או השני של הקבוצה לפי סדר המזהים, ‏`customer_slot` 1/2 הוא הלקוח הראשון או השני באותו סניף, והנציגים מתחלפים בין A ל־B. המיפוי דטרמיניסטי, ולכן הקמה מחדש מ־Git נותנת אותו מיפוי. התוצאה: 40 שורות, אחת לכל (קבוצה, מקרה).
+
+### ה־job המאוצר
+
+`flink/curated_events.sql` קורא את `bank.service.events` עם consumer group משלו, וכותב לחמישה יעדים ב־job אחד (statement set):
+
+| יעד | סוג | מפתח | תוכן |
+|---|---|---|---|
+| `service_events` | upsert | ‏`event_id` | היסטוריית אירועים תקינים, העותק הראשון של כל `event_id` |
+| `service_current` | upsert | ‏`service_id` | מצב שירות נוכחי |
+| `service_events_rejected` | upsert | ‏(partition, offset) | כל רשומה שנדחתה, עם קוד סיבה ופירוט |
+| Kafka `bank.service.rejected` | append | — | אותן דחיות, כזרם התראות |
+| `event_id_quality` | upsert | ‏`event_id` | מזהים שהגיעו יותר מפעם אחת: מספר עותקים ומספר תכנים שונים |
+
+**בדיקת בעלות בלי חיבורים בזרם.** הבדיקות נבנות מתוך `data/hierarchy.json` כרשימות מפתחות שמוטמעות ב־SQL, למשל `|101/M101/R101A|…|`. חיבור בזרם לטבלת ממד יכול לפלוט "לא נמצא" ואחר כך לבטל את הפליטה (retraction), ונושא Kafka אינו יכול לקבל ביטול. המחיר: שינוי בהיררכיה מחייב הפעלה מחדש של ה־job. ההיררכיה קבועה לאורך עונת הליגה, והמטלה מתירה לאסור העברת בעלות במהלך סבב.
+
+**קודי דחייה** (הבדיקה עוצרת בסיבה הראשונה, לפי הסדר):
+
+| קוד | מתי |
+|---|---|
+| `INVALID_JSON` | הטקסט אינו אובייקט JSON |
+| `MISSING_FIELD` | חסר שדה חובה, או שערכו `null`. הפירוט מפרט אילו שדות |
+| `UNSUPPORTED_SCHEMA_VERSION` | ‏`schema_version` אינו 1 |
+| `INVALID_ID` | מזהה שאינו בתבנית החוזה |
+| `ID_TEAM_MISMATCH` | הקידומת של `event_id` או `service_id` שונה מ־`team_id` |
+| `INVALID_EVENT_TYPE`, ‏`INVALID_STATUS` | ערך שאינו ברשימה, או פתיחה/פתיחה מחדש שאינה במצב `open` |
+| `INVALID_FIELD_VALUE` | ‏`priority` או `channel` שאינם ברשימה |
+| `INVALID_VERSION`, ‏`INVALID_TIMESTAMP` | גרסה שאינה מספר שלם חיובי; זמן שאינו ISO-8601 ב־UTC, או תאריך לא קיים |
+| `UNKNOWN_CASE`, ‏`CASE_ATTRIBUTE_MISMATCH` | מקרה שאינו בחבילה; ‏`service_type` או `priority` שאינם של המקרה |
+| `UNKNOWN_TEAM`, ‏`BRANCH_TEAM_MISMATCH` | קבוצה לא מוכרת; סניף שאינו של הקבוצה |
+| `MANAGER_BRANCH_MISMATCH` | המנהל אינו מנהל הסניף |
+| `REPRESENTATIVE_OWNERSHIP_MISMATCH` | הנציג אינו כפוף למנהל הזה בסניף הזה |
+| `CUSTOMER_BRANCH_MISMATCH` | הלקוח אינו שייך לסניף |
+
+רשומה פסולה לא מתוקנת בניחוש. היא נשמרת כמו שהיא (`payload`) עם הסיבה, וממשיכה להופיע גם בטבלה הגולמית של שלב 2. החוזה ב־JSON Schema נאכף גם ב־producer, לפני השליחה; ‏Flink בודק שוב, כי אי אפשר לסמוך על כל מי שכותב לנושא.
+
+### החלטות מדיניות (סעיף 5)
+
+| מצב | החלטה | הוכחה |
+|---|---|---|
+| אותו `event_id` נשלח שוב, באותו תוכן | העותק הראשון נשמר, השאר מתעלמים. מצב השירות, מספר השירותים ומספר האירועים לא משתנים | ‏S1: לפני ואחרי זהים; ‏`event_id_quality.copies` עולה |
+| אותו `event_id` עם תוכן שונה | העותק הראשון לפי הסדר ב־Kafka נשמר, והמזהה מסומן ב־`event_id_quality` עם `distinct_contents > 1`. התוכן נמדד ב־MD5 על השדות העסקיים, בלי `ingested_at` | ‏S1b: בטבלה נשאר התוכן המקורי (`channel = chat`) |
+| אירוע חסר שדות | נדחה עם `MISSING_FIELD` ושמות השדות | ‏S5 |
+| אירוע מאוחר עם גרסה ישנה | נשמר בהיסטוריה (`service_events`) ואינו משנה את המצב: ‏`service_current` נקבע לפי `event_version` הגבוה ביותר, לא לפי זמן ההגעה | ‏S3: אחרי v2 מאוחר, המצב נשאר v4 `closed` |
+| שירות שני לאותו (קבוצה, מקרה) | שני השירותים נשמרים, ההיסטוריה לא נמחקת. רק הראשון (‏`opened_at` המוקדם, ובשוויון `service_id`) זכאי לניקוד. הכלל מיושם במודל של Cube (שלב 4), במקום אחד לכל הצרכנים | ‏S2: ‏`eligibility_rank` 1 ו־2 |
+| לקוח מסניף 101 ונציג מסניף 202 | נדחה עם `REPRESENTATIVE_OWNERSHIP_MISMATCH`; לקוח מ־202 עם נציג מ־101 נדחה עם `CUSTOMER_BRANCH_MISMATCH` | ‏S4, בדיקת קבלה 4 |
+| שינוי שיוך במהלך שירות | הבעלות נקבעת לפי אירוע הפתיחה (הגרסה הנמוכה), ואירוע מאוחר יותר עם נציג אחר לא מעביר אותה. ‏`ownership_variants > 1` מסמן את השירות | ‏S6: הנציג נשאר `R991B`, ‏`ownership_variants = 2` |
+
+**המצב הנוכחי בחישוב אחד.** ‏`service_current` מחושב ב־`GROUP BY service_id` אחד. ‏`MAX` על מחרוזת "גרסה מרופדת באפסים | זמן | מזהה | שדות" בוחר את כל השורה של הגרסה הגבוהה (המצב), ו־`MIN` בוחר את שורת הפתיחה (הבעלות). זה עובד גם כשהגרסאות מגיעות בסדר הפוך. עמודות נוספות: ‏`opened_at`, ‏`first_response_at`, ‏`is_closed`, ‏`closure_event_id` ו־`closure_version` (ההפניה שהערכה תצביע אליה בשלב 4), ‏`reopen_count`, ‏`event_count` ו־`distinct_versions`.
+
+### Watermark וחלון איחור
+
+לא מוגדר watermark, וגם לא חלון איחור מותר. המצב אינו מחושב בחלונות זמן: הוא נקבע לפי `event_version`, ולכן אירוע מאוחר תמיד נקלט בהיסטוריה ואף פעם לא דורס גרסה חדשה יותר, בלי קשר לכמה זמן איחר. ‏watermark היה גורם ל־Flink לזרוק אירועים מאוחרים מחלון שנסגר, וזו בדיוק ההתנהגות שאנחנו לא רוצים. בנוסף, ב־Flink ‏watermark חייב עמודת זמן תקינה בכל רשומה, ורשומה פסולה בלי `occurred_at` הייתה מפילה את ה־job במקום להגיע לטבלת הדחיות. מדד זמן התגובה (S) יחושב מתוך `opened_at` ו־`first_response_at` עצמם, לא לפי זמן ההגעה.
+
+### Checkpoints, הפעלה מחדש ו־replay
+
+- **checkpoint:** כל 10 שניות, ‏`EXACTLY_ONCE`. ‏Iceberg מבצע commit ב־checkpoint, ו־offsets של Kafka נשמרים במצב של ה־job. נפילה של TaskManager משוחזרת מה־checkpoint האחרון: מצב ה־dedup והמצב לכל שירות חוזרים איתו.
+- **הפעלה בלי מצב** (למשל אובדן ה־JobManager, שאין לו HA במעבדה): ה־job המאוצר קורא את הנושא מההתחלה (`earliest-offset`) ובונה מחדש את ה־dedup והמצב. כל יעדי Iceberg הם upsert לפי מפתח עסקי, ולכן ה־replay נותן בדיוק אותן טבלאות. הנושא `bank.service.rejected` הוא at-least-once ועלול לקבל שוב הודעה ישנה. ההעתק המחייב של הדחיות הוא טבלת Iceberg.
+- **הוכחה:** ‏`league.replay_check` לוקח טביעת אצבע (מספר שורות ו־MD5 על השורות הממוינות) של ארבע הטבלאות, מוחק אותן, מפעיל את ה־job בלי מצב, ומחכה שהטביעה תחזור. תוצאה ב־`evidence/stage3a_replay.json`: אחרי 10.5 שניות הטבלאות זהות: 8 אירועים, 3 שירותים, שירות סגור אחד ו־20 דחיות, לפני ואחרי.
+- **ה־job הגולמי** עדיין קורא לפי ה־offsets של ה־consumer group, כי הוא append. לשינוי תצורה של Flink הוא נעצר עם savepoint וממשיך ממנו (`league.pipeline --restore <path>`), בלי רשומות שהולכות לאיבוד או נכתבות פעמיים.
+
+**שינוי מול הקורס:** ‏`taskmanager.numberOfTaskSlots` הוגדל מ־2 ל־4. שני ה־jobs הזורמים תופסים שני slots, וטעינת הממד באצווה חיכתה ל־slot פנוי בלי סוף. ‏`league.dimensions` בודק עכשיו שיש slot פנוי לפני השליחה.
+
+### ראיות
+
+| קובץ | מה הוא מוכיח |
+|---|---|
+| `evidence/stage3a_curated.json` | ההרצה הראשונה: ‏10 בדיקות. ממד נטען (מספרי שורות ב־Doris), מחזור חיים מלא עד `closed`, ‏S1–S5, דחיות גם בנושא Kafka, ‏job רץ. כולל snapshot אחרון לכל טבלה וסיכום דחיות לפי סיבה. ‏S6 נוסף אחרי ההרצה הזו, ולכן מופיע רק בקובץ ה־rerun |
+| `evidence/stage3a_curated_rerun.json` | הרצה חוזרת עם אותם מזהים, כולל S6 (‏11 בדיקות): ל־T99 עדיין 2 שירותים ו־7 אירועים, המצב v4 `closed`. רק טבלת הדחיות גדלה, כי כל הודעה פסולה היא רשומה חדשה ב־Kafka |
+| `evidence/stage3a_replay.json` | replay מלא בלי מצב מחזיר טבלאות זהות |
+
+**צילום תומך:** ‏[`evidence/screenshots/stage3a_flink_jobs.webp`](evidence/screenshots/stage3a_flink_jobs.webp). ה־Dashboard של Flink: שני ה־jobs הזורמים, `a3-raw-service-events` ו־`a3-curated-service-events`, במצב RUNNING, ו־TaskManager אחד עם 4 slots (2 פנויים לטעינות באצווה). ברשימת ה־jobs שהסתיימו:
+- ארבע טעינות `a3-load-dimensions` במצב FINISHED, כל אחת בפחות משתי שניות.
+- שני ביטולים של ה־job המאוצר, מבדיקות ה־replay (`--reset`). אחרי כל ביטול הופעל job חדש, שבנה את הטבלאות מחדש.
+- אף job לא נכשל (Failed 0).
+
+השעות בצילום הן בשעון המקומי (UTC+2).
+
 ## חוזי נתונים
 
 | קובץ | תוכן |
@@ -221,6 +343,7 @@ uv run python -m league.stage2_e2e
 | `cube/cube.js` | ‏`cube_bank_lab/conf/cube.js` | חמישה תפקידים, ‏`checkSqlAuth` לחשבון הליגה |
 | `league/flink_gateway.py` | ‏`SQLGateway` ב־`polaris_stack/lab.py` | אותו פרוטוקול, עם `requests` |
 | `league/pipeline.py`, ‏`flink/raw_events.sql` | ‏`sql_plan` ו־`create_pipeline` ב־`polaris_stack/lab.py` | ‏`flink_writer` במקום root, מפתח ומטא־דטה של Kafka, ‏job יחיד לפי שם |
+| `league/hierarchy.py`, ‏`league/dimensions.py`, ‏`league/curated.py`, ‏`flink/curated_events.sql`, ‏`league/stage3_e2e.py`, ‏`league/replay_check.py` | נכתבו למטלה הזו | הפעלת ה־job דרך ה־SQL Gateway משותפת עם `league/pipeline.py` |
 | `league/producer.py` | הגישה של ה־producer במטלה 2 (`assignment2/shopil_flink.py`) | בדיקה מול החוזה לפני שליחה, מפתח `team_id:service_id`, ‏producer אידמפוטנטי |
 | `league/s3.py` | יצירת ה־bucket ב־`polaris_stack/lab.py` | הורחב ל־GET עם query, לרשימת הקבצים ב־MinIO |
 

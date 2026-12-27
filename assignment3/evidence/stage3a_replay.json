@@ -1,0 +1,92 @@
+{
+  "step": "stage3a_replay",
+  "started_at": "2026-12-27T15:40:20.591166+00:00",
+  "before": {
+    "fingerprint": {
+      "service_events": {
+        "rows": 8,
+        "md5": "f2e96bd262fba0d68e43fb43a477ed26"
+      },
+      "service_current": {
+        "rows": 3,
+        "md5": "0a98fbd2594608c134df0b62e0056755"
+      },
+      "service_events_rejected": {
+        "rows": 20,
+        "md5": "b92a0716542cf0b3d168cba6166a2a23"
+      },
+      "event_id_quality": {
+        "rows": 7,
+        "md5": "4fcd165d39d878d9b0e4bafbc9e14720"
+      }
+    },
+    "totals": {
+      "services": 3,
+      "events": 8,
+      "closed_services": 1,
+      "rejected": 20
+    }
+  },
+  "reset": {
+    "canceled": {
+      "job_id": "896b411e260927b1994a15bbbff4135e",
+      "state": "CANCELED"
+    },
+    "dropped": [
+      "service_events",
+      "service_current",
+      "service_events_rejected",
+      "event_id_quality"
+    ]
+  },
+  "pipeline": {
+    "job_name": "a3-curated-service-events",
+    "job_id": "f5ce2736a73b9fd46d03497480e08a61",
+    "state": "RUNNING",
+    "status": "submitted",
+    "restored_from": null,
+    "flink_ui": "http://127.0.0.1:28081/#/job/running/f5ce2736a73b9fd46d03497480e08a61/overview",
+    "tables": [
+      "league.bank_service.service_events",
+      "league.bank_service.service_current",
+      "league.bank_service.service_events_rejected",
+      "league.bank_service.event_id_quality"
+    ],
+    "reject_topic": "bank.service.rejected",
+    "consumer_group": "a3-curated-service-events"
+  },
+  "seconds_until_identical": 10.5,
+  "after": {
+    "fingerprint": {
+      "service_events": {
+        "rows": 8,
+        "md5": "f2e96bd262fba0d68e43fb43a477ed26"
+      },
+      "service_current": {
+        "rows": 3,
+        "md5": "0a98fbd2594608c134df0b62e0056755"
+      },
+      "service_events_rejected": {
+        "rows": 20,
+        "md5": "b92a0716542cf0b3d168cba6166a2a23"
+      },
+      "event_id_quality": {
+        "rows": 7,
+        "md5": "4fcd165d39d878d9b0e4bafbc9e14720"
+      }
+    },
+    "totals": {
+      "services": 3,
+      "events": 8,
+      "closed_services": 1,
+      "rejected": 20
+    }
+  },
+  "checks": {
+    "fingerprint_identical": true,
+    "totals_identical": true,
+    "started_without_state": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T15:40:45.214904+00:00"
+}

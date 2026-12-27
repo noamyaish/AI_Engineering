@@ -44,9 +44,9 @@ def catalog_sql() -> str:
 )"""
 
 
-def sql_statements(path=RAW_SQL_FILE) -> list[str]:
+def sql_statements(path=RAW_SQL_FILE, text: str | None = None) -> list[str]:
     """Split on lines that contain only ';' and drop full-line comments."""
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8") if text is None else text
     chunks = []
     for chunk in text.split("\n;\n"):
         lines = [line for line in chunk.splitlines() if not line.lstrip().startswith("--")]
@@ -76,6 +76,42 @@ def running_job(settings: Settings, name: str) -> dict | None:
     return running[0] if running else None
 
 
+def cancel_job(settings: Settings, job_id: str, timeout: float = 60) -> str:
+    requests.patch(f"{settings.flink_url}/jobs/{job_id}?mode=cancel", timeout=10).raise_for_status()
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        state = requests.get(f"{settings.flink_url}/jobs/{job_id}", timeout=10).json().get("state")
+        if state in {"CANCELED", "FAILED", "FINISHED"}:
+            return state
+        time.sleep(1)
+    raise TimeoutError(f"Job {job_id} was not canceled in {timeout}s")
+
+
+def stop_with_savepoint(settings: Settings, job_id: str, timeout: float = 120) -> str:
+    """Stop a job after a final savepoint; return the savepoint path.
+
+    The path is inside the flink-state volume, so it survives recreating the
+    Flink containers. Resume with start_streaming_job(..., restore_path=path).
+    """
+    trigger = requests.post(f"{settings.flink_url}/jobs/{job_id}/stop", json={"drain": False}, timeout=10)
+    trigger.raise_for_status()
+    request_id = trigger.json()["request-id"]
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        body = requests.get(f"{settings.flink_url}/jobs/{job_id}/savepoints/{request_id}", timeout=10).json()
+        if body.get("status", {}).get("id") == "COMPLETED":
+            op = body.get("operation", {})
+            if "failure-cause" in op:
+                raise RuntimeError(f"savepoint failed: {json.dumps(op)[:1500]}")
+            return op["location"]
+        time.sleep(1)
+    raise TimeoutError(f"savepoint of {job_id} not done in {timeout}s")
+
+
+def free_slots(settings: Settings) -> int:
+    return int(requests.get(settings.flink_url + "/overview", timeout=10).json().get("slots-available", 0))
+
+
 def wait_running(settings: Settings, job_id: str, timeout: float = 120) -> str:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -89,31 +125,49 @@ def wait_running(settings: Settings, job_id: str, timeout: float = 120) -> str:
     raise TimeoutError(f"Job {job_id} did not reach RUNNING")
 
 
-def start_raw_pipeline(settings: Settings | None = None) -> dict:
-    settings = settings or load_settings()
-    existing = running_job(settings, RAW_JOB_NAME)
+def start_streaming_job(settings: Settings, job_name: str, statements: list[str],
+                        restore_path: str | None = None) -> dict:
+    """Run setup statements, submit the last one (INSERT / STATEMENT SET).
+
+    Idempotent by job name: a RUNNING job with the same name is reused.
+    restore_path: a savepoint/checkpoint to resume from (state + Kafka offsets).
+    """
+    existing = running_job(settings, job_name)
     if existing:
-        return {"job_name": RAW_JOB_NAME, "job_id": existing["jid"], "state": existing["state"], "status": "already_running"}
-    statements = sql_statements()
+        return {"job_name": job_name, "job_id": existing["jid"], "state": existing["state"], "status": "already_running"}
     with SQLGateway(settings.flink_gateway_url) as gateway:
-        gateway.open(RAW_JOB_NAME, session_properties(RAW_JOB_NAME))
+        properties = session_properties(job_name)
+        if restore_path:
+            properties["execution.state-recovery.path"] = restore_path
+        gateway.open(job_name, properties)
         gateway.execute(catalog_sql())
         gateway.execute(f"CREATE DATABASE IF NOT EXISTS lake.{config.LAKE_NAMESPACE}")
         for statement in statements[:-1]:
             gateway.execute(statement)
-        job_id = gateway.execute(statements[-1])["job_id"]  # the INSERT
+        job_id = gateway.execute(statements[-1])["job_id"]
     if not job_id:
-        raise RuntimeError("The INSERT returned no Flink job id")
+        raise RuntimeError(f"{job_name}: the final statement returned no Flink job id")
     state = wait_running(settings, job_id)
-    return {"job_name": RAW_JOB_NAME, "job_id": job_id, "state": state, "status": "submitted",
-            "table": f"{config.POLARIS_CATALOG}.{config.LAKE_NAMESPACE}.service_events_raw",
-            "source_topic": config.TOPIC_EVENTS, "flink_ui": f"{settings.flink_url}/#/job/running/{job_id}/overview"}
+    return {"job_name": job_name, "job_id": job_id, "state": state, "status": "submitted",
+            "restored_from": restore_path,
+            "flink_ui": f"{settings.flink_url}/#/job/running/{job_id}/overview"}
 
 
-def main() -> int:
-    print(json.dumps(start_raw_pipeline(), indent=2))
+def start_raw_pipeline(settings: Settings | None = None, restore_path: str | None = None) -> dict:
+    settings = settings or load_settings()
+    result = start_streaming_job(settings, RAW_JOB_NAME, sql_statements(), restore_path)
+    result.update({"table": f"{config.POLARIS_CATALOG}.{config.LAKE_NAMESPACE}.service_events_raw",
+                   "source_topic": config.TOPIC_EVENTS})
+    return result
+
+
+def main(argv: list[str]) -> int:
+    """--restore <savepoint path> resumes the raw job from a savepoint."""
+    restore = argv[argv.index("--restore") + 1] if "--restore" in argv else None
+    print(json.dumps(start_raw_pipeline(restore_path=restore), indent=2))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(main(sys.argv[1:]))
