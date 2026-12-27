@@ -320,6 +320,59 @@ uv run python -m league.replay_check
 
 השעות בצילום הן בשעון המקומי (UTC+2).
 
+## שלב 3ב — השכבה הסמנטית ב־Cube
+
+</div>
+
+```bash
+docker compose restart cube
+```
+
+```bash
+uv run python -m league.stage3b_reconcile
+```
+
+<div dir="rtl">
+
+1. `docker compose restart cube` — טוען את המודל מחדש. ‏Cube רץ במצב production, ולכן שינוי ב־`cube/model/` נכנס לתוקף רק אחרי הפעלה מחדש.
+2. `league.stage3b_reconcile` — שואל כל שאלה פעמיים: דרך ה־REST API של Cube, ובשאילתת SQL ישירה על Doris. התוצאה נשמרת ב־`evidence/stage3b_reconcile.json`.
+
+### המודל (`cube/model/league.js`)
+
+**Cubes פרטיים** (`public: false`), אחד לכל טבלה ב־Iceberg: ‏`teams`, ‏`branches`, ‏`managers`, ‏`representatives`, ‏`customers`, ‏`cases`, ‏`service_current` ו־`service_events`. אי אפשר לשאול אותם ישירות. כל החיבורים ביניהם הם `many_to_one`, מהגרעין הדק לגס. לכן מדד נספר תמיד בגרעין שלו, וחיבור לא מכפיל אותו.
+
+**Views לצרכנים** (סעיף 9). שמות ה־Views חייבים להיות מזהים באנגלית. הכותרת, התיאור והשם של כל שדה ומדד הם בעברית.
+
+| View | כותרת | גרעין | מדדים |
+|---|---|---|---|
+| `Customers` | לקוחות | לקוח אחד, עם סניף, מנהל הסניף וקבוצה | מספר לקוחות |
+| `Representatives` | נציגים | נציג אחד, עם המנהל הישיר, הסניף וקבוצה | מספר נציגים |
+| `Service` | שירות | שירות נוכחי אחד, עם לקוח, נציג, סניף ומקרה | שירותים, פתוחים, סגורים, נפתחו מחדש, עם שינוי שיוך, זמן ממוצע לתגובה ראשונה בדקות |
+| `ServiceEvents` | אירועי שירות | אירוע אחד אחרי טיפול בכפילויות | אירועים, שירותים שונים, גרסה מקסימלית |
+
+ה־Views ‏`ServiceQuality` ו־`TeamLeague` ייבנו בשלב 4, עם ההערכות ונוסחת הציון. גם המדד "ממתינים לאישור" ב־`Service` תלוי בהערכות, ולכן ייתווסף שם.
+
+**הרשאות בשלב הזה:** לכל View יש `access_policy` שמתיר רק `competition_admin`. קבוצה בלי מדיניות מתאימה נחסמת, ולכן `league_viewer`, החשבון של Superset, לא רואה לקוחות, נציגים או שירותים. סינון שורות לפי קבוצה, סניף ונציג ייתווסף בשלב 5.
+
+**ממצא בגרסה המוצמדת (Cube 1.8.39):** כשאותו מערך `access_policy` שימש כמה Views, רק ב־View אחד השדות נשארו גלויים, ובכל השאר כל שדה נחשב מוסתר. ‏Cube מרחיב את האובייקט במקום בזמן ההידור. לכן כל View מקבל עותק משלו (`adminOnly()`), ובדיקה ב־`tests/test_cube_model.py` שומרת על הכלל.
+
+**Tokens:** ‏`league/cube_client.py` חותם JWT בצד השרת, עם הסוד מ־`.env`. התפקיד והטענות נקבעים בקוד, ולא מתוך קלט של משתמש.
+
+### בדיקת ההתאמה
+
+| בדיקה | מה נבדק |
+|---|---|
+| השוואת תוצאות (8) | לקוחות לפי סניף ומנהל, נציגים לפי מנהל, לקוחות לפי קבוצה, שירותים לפי סטטוס, פרטי שירות עם שמות לקוח, נציג ומקרה, זמן תגובה ממוצע, אירועים לכל שירות, סדר האירועים בשירות. בכל אחת: תוצאת Cube זהה לתוצאת SQL ישיר |
+| קשרי היררכיה (5) | שאילתות על המקור שאמורות להחזיר אפס שורות: המנהל של כל נציג מנהל את הסניף שלו, הסניף של כל לקוח שייך לקבוצה שלו, כל מנהל מנהל את הסניף שלו, הלקוח והנציג של כל שירות שייכים לסניף של השירות, ושיוך המקרים עקבי |
+| חיבורים ב־Cube | לכל נציג, ‏`manager_id` שלו שווה למנהל של הסניף שאליו מגיעים בחיבור, ושם הקבוצה נמצא |
+| בלי הכפלה | סכום האירועים כשמקבצים לפי סטטוס השירות המחובר שווה לסך האירועים (8 = 8) |
+| חשבון הליגה | ל־`league_viewer` אין אף View ב־`/meta`, ושאילתות שלו נדחות גם ב־REST וגם ב־SQL API |
+| שמות | רק ארבעת ה־Views חשופים, לכל אחד כותרת בעברית, ולכל שדה ומדד יש כותרת |
+
+**הבדל ייצוג אחד:** שדה בוליאני חוזר מ־Doris כ־`1/0`, גם ישירות וגם דרך Cube. ההשוואה משתמשת באותו ייצוג בשני הצדדים.
+
+**דחייה ב־REST:** כש־`league_viewer` מבקש מדד מ־View שאסור לו, ‏Cube מחזיר שגיאה 500 עם ההודעה "hidden member", ולא 403. ב־SQL API ה־View פשוט לא קיים עבורו ("Table … not found").
+
 ## חוזי נתונים
 
 | קובץ | תוכן |
@@ -341,6 +394,8 @@ uv run python -m league.replay_check
 | `docker/superset/` | ‏`superset_stack` | יצירת מנהל מ־`.env`, host של Cube לפי שם השירות |
 | `league/bootstrap.py` | ‏`polaris_stack/lab.py` | שני חשבונות שירות במקום root, כתיבת הסודות ל־`.env` |
 | `cube/cube.js` | ‏`cube_bank_lab/conf/cube.js` | חמישה תפקידים, ‏`checkSqlAuth` לחשבון הליגה |
+| `cube/model/league.js` | המבנה של `cube_bank_lab/conf/model/bank.js`: ‏cubes פרטיים, ‏Views ציבוריים ו־`access_policy` | ‏cube נפרד לכל טבלה עם `joins` במקום SQL ארוך לכל View, ‏Views של הליגה, עותק מדיניות לכל View |
+| `league/cube_client.py`, ‏`league/stage3b_reconcile.py` | נכתבו למטלה הזו | ‏`issue_token` מבוסס על `cube_token` ב־`league/health.py` |
 | `league/flink_gateway.py` | ‏`SQLGateway` ב־`polaris_stack/lab.py` | אותו פרוטוקול, עם `requests` |
 | `league/pipeline.py`, ‏`flink/raw_events.sql` | ‏`sql_plan` ו־`create_pipeline` ב־`polaris_stack/lab.py` | ‏`flink_writer` במקום root, מפתח ומטא־דטה של Kafka, ‏job יחיד לפי שם |
 | `league/hierarchy.py`, ‏`league/dimensions.py`, ‏`league/curated.py`, ‏`flink/curated_events.sql`, ‏`league/stage3_e2e.py`, ‏`league/replay_check.py` | נכתבו למטלה הזו | הפעלת ה־job דרך ה־SQL Gateway משותפת עם `league/pipeline.py` |

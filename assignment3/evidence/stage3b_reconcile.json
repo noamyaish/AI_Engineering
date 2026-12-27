@@ -1,0 +1,436 @@
+{
+  "step": "stage3b_reconcile",
+  "started_at": "2026-12-27T16:24:12.480968+00:00",
+  "cube_identity": "competition_admin (server-issued JWT)",
+  "doris_identity": "cube_reader",
+  "views": {
+    "Customers": {
+      "title": "לקוחות",
+      "type": "view",
+      "members": 10,
+      "untitled_members": []
+    },
+    "Representatives": {
+      "title": "נציגים",
+      "type": "view",
+      "members": 11,
+      "untitled_members": []
+    },
+    "Service": {
+      "title": "שירות",
+      "type": "view",
+      "members": 33,
+      "untitled_members": []
+    },
+    "ServiceEvents": {
+      "title": "אירועי שירות",
+      "type": "view",
+      "members": 16,
+      "untitled_members": []
+    }
+  },
+  "comparisons": {
+    "customers_per_branch": {
+      "question_he": "כמה לקוחות יש בכל סניף?",
+      "cube_query": {
+        "dimensions": [
+          "Customers.branch_id",
+          "Customers.manager_id"
+        ],
+        "measures": [
+          "Customers.customer_count"
+        ]
+      },
+      "doris_sql": "SELECT c.branch_id, b.manager_id, COUNT(*) FROM lake.bank_service.dim_customers c JOIN lake.bank_service.dim_branches b ON b.branch_id = c.branch_id GROUP BY c.branch_id, b.manager_id",
+      "rows": 5,
+      "identical": true,
+      "cube_result": [
+        [
+          101.0,
+          "M101",
+          2.0
+        ],
+        [
+          102.0,
+          "M102",
+          2.0
+        ],
+        [
+          201.0,
+          "M201",
+          2.0
+        ],
+        [
+          202.0,
+          "M202",
+          2.0
+        ],
+        [
+          991.0,
+          "M991",
+          2.0
+        ]
+      ]
+    },
+    "representatives_per_manager": {
+      "question_he": "מי הנציגים הכפופים לכל מנהל?",
+      "cube_query": {
+        "dimensions": [
+          "Representatives.manager_id",
+          "Representatives.representative_id",
+          "Representatives.representative_name"
+        ],
+        "measures": [
+          "Representatives.representative_count"
+        ]
+      },
+      "doris_sql": "SELECT manager_id, representative_id, representative_name, COUNT(*) FROM lake.bank_service.dim_representatives GROUP BY manager_id, representative_id, representative_name",
+      "rows": 10,
+      "identical": true,
+      "cube_result": [
+        [
+          "M101",
+          "R101A",
+          "נציג/ה 101-A",
+          1.0
+        ],
+        [
+          "M101",
+          "R101B",
+          "נציג/ה 101-B",
+          1.0
+        ],
+        [
+          "M102",
+          "R102A",
+          "נציג/ה 102-A",
+          1.0
+        ],
+        [
+          "M102",
+          "R102B",
+          "נציג/ה 102-B",
+          1.0
+        ],
+        [
+          "M201",
+          "R201A",
+          "נציג/ה 201-A",
+          1.0
+        ],
+        [
+          "M201",
+          "R201B",
+          "נציג/ה 201-B",
+          1.0
+        ],
+        [
+          "M202",
+          "R202A",
+          "נציג/ה 202-A",
+          1.0
+        ],
+        [
+          "M202",
+          "R202B",
+          "נציג/ה 202-B",
+          1.0
+        ],
+        [
+          "M991",
+          "R991A",
+          "נציג/ת בדיקות 991-A",
+          1.0
+        ],
+        [
+          "M991",
+          "R991B",
+          "נציג/ת בדיקות 991-B",
+          1.0
+        ]
+      ]
+    },
+    "customers_per_team": {
+      "question_he": "כמה לקוחות יש בכל קבוצה?",
+      "cube_query": {
+        "dimensions": [
+          "Customers.team_id",
+          "Customers.team_name",
+          "Customers.league_member"
+        ],
+        "measures": [
+          "Customers.customer_count"
+        ]
+      },
+      "doris_sql": "SELECT c.team_id, t.team_name, t.league_member, COUNT(*) FROM lake.bank_service.dim_customers c JOIN lake.bank_service.dim_teams t ON t.team_id = c.team_id GROUP BY c.team_id, t.team_name, t.league_member",
+      "rows": 3,
+      "identical": true,
+      "cube_result": [
+        [
+          "T01",
+          "קבוצת הדגמה 1",
+          1.0,
+          4.0
+        ],
+        [
+          "T02",
+          "קבוצת הדגמה 2",
+          1.0,
+          4.0
+        ],
+        [
+          "T99",
+          "קבוצת בדיקות קבלה",
+          0.0,
+          2.0
+        ]
+      ]
+    },
+    "services_by_status": {
+      "question_he": "כמה שירותים פתוחים וסגורים יש לכל קבוצה?",
+      "cube_query": {
+        "dimensions": [
+          "Service.team_id",
+          "Service.status"
+        ],
+        "measures": [
+          "Service.service_count",
+          "Service.open_count",
+          "Service.closed_count"
+        ]
+      },
+      "doris_sql": "SELECT team_id, status, COUNT(*), SUM(IF(status <> 'closed', 1, 0)), SUM(IF(status = 'closed', 1, 0)) FROM lake.bank_service.service_current GROUP BY team_id, status",
+      "rows": 3,
+      "identical": true,
+      "cube_result": [
+        [
+          "T01",
+          "open",
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          "T99",
+          "closed",
+          1.0,
+          0.0,
+          1.0
+        ],
+        [
+          "T99",
+          "in_progress",
+          1.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "service_detail": {
+      "question_he": "שירות נוכחי עם לקוח, נציג, סניף ומקרה",
+      "cube_query": {
+        "dimensions": [
+          "Service.service_id",
+          "Service.customer_name",
+          "Service.representative_name",
+          "Service.branch_id",
+          "Service.case_title",
+          "Service.state_version",
+          "Service.ownership_variants"
+        ]
+      },
+      "doris_sql": "SELECT s.service_id, c.customer_name, r.representative_name, s.branch_id, k.title_he, s.state_version, s.ownership_variants FROM lake.bank_service.service_current s LEFT JOIN lake.bank_service.dim_customers c ON c.customer_id = s.customer_id LEFT JOIN lake.bank_service.dim_representatives r ON r.representative_id = s.representative_id LEFT JOIN lake.bank_service.dim_cases k ON k.case_id = s.case_id",
+      "rows": 3,
+      "identical": true,
+      "cube_result": [
+        [
+          "T01-S0001",
+          "לקוח/ה סינתטי/ת 101-A",
+          "נציג/ה 101-A",
+          101.0,
+          "בקשת הסבר על רכיבי דף חשבון",
+          1.0,
+          1.0
+        ],
+        [
+          "T99-S9001",
+          "לקוח/ת בדיקות 991-A",
+          "נציג/ת בדיקות 991-A",
+          991.0,
+          "בקשת הסבר על רכיבי דף חשבון",
+          4.0,
+          1.0
+        ],
+        [
+          "T99-S9002",
+          "לקוח/ת בדיקות 991-B",
+          "נציג/ת בדיקות 991-B",
+          991.0,
+          "בקשת הסבר על רכיבי דף חשבון",
+          2.0,
+          2.0
+        ]
+      ]
+    },
+    "first_response_minutes": {
+      "question_he": "מה זמן התגובה הראשונה הממוצע לכל קבוצה?",
+      "cube_query": {
+        "dimensions": [
+          "Service.team_id"
+        ],
+        "measures": [
+          "Service.avg_first_response_minutes"
+        ]
+      },
+      "doris_sql": "SELECT team_id, AVG(TIMESTAMPDIFF(MINUTE, opened_at, first_response_at)) FROM lake.bank_service.service_current GROUP BY team_id",
+      "rows": 2,
+      "identical": true,
+      "cube_result": [
+        [
+          "T01",
+          null
+        ],
+        [
+          "T99",
+          20.0
+        ]
+      ]
+    },
+    "events_per_service": {
+      "question_he": "כמה אירועים נרשמו לכל שירות?",
+      "cube_query": {
+        "dimensions": [
+          "ServiceEvents.service_id"
+        ],
+        "measures": [
+          "ServiceEvents.event_count",
+          "ServiceEvents.max_version"
+        ]
+      },
+      "doris_sql": "SELECT service_id, COUNT(event_id), MAX(event_version) FROM lake.bank_service.service_events GROUP BY service_id",
+      "rows": 3,
+      "identical": true,
+      "cube_result": [
+        [
+          "T01-S0001",
+          1.0,
+          1.0
+        ],
+        [
+          "T99-S9001",
+          5.0,
+          4.0
+        ],
+        [
+          "T99-S9002",
+          2.0,
+          2.0
+        ]
+      ]
+    },
+    "event_order": {
+      "question_he": "באיזה סדר נרשמו האירועים בשירות T99-S9001?",
+      "cube_query": {
+        "dimensions": [
+          "ServiceEvents.event_version",
+          "ServiceEvents.event_id",
+          "ServiceEvents.event_type",
+          "ServiceEvents.status"
+        ],
+        "filters": [
+          {
+            "member": "ServiceEvents.service_id",
+            "operator": "equals",
+            "values": [
+              "T99-S9001"
+            ]
+          }
+        ],
+        "order": {
+          "ServiceEvents.event_version": "asc"
+        }
+      },
+      "doris_sql": "SELECT event_version, event_id, event_type, status FROM lake.bank_service.service_events WHERE service_id = 'T99-S9001'",
+      "rows": 5,
+      "identical": true,
+      "cube_result": [
+        [
+          1.0,
+          "T99-E9001",
+          "service_opened",
+          "open"
+        ],
+        [
+          2.0,
+          "T99-E9002",
+          "first_response",
+          "in_progress"
+        ],
+        [
+          2.0,
+          "T99-E9005",
+          "status_changed",
+          "in_progress"
+        ],
+        [
+          3.0,
+          "T99-E9003",
+          "status_changed",
+          "resolved"
+        ],
+        [
+          4.0,
+          "T99-E9004",
+          "status_changed",
+          "closed"
+        ]
+      ]
+    }
+  },
+  "hierarchy_links": {
+    "representative_manager_runs_branch": [],
+    "customer_branch_in_team": [],
+    "manager_runs_own_branch": [],
+    "service_customer_and_rep_in_service_branch": [],
+    "case_assignment_consistent": []
+  },
+  "cube_rep_manager_mismatch": [],
+  "fan_out": {
+    "events_total": 8,
+    "events_summed_over_joined_status": 8,
+    "services_total": 3
+  },
+  "league_viewer_access": {
+    "meta_views": [],
+    "rest": {
+      "Customers": "refused (500)",
+      "Representatives": "refused (500)",
+      "Service": "refused (500)",
+      "ServiceEvents": "refused (500)"
+    },
+    "sql_api": {
+      "Customers": "refused: Planning Error: Initial planning error: Error during planning: Table or CTE with name 'Customers' not found",
+      "Representatives": "refused: Planning Error: Initial planning error: Error during planning: Table or CTE with name 'Representatives' not found",
+      "Service": "refused: Planning Error: Initial planning error: Error during planning: Table or CTE with name 'Service' not found",
+      "ServiceEvents": "refused: Planning Error: Initial planning error: Error during planning: Table or CTE with name 'ServiceEvents' not found"
+    }
+  },
+  "checks": {
+    "only_views_exposed": true,
+    "hebrew_titles": true,
+    "same_customers_per_branch": true,
+    "same_representatives_per_manager": true,
+    "same_customers_per_team": true,
+    "same_services_by_status": true,
+    "same_service_detail": true,
+    "same_first_response_minutes": true,
+    "same_events_per_service": true,
+    "same_event_order": true,
+    "hierarchy_links_ok": true,
+    "cube_joins_resolve_hierarchy": true,
+    "no_fan_out": true,
+    "league_viewer_denied": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T16:24:15.403401+00:00"
+}
