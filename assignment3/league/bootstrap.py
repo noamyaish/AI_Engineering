@@ -13,24 +13,24 @@ Usage: uv run python -m league.bootstrap
 """
 from __future__ import annotations
 
-import hashlib
-import hmac
 import json
 import os
 import time
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
 
 import pymysql
 import requests
 
 from league import config
 from league.config import Settings, load_settings, update_env_file
+from league.s3 import create_bucket
 
 MGMT = "/api/management/v1"
 READ_PRIVILEGES = [
     "CATALOG_READ_PROPERTIES", "NAMESPACE_LIST", "NAMESPACE_READ_PROPERTIES",
     "TABLE_LIST", "TABLE_READ_PROPERTIES", "TABLE_READ_DATA",
+    # Doris lists views together with tables (SHOW TABLES -> LIST_VIEWS).
+    "VIEW_LIST", "VIEW_READ_PROPERTIES",
 ]
 SERVICE_PRINCIPALS = {
     # principal: (principal role, catalog role, privileges, .env prefix)
@@ -83,33 +83,6 @@ def wait_http(url: str, timeout: float = 300) -> None:
         if time.monotonic() > deadline:
             raise TimeoutError(f"{url} did not become ready")
         time.sleep(2)
-
-
-def create_bucket(settings: Settings) -> str:
-    """One signed S3 PUT (AWS SigV4) - adapted from the course polaris_stack lab."""
-    endpoint, region = settings.minio_url, "us-east-1"
-    now = datetime.now(timezone.utc)
-    date, stamp = now.strftime("%Y%m%d"), now.strftime("%Y%m%dT%H%M%SZ")
-    path, host = "/" + config.LAKE_BUCKET, urlsplit(endpoint).netloc
-    digest = hashlib.sha256(b"").hexdigest()
-    headers_text = f"host:{host}\nx-amz-content-sha256:{digest}\nx-amz-date:{stamp}\n"
-    signed = "host;x-amz-content-sha256;x-amz-date"
-    canonical = "\n".join(["PUT", path, "", headers_text, signed, digest])
-    scope = f"{date}/{region}/s3/aws4_request"
-    to_sign = "\n".join(["AWS4-HMAC-SHA256", stamp, scope, hashlib.sha256(canonical.encode()).hexdigest()])
-    key = ("AWS4" + settings.minio_password).encode()
-    for part in (date, region, "s3", "aws4_request"):
-        key = hmac.new(key, part.encode(), hashlib.sha256).digest()
-    signature = hmac.new(key, to_sign.encode(), hashlib.sha256).hexdigest()
-    response = requests.put(endpoint + path, data=b"", timeout=30, headers={
-        "x-amz-content-sha256": digest, "x-amz-date": stamp,
-        "Authorization": (f"AWS4-HMAC-SHA256 Credential={settings.minio_user}/{scope}, "
-                          f"SignedHeaders={signed}, Signature={signature}")})
-    if response.status_code == 200:
-        return "created"
-    if response.status_code == 409 and "BucketAlreadyOwnedByYou" in response.text:
-        return "exists"
-    raise RuntimeError(f"MinIO bucket creation failed: {response.status_code} {response.text[:300]}")
 
 
 def ensure_catalog(polaris: Polaris) -> str:
@@ -289,7 +262,7 @@ def main() -> int:
     settings = load_settings()
     report: dict = {"step": "bootstrap", "started_at": datetime.now(timezone.utc).isoformat()}
     wait_http(settings.minio_url + "/minio/health/ready")
-    report["minio_bucket"] = {"bucket": config.LAKE_BUCKET, "status": create_bucket(settings)}
+    report["minio_bucket"] = {"bucket": config.LAKE_BUCKET, "status": create_bucket(settings, config.LAKE_BUCKET)}
 
     wait_http(settings.polaris_health_url + "/q/health")
     polaris = Polaris(settings)

@@ -1,0 +1,99 @@
+{
+  "step": "stage2_single_event_e2e",
+  "started_at": "2026-12-27T15:00:35.324030+00:00",
+  "pipeline": {
+    "job_name": "a3-raw-service-events",
+    "job_id": "4186009892d9104fbe4bfceba9ba8145",
+    "state": "RUNNING",
+    "status": "already_running"
+  },
+  "kafka": {
+    "status": "not_resent_already_in_raw_table",
+    "topic": "bank.service.events",
+    "partition": 2,
+    "offset": 0,
+    "copies_in_raw": 1
+  },
+  "doris": {
+    "query_user": "cube_reader",
+    "sql": "SELECT ... FROM lake.bank_service.service_events_raw WHERE kafka_partition = 2 AND kafka_offset = 0",
+    "row": {
+      "kafka_topic": "bank.service.events",
+      "kafka_partition": 2,
+      "kafka_offset": 0,
+      "kafka_key": "T01:T01-S0001",
+      "event_id": "T01-E0001",
+      "service_id": "T01-S0001",
+      "team_id": "T01",
+      "case_id": "CASE-01",
+      "event_type": "service_opened",
+      "event_version": 1,
+      "occurred_at": "2026-12-15T08:00:00Z",
+      "kafka_timestamp": "2026-12-27 15:00:20.295000+00:00",
+      "flink_received_at": "2026-12-27 15:00:21.378000+00:00"
+    },
+    "seconds_until_visible": 0.1
+  },
+  "iceberg": {
+    "table_uuid": "bdfc688e-896b-4377-be5a-16ef5d11e478",
+    "location": "s3://league-warehouse/bank_service/service_events_raw",
+    "metadata_location": "s3://league-warehouse/bank_service/service_events_raw/metadata/00002-7b52d5b3-c069-431b-a879-5c79fd43da5f.metadata.json",
+    "format_version": 2,
+    "snapshot_count": 2,
+    "current_snapshot_id": 8205147039250753897,
+    "current_snapshot_summary": {
+      "operation": "append",
+      "flink.operator-id": "c27dcf7b54ef6bfd6cff02ca8870b681",
+      "flink.job-id": "4186009892d9104fbe4bfceba9ba8145",
+      "flink.max-committed-checkpoint-id": "14",
+      "added-data-files": "1",
+      "added-records": "1",
+      "added-files-size": "6539",
+      "changed-partition-count": "1",
+      "total-records": "1",
+      "total-files-size": "6539",
+      "total-data-files": "1",
+      "total-delete-files": "0",
+      "total-position-deletes": "0",
+      "total-equality-deletes": "0",
+      "engine-version": "1.20.3",
+      "engine-name": "flink",
+      "iceberg-version": "Apache Iceberg 1.9.2 (commit 071d5606bc6199a0be9b3f274ec7fbf111d88821)"
+    },
+    "current_snapshot_time": "2026-12-27T15:00:22.879000+00:00"
+  },
+  "minio": {
+    "bucket": "league-warehouse",
+    "prefix": "bank_service/service_events_raw/",
+    "data_files": 1,
+    "metadata_files": 6,
+    "example_data_file": "bank_service/service_events_raw/data/00000-0-e9079d43-996e-4431-b75a-0a691ee8413b-00014.parquet"
+  },
+  "flink": {
+    "job_id": "4186009892d9104fbe4bfceba9ba8145",
+    "name": "a3-raw-service-events",
+    "state": "RUNNING",
+    "checkpoints": {
+      "restored": 0,
+      "total": 15,
+      "in_progress": 0,
+      "completed": 15,
+      "failed": 0
+    },
+    "latest_checkpoint_id": 15,
+    "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/4186009892d9104fbe4bfceba9ba8145/chk-15"
+  },
+  "raw_table_totals": {
+    "n": 1,
+    "distinct_events": 1
+  },
+  "checks": {
+    "same_event_id_in_doris": true,
+    "same_key": true,
+    "flink_job_running": true,
+    "iceberg_has_snapshot": true,
+    "minio_has_data_files": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T15:00:35.731449+00:00"
+}

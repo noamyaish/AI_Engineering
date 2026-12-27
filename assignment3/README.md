@@ -4,7 +4,7 @@
 
 מערכת המדמה שירות ללקוחות בבנק: אירועי שירות עוברים מ־Kafka דרך Flink לטבלאות Iceberg, נקראים ב־Doris דרך קטלוג Polaris, ומחושבים כמדדים, ניקוד וליגה ב־Cube. Superset והצ׳אט (MCP + Gradio) צורכים רק את Cube.
 
-**מצב נוכחי: שלב 1 — התקנה וחוזה.** המסמך יורחב בכל שלב.
+**מצב נוכחי: שלב 2 — אירוע יחיד מקצה לקצה.** שלב 1 (התקנה וחוזה) הושלם. המסמך יורחב בכל שלב.
 
 ## תרשים
 
@@ -66,7 +66,7 @@ PostgreSQL של Polaris אינו מפורסם למחשב. בתוך רשת Compos
 | שכבה | זהות | הרשאה |
 |---|---|---|
 | Polaris | `flink_writer` | ‏`CATALOG_MANAGE_CONTENT` על הקטלוג `league` — כתיבת טבלאות |
-| Polaris | `doris_reader` | קריאה בלבד: רשימת namespaces וטבלאות, מאפיינים וקריאת נתונים. `health` מוודא שהוא מקבל 403 ביצירת namespace |
+| Polaris | `doris_reader` | קריאה בלבד: רשימת namespaces, טבלאות ו־views, מאפיינים וקריאת נתונים (`SHOW TABLES` ב־Doris מבקש גם `LIST_VIEWS`). `health` מוודא שהוא מקבל 403 ביצירת namespace |
 | Doris | `cube_reader` | ‏`SELECT_PRIV` על `lake.bank_service.*` בלבד |
 | Cube REST | JWT ‏HS256 שהשרת מנפיק | תפקיד אחד מתוך: `representative`, `branch_manager`, `evaluator`, `league_viewer`, `competition_admin`. ‏`cube/cube.js` דוחה טוקן בלי תפקיד, קבוצה או סניף מתאימים |
 | Cube SQL API | `league_viewer` | ‏`checkSqlAuth` ממפה את החשבון של Superset להקשר `league_viewer` בלבד |
@@ -79,14 +79,18 @@ PostgreSQL של Polaris אינו מפורסם למחשב. בתוך רשת Compos
 
 | רכיב | מגבלה |
 |---|---|
-| Doris | ‏4GB, ‏2 CPU |
+| Doris | ‏5GB, ‏2 CPU (ה־BE מוגבל ל־3GB) |
 | Flink (JobManager + TaskManager + SQL Gateway) | ‏1GB + 1.5GB + ‏~1GB |
 | Cube, Superset | ‏1GB כל אחד |
 | Polaris, Kafka, MinIO, PostgreSQL | ‏~0.5GB כל אחד |
 
 אלה המגבלות העליונות. בפועל הצריכה נמוכה יותר (ראו מדידה למטה); מומלץ להקצות ל־Docker Desktop לפחות 8GB זיכרון.
 
-**נמדד בפועל** (27 בדצמבר 2026, ‏Docker Desktop 29.9 על Apple Silicon, ‏10 מעבדים ו־8GB לדוקר, מערך במנוחה אחרי ה־bootstrap): ‏Doris ‏2.6GB, ‏TaskManager ‏0.6GB, ‏JobManager ‏0.6GB, ‏SQL Gateway ‏0.4GB, ‏Polaris ‏0.3GB, ‏Kafka ‏0.3GB, ‏Superset ‏0.2GB, ‏PostgreSQL ‏0.1GB, ‏Cube ‏0.1GB, ‏MinIO ‏0.1GB. **סה״כ כ־5.3GB.** ‏8GB לדוקר הספיקו לשלב 1. הצריכה תימדד שוב כש־Flink יריץ job.
+**נמדד בפועל** (27 בדצמבר 2026, ‏Docker Desktop 29.9 על Apple Silicon, ‏10 מעבדים ו־8GB לדוקר, מערך במנוחה אחרי ה־bootstrap): ‏Doris ‏2.6GB, ‏TaskManager ‏0.6GB, ‏JobManager ‏0.6GB, ‏SQL Gateway ‏0.4GB, ‏Polaris ‏0.3GB, ‏Kafka ‏0.3GB, ‏Superset ‏0.2GB, ‏PostgreSQL ‏0.1GB, ‏Cube ‏0.1GB, ‏MinIO ‏0.1GB. **סה״כ כ־5.3GB.** ‏8GB לדוקר הספיקו לשלב 1. 
+
+**עם ה־job של Flink רץ (שלב 2):** ‏Doris ‏2.4GB, ‏TaskManager ‏0.9GB, ‏JobManager ‏0.7GB, ‏SQL Gateway ‏0.6GB, ‏Kafka ‏0.5GB, ‏Polaris ‏0.4GB, ‏Cube ‏0.2GB, ‏Superset ‏0.1GB, ‏MinIO ‏0.1GB. **סה״כ כ־6.0GB.**
+
+**שינוי מול הקורס:** במאגר הקורס Doris מוגבל ל־4GB וה־BE ל־2GB. כאן ה־BE צרך כ־2.0GB כבר במנוחה, והשאילתה הראשונה על Iceberg נכשלה ב־`MEM_ALLOC_FAILED`. לכן הוגדלו המגבלות ל־5GB ול־3GB.
 
 זמן הקמה שנמדד: כ־4 דקות להעלאת השירותים, אחרי שהתמונות כבר ירדו ונבנו. ה־bootstrap לוקח פחות מ־5 שניות.
 
@@ -156,6 +160,44 @@ docker compose down --volumes
 
 <div dir="rtl">
 
+## שלב 2 — אירוע יחיד מקצה לקצה
+
+</div>
+
+```bash
+uv run python -m league.pipeline
+```
+
+```bash
+uv run python -m league.stage2_e2e
+```
+
+<div dir="rtl">
+
+1. `league.pipeline` — מפעיל ב־Flink את ה־job ‏`a3-raw-service-events`, דרך ה־SQL Gateway ובחשבון `flink_writer`. ה־job קורא מ־`bank.service.events` וכותב לטבלת Iceberg ‏`league.bank_service.service_events_raw`. אם job בשם הזה כבר רץ, לא נשלח job נוסף, כי שני jobs היו כותבים כל רשומה פעמיים.
+2. `league.stage2_e2e` — שולח את האירוע לדוגמה מסעיף 5 (`T01-E0001`), מחכה שיופיע ב־Doris ושומר ראיה. אם האירוע כבר נמצא בטבלה, הוא לא נשלח שוב. `--resend` שולח אותו שוב בכוונה.
+
+**הטבלה הגולמית** (`flink/raw_events.sql`) שומרת כל רשומה מ־Kafka בדיוק כפי שהתקבלה: הטקסט המלא (`payload`), המפתח, ה־partition, ה־offset וזמני Kafka ו־Flink, ובנוסף כמה שדות שחולצו לחיפוש. אין בשלב הזה בדיקת תקינות, ‏dedup או מצב שירות. הטבלאות המאוצרות של שלב 3 יקראו מהטבלה הזו, כך שרשומה פסולה או כפולה לא הולכת לאיבוד, ואפשר לזהות "אותו `event_id` עם תוכן שונה".
+
+**Checkpoints:** כל 10 שניות, ‏`EXACTLY_ONCE`. ‏Iceberg יוצר snapshot בכל checkpoint, ו־offsets של Kafka נשמרים יחד איתו. אחרי הפעלה מחדש, ה־job ממשיך מה־offset שנשמר.
+
+**הראיה** (`evidence/stage2_e2e.json`) עוקבת אחרי אותו אירוע בכל שכבה:
+
+| שכבה | מה נשמר |
+|---|---|
+| Kafka | נושא, partition, ‏offset ומפתח `team_id:service_id` |
+| Flink | מזהה job, מצב, מספר checkpoints והאחרון שבהם |
+| Iceberg / Polaris | ‏`table-uuid`, ‏snapshot נוכחי וסיכומו (`added-records`, ‏`flink.job-id`, ‏checkpoint), ‏metadata location. נקרא בחשבון הקריאה `doris_reader` |
+| MinIO | מספר קובצי Parquet וקובצי מטא־דטה תחת מיקום הטבלה |
+| Doris | השורה שחזרה מ־`SELECT`, כמשתמש `cube_reader`, ותוך כמה שניות היא הופיעה |
+
+הרצה חוזרת שלא שולחת דבר נשמרת בנפרד, ב־`evidence/stage2_e2e_rerun.json`, ומראה שעדיין יש רשומה אחת בלבד.
+
+**צילומים תומכים:**
+- ‏[`evidence/screenshots/stage2_flink_job_running.webp`](evidence/screenshots/stage2_flink_job_running.webp) — ה־Dashboard של Flink 1.20.3: ה־job ‏`a3-raw-service-events` במצב RUNNING, ‏job יחיד (0 נכשלו, 0 בוטלו), ‏TaskManager אחד עם 2 slots.
+- ‏[`evidence/screenshots/stage2_minio_iceberg_data.webp`](evidence/screenshots/stage2_minio_iceberg_data.webp) — תיקיית `data/` של הטבלה ב־MinIO: קובץ Parquet אחד (‏6.4KB), אותו קובץ שמופיע ב־`example_data_file` בראיה, ובשמו מספר ה־checkpoint (‏`00014`) שבו נכתב.
+- ‏[`evidence/screenshots/stage2_minio_iceberg_metadata.webp`](evidence/screenshots/stage2_minio_iceberg_metadata.webp) — תיקיית `metadata/` של הטבלה. כל קובץ `NNNNN-….metadata.json` הוא מצב הטבלה אחרי commit אחד. גם כשאין נתונים חדשים, ה־sink של Iceberg ב־Flink מבצע commit ריק אחת לעשרה checkpoints (‏`flink.max-continuous-empty-commits`, ברירת מחדל 10), כלומר בערך כל 100 שניות, כדי לשמור את מזהה ה־checkpoint האחרון. לכן מספר הקבצים גדל גם במנוחה.
+
 ## חוזי נתונים
 
 | קובץ | תוכן |
@@ -175,8 +217,12 @@ docker compose down --volumes
 | `docker/Flink.Dockerfile`, `docker/Minio.Dockerfile` | `kafka-python-lesson` ‏`fe0271c` | ללא שינוי |
 | `docker-compose.yml` | ‏`polaris_stack`, ‏`cube_bank_lab` ו־`superset_stack` באותו מאגר | פרויקט Compose אחד, סודות מ־`.env`, פורטים חדשים, healthchecks ל־Flink, יצירת נושאים |
 | `docker/superset/` | ‏`superset_stack` | יצירת מנהל מ־`.env`, host של Cube לפי שם השירות |
-| `league/bootstrap.py` (יצירת bucket) | ‏`polaris_stack/lab.py` | שני חשבונות שירות במקום root, כתיבת הסודות ל־`.env` |
+| `league/bootstrap.py` | ‏`polaris_stack/lab.py` | שני חשבונות שירות במקום root, כתיבת הסודות ל־`.env` |
 | `cube/cube.js` | ‏`cube_bank_lab/conf/cube.js` | חמישה תפקידים, ‏`checkSqlAuth` לחשבון הליגה |
+| `league/flink_gateway.py` | ‏`SQLGateway` ב־`polaris_stack/lab.py` | אותו פרוטוקול, עם `requests` |
+| `league/pipeline.py`, ‏`flink/raw_events.sql` | ‏`sql_plan` ו־`create_pipeline` ב־`polaris_stack/lab.py` | ‏`flink_writer` במקום root, מפתח ומטא־דטה של Kafka, ‏job יחיד לפי שם |
+| `league/producer.py` | הגישה של ה־producer במטלה 2 (`assignment2/shopil_flink.py`) | בדיקה מול החוזה לפני שליחה, מפתח `team_id:service_id`, ‏producer אידמפוטנטי |
+| `league/s3.py` | יצירת ה־bucket ב־`polaris_stack/lab.py` | הורחב ל־GET עם query, לרשימת הקבצים ב־MinIO |
 
 מחברות 08 ו־09 שמוזכרות במטלה הן `07_cube_bank_data_products_HE.ipynb` ו־`08_cube_branch_permissions_HE.ipynb` במאגר הקורס, אחרי שינוי המספור ב־17 בדצמבר 2026.
 

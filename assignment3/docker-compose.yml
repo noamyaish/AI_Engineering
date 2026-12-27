@@ -216,9 +216,11 @@ services:
       DORIS_ROLE: all
       FE_HEAP: 1024m
       BE_HEAP: 512m
+      # The course used 2G/4g. Measured here: the BE alone uses ~2.0 GB at idle,
+      # so a first query over Iceberg failed with MEM_ALLOC_FAILED. 3G/5g fixes it.
       BE_CONFIG_EXTRA: |
-        mem_limit = 2G
-    mem_limit: 4g
+        mem_limit = 3G
+    mem_limit: 5g
     cpus: 2.0
     ulimits:
       nofile:

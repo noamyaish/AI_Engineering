@@ -1,6 +1,6 @@
 {
   "step": "bootstrap",
-  "started_at": "2026-12-27T13:49:20.185207+00:00",
+  "started_at": "2026-12-27T14:59:15.598512+00:00",
   "minio_bucket": {
     "bucket": "league-warehouse",
     "status": "exists"
@@ -31,7 +31,9 @@
           "NAMESPACE_READ_PROPERTIES",
           "TABLE_LIST",
           "TABLE_READ_PROPERTIES",
-          "TABLE_READ_DATA"
+          "TABLE_READ_DATA",
+          "VIEW_LIST",
+          "VIEW_READ_PROPERTIES"
         ]
       }
     ]
@@ -49,5 +51,5 @@
     "cube_user_status": "exists",
     "cube_user_grant": "SELECT_PRIV ON lake.bank_service.*"
   },
-  "finished_at": "2026-12-27T13:49:20.446160+00:00"
+  "finished_at": "2026-12-27T14:59:15.904891+00:00"
 }
