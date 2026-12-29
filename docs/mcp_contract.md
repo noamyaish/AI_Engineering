@@ -2,7 +2,7 @@
 
 # חוזה שרת MCP
 
-בענף `feature/mcp-server` אפשר לגלות ולהפעיל את הכלי `get_balance` ולקרוא קטלוג מוצרים. שניהם מחזירים נתוני דמה המסומנים `MOCK`. כל לקוח מקבל אותו ארנק. אין חיבור למסד, הזדהות או אפשרות להעביר כסף.
+הכלי `get_balance` דורש כברירת מחדל זהות מאומתת וקורא את ארנק הלקוח מ־PostgreSQL. בהרצה עם `--demo` מתקבלת יתרה סינתטית קבועה ללא גישה למסד. הקטלוג ציבורי ומדומה בשני המצבים. אין אפשרות להעביר כסף.
 
 הקוד נמצא ב־[server.py](../mcp_server/server.py), הסכימות ב־[contracts.py](../mcp_server/contracts.py) והבדיקות ב־[test_server.py](../tests/mcp_server/test_server.py).
 
@@ -19,23 +19,37 @@ uv run --project mcp_server --locked python -m pytest --confcutdir=tests/mcp_ser
 
 <div dir="rtl">
 
-התוצאה הצפויה היא `7 passed`. הדגל `--confcutdir` מבודד את הבדיקות מהאתחול האוטומטי של מסדי הבדיקה ב־[conftest.py](../tests/conftest.py).
+התוצאה הצפויה היא `19 passed`. הדגל `--confcutdir` מבודד את הבדיקות מהאתחול האוטומטי של מסדי הבדיקה ב־[conftest.py](../tests/conftest.py). [בדיקות ההזדהות](../tests/mcp_server/test_auth.py) משתמשות בחיבור מדומה ואינן בודקות את ביצוע השאילתה ב־PostgreSQL.
 
 הבדיקה `test_mcp_session` מפעילה תהליך שרת אחד ומחזיקה אותו פתוח לאורך השיחה. הלקוח מבצע `initialize`, מגלה את הכלים, קורא יתרה, מגלה משאבים וקורא את הקטלוג. לבסוף הוא מוודא שקריאה ל־`confirm_transfer`, שאינו רשום, נכשלת.
 
-להפעלת השרת לבדו משתמשים בפקודה הבאה גם כפקודת ההפעלה של לקוח תומך `stdio`.
+להפעלת שרת הדגמה בלבד משתמשים בפקודה הבאה כפקודת ההפעלה של לקוח תומך `stdio`.
 
 </div>
 
 ~~~powershell
-uv run --project mcp_server --locked python -m mcp_server.server
+uv run --project mcp_server --locked python -m mcp_server.server --demo
 ~~~
 
 <div dir="rtl">
 
 השרת ממתין להודעות MCP בקלט התקני. אין מסך כניסה או כתובת דפדפן. הפלט התקני מיועד לפרוטוקול בלבד. בהרצה ידנית עוצרים באמצעות `Ctrl+C`.
 
-## הכלי הזמין — get_balance
+## הזדהות בקריאת יתרה
+
+להפעלת שרת עם חיבור למסד מסירים את `--demo`. נדרש תהליך מקומי נפרד לכל משתמש. תהליך היישום המהימן יעביר אסימון קצר מועד במשתנה הסביבה `BIT_SESSION_TOKEN` של תהליך השרת. השרת קורא את `BIT_SESSION_KEY` מקובץ `.env` בשורש המאגר בלבד. יש להשתמש במפתח אקראי חזק של 32 בתים לפחות ולשמור אותו מחוץ ל־Git. אין להעביר מפתח או אסימון לצ׳אט, לטיעוני הכלים או לשורת הפקודה.
+
+[אימות האסימון](../auth/session.py) דורש JWT חתום ב־`HS256` עם `iss=bit-app`, ‏`aud=bit-mcp`, ‏`sub` שהוא מזהה משתמש, זמן הנפקה `iat` ותוקף `exp`. הנפקת האסימון ומסך הכניסה טרם מומשו. האסימון אינו קובע תפקיד או בעלות. בכל קריאה [קורא הארנק](../mcp_server/wallet.py) מפעיל את `require_customer` ובודק שהארנק שייך ללקוח הפעיל. החיבור המקומי מניח שסביבת ההרצה וקובץ הסודות בשליטת היישום המהימן.
+
+| מצב | קוד | צעד הבא |
+|---|---|---|
+| אסימון חסר, שגוי או פג תוקף, או מפתח חסר | `UNAUTHENTICATED` | `SIGN_IN` |
+| משתמש לא פעיל, תפקיד שגוי או ארנק לא מורשה | `NOT_AUTHORIZED` | `STOP` |
+| שירות היתרות אינו זמין | `SERVICE_UNAVAILABLE` | `RETRY` |
+
+בכל המקרים האלה `data=null`. במצב המאומת המקור הוא `WALLET` גם בכשל. אין מעבר אוטומטי לנתוני דמה. העברת טיעונים לכלי נדחית כשגיאת MCP.
+
+## דוגמת get_balance במצב הדגמה
 
 הקלט הוא אובייקט ריק `{}`. הכלי אינו מגדיר פרמטר לבחירת לקוח. דוגמה ל־`structuredContent` עם מזהים להמחשה בלבד:
 
@@ -121,7 +135,7 @@ uv run --project mcp_server --locked python -m mcp_server.server
 
 ### מיפוי יתרה ופעולות
 
-בעת חיבור ארנק מזוהה, קוראים רק את הארנק המורשה מתוך [wallet_balances](../database/migrations/002_ledger.sql). ממפים `posted_balance_agorot` אל `posted_agorot`, ‏`held_agorot` אל `reserved_agorot` ו־`available_balance_agorot` אל `available_agorot`. לפני החיבור יש להרחיב את סכימת המקור שמאפשרת היום רק `MOCK`.
+בקריאת יתרה מזוהה קוראים רק את הארנק המורשה מתוך [wallet_balances](../database/migrations/002_ledger.sql). ממפים `posted_balance_agorot` אל `posted_agorot`, ‏`held_agorot` אל `reserved_agorot` ו־`available_balance_agorot` אל `available_agorot`.
 
 בתוצאת פעולה קיימת מעבירים את `operation_id`, ‏`operation_type`, ‏`status`, ‏`row_version`, ‏`next_action`, ‏`expires_at` ו־`correlation_id` מהשירות. שומרים בנפרד את מזהה ההעברה או בקשת התשלום. להצעת מחיר ולרשימה אין בהכרח פעולה פיננסית יחידה. מעטפת הקריאה שלהן תוגדר לפני החיבור.
 
