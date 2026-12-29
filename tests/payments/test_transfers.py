@@ -1,6 +1,5 @@
 """Test families 2-10, 12-14, 16, 31 and 32 for transfers. Risk decisions come from a declared stub."""
 
-import threading
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
@@ -14,6 +13,7 @@ from financial_core.errors import (
 from financial_core.fees import recipient_fee
 from financial_core.risk import StubRiskService
 from payments import requests, transfers
+from tests.helpers import balance, books_stay_balanced, in_parallel  # noqa: F401 (fixture)
 
 SENDER, RECEIVER, OTHER = "U-C001", "U-C002", "U-C003"
 
@@ -34,11 +34,6 @@ def approve(conn, transfer, risk=None, user=None, **changes):
     shown = {"amount_agorot": transfer["amount_agorot"], "fee_quote_version": fee["quote_version"],
              "fee_agorot": fee["fee_agorot"], **changes}
     return transfers.approve_incoming_transfer(conn, risk or allow(conn), user, transfer["transfer_request_id"], **shown)
-
-
-def balance(conn, customer):
-    row = conn.execute("SELECT * FROM wallet_balances WHERE customer_id = %s", (customer,)).fetchone()
-    return row["posted_balance_agorot"], row["held_agorot"], row["available_balance_agorot"]
 
 
 def set_received(conn, customer, amount):
@@ -63,16 +58,6 @@ def resolve_review(conn, transfer, decision, reviewer="U-FRAUD-1"):
                reviewer_decision = %s, reason = 'checked' WHERE operation_id = %s AND review_status = 'OPEN'""",
         (reviewer, decision, transfer["operation_id"]))
     return transfers.continue_after_review(conn, transfer["transfer_request_id"])
-
-
-@pytest.fixture(autouse=True)
-def books_stay_balanced(conn):
-    """After every test: wallets match the ledger and all accounts together sum to zero."""
-    yield
-    assert conn.execute("SELECT sum(posted_balance_agorot) AS s FROM accounts").fetchone()["s"] == 0
-    assert conn.execute(
-        """SELECT account_id FROM accounts a LEFT JOIN ledger_entries e USING (account_id) GROUP BY account_id
-           HAVING a.posted_balance_agorot <> coalesce(sum(e.amount_agorot), 0)""").fetchall() == []
 
 
 # ---------- 2: input ----------
@@ -181,25 +166,6 @@ def test_approval_of_other_terms_is_refused(conn, change):
 
 
 # ---------- 7, 8: parallel requests and retries ----------
-
-def in_parallel(*actions):
-    """Run each action on its own connection at the same moment. Return results or errors."""
-    results, start = [None] * len(actions), threading.Barrier(len(actions))
-
-    def run(index, action):
-        with connect(autocommit=True) as own:
-            start.wait()
-            try:
-                results[index] = action(own)
-            except Exception as error:
-                results[index] = error
-
-    threads = [threading.Thread(target=run, args=item) for item in enumerate(actions)]
-    [t.start() for t in threads]
-    [t.join(30) for t in threads]
-    assert None not in results, "a thread did not finish"
-    return results
-
 
 def test_two_transfers_cannot_spend_the_same_money(conn):
     open_first_window(conn, "C007")  # C007 has 1,167 ILS

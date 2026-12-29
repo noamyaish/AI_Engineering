@@ -94,6 +94,22 @@ def _store_unavailable(conn, request: RiskRequest) -> dict:
     return _latest(conn, request)
 
 
+def review_unsupported(
+    conn: psycopg.Connection, *, operation_id: str, operation_type: str, operation_version: int,
+    correlation_id: str, at: datetime,
+) -> None:
+    """The model was trained on transfers only, so other operations go to a person with no score."""
+    assessment = conn.execute(
+        """INSERT INTO fraud_risk_assessments (assessment_id, operation_id, operation_type, operation_version,
+               assessment_phase, evaluated_at, policy_version, decision, reason_codes_json, correlation_id, idempotency_key)
+           VALUES (%s, %s, %s, %s, 'INITIATION', %s, 'HUMAN_REVIEW_ONLY', 'REVIEW', '["UNSUPPORTED_OPERATION"]', %s, %s)
+           RETURNING *""",
+        (f"RA-{operation_id}:{operation_version}", operation_id, operation_type, operation_version, at,
+         correlation_id, f"{operation_id}:{operation_version}:UNSUPPORTED"),
+    ).fetchone()
+    open_review(conn, assessment, at)
+
+
 def open_review(conn: psycopg.Connection, assessment: dict, at: datetime) -> None:
     """Make sure a human case exists for a REVIEW decision."""
     conn.execute(
