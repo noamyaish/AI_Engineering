@@ -10,19 +10,25 @@
 // Joins are all many_to_one from the fine grain to the coarse one, so a
 // measure is always counted at its own grain and never multiplied by a join.
 //
-// Access (stage 3b): only competition_admin may query these views. A group
-// without a matching policy is denied, so league_viewer (Superset's shared
-// account) cannot read customers or services. Team / branch / representative
-// row filters are added in stage 5.
+// Access (stage 5, section 10): every view has its own policy list. Row
+// filters take their values only from the server-signed JWT (securityContext,
+// validated in cube.js); a filter the client sends is ANDed with them, so it
+// can narrow a result but never widen it. A group with no policy here is
+// denied, so league_viewer (Superset's shared account) cannot read customers
+// or services.
 
 const NS = 'lake.bank_service';
 
-// A function, not a shared constant: Cube expands the policy object in place
+// Functions, not shared constants: Cube expands the policy object in place
 // while compiling a view, so one array reused by several views left all but
 // one of them with every member hidden (measured on v1.8.39).
-const adminOnly = () => [
-  { group: 'competition_admin', member_level: { includes: '*' }, row_level: { allow_all: true } },
-];
+//
+// Row filters are written inline in every view on purpose: Cube turns
+// `securityContext` into a per-query value only at the literal path
+// access_policy.N.row_level.filters.N.values of the view definition, so a
+// helper function that builds the filter fails with "securityContext is not
+// defined".
+const admin = () => ({ group: 'competition_admin', member_level: { includes: '*' }, row_level: { allow_all: true } });
 
 // ---------------------------------------------------------------- dimensions
 
@@ -94,7 +100,17 @@ cube('representatives', {
 
 cube('customers', {
   public: false,
-  sql_table: `${NS}.dim_customers`,
+  // assigned_representatives = '|R101B|R102A|': the representatives the
+  // customer was assigned to (dim_case_assignments) or who handled one of the
+  // customer's services. Used only by the representative row filter.
+  sql: `
+    SELECT c.*, CONCAT('|', GROUP_CONCAT(DISTINCT x.representative_id, '|'), '|') AS assigned_representatives
+    FROM ${NS}.dim_customers c
+    LEFT JOIN (
+      SELECT customer_id, representative_id FROM ${NS}.dim_case_assignments
+      UNION SELECT customer_id, representative_id FROM ${NS}.service_current
+    ) x ON x.customer_id = c.customer_id
+    GROUP BY c.customer_id, c.customer_name, c.branch_id, c.team_id`,
   title: 'לקוחות',
   joins: {
     branches: { relationship: 'many_to_one', sql: `${CUBE}.branch_id = ${branches}.branch_id` },
@@ -107,6 +123,8 @@ cube('customers', {
     customer_name: { sql: 'customer_name', type: 'string', title: 'שם לקוח' },
     branch_id: { sql: 'branch_id', type: 'string', title: 'מזהה סניף' },
     team_id: { sql: 'team_id', type: 'string', title: 'מזהה קבוצה' },
+    assigned_representatives: { sql: 'assigned_representatives', type: 'string', title: 'נציגים משויכים',
+      description: 'מזהי הנציגים שהלקוח שויך אליהם או שטיפלו בשירות שלו, מופרדים ב־|' },
   },
 });
 
@@ -213,10 +231,19 @@ cube('service_events', {
 view('Customers', {
   title: 'לקוחות',
   description: 'לקוח אחד ושיוכו הארגוני: סניף, מנהל הסניף וקבוצה. שאלה לדוגמה: כמה לקוחות יש בסניף שלי?',
-  access_policy: adminOnly(),
+  access_policy: [
+    admin(),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'assigned_representatives', operator: 'contains', values: [`|${securityContext.representative_id}|`] }] } },
+  ],
   cubes: [
     { join_path: customers, includes: [
-      { name: 'count', alias: 'customer_count' }, 'customer_id', 'customer_name', 'branch_id', 'team_id'] },
+      { name: 'count', alias: 'customer_count' }, 'customer_id', 'customer_name', 'branch_id', 'team_id',
+      'assigned_representatives'] },
     { join_path: customers.branches, includes: ['branch_name', 'manager_id'] },
     { join_path: customers.branches.managers, includes: ['manager_name'] },
     { join_path: customers.branches.teams, includes: ['team_name', 'league_member'] },
@@ -226,7 +253,15 @@ view('Customers', {
 view('Representatives', {
   title: 'נציגים',
   description: 'נציג, המנהל שהוא כפוף לו, הסניף והקבוצה. שאלה לדוגמה: מי הנציגים הכפופים לי?',
-  access_policy: adminOnly(),
+  access_policy: [
+    admin(),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'representative_id', operator: 'equals', values: [securityContext.representative_id] }] } },
+  ],
   cubes: [
     { join_path: representatives, includes: [
       { name: 'count', alias: 'representative_count' }, 'representative_id', 'representative_name',
@@ -241,7 +276,17 @@ view('Representatives', {
 view('Service', {
   title: 'שירות',
   description: 'שירות נוכחי אחד, עם לקוח, נציג, סניף ומקרה. שאלה לדוגמה: כמה שירותים פתוחים וסגורים?',
-  access_policy: adminOnly(),
+  access_policy: [
+    admin(),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'representative_id', operator: 'equals', values: [securityContext.representative_id] }] } },
+    { group: 'evaluator', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: securityContext.teams }] } },
+  ],
   cubes: [
     { join_path: service_current, includes: [
       { name: 'count', alias: 'service_count' }, 'open_count', 'closed_count', 'reopened_count',
@@ -261,7 +306,17 @@ view('Service', {
 view('ServiceEvents', {
   title: 'אירועי שירות',
   description: 'אירוע שירות אחד, אחרי טיפול בכפילויות. שאלה לדוגמה: כמה אירועים נרשמו לכל שירות ובאיזה סדר?',
-  access_policy: adminOnly(),
+  access_policy: [
+    admin(),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'representative_id', operator: 'equals', values: [securityContext.representative_id] }] } },
+    { group: 'evaluator', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: securityContext.teams }] } },
+  ],
   cubes: [
     { join_path: service_events, includes: [
       { name: 'count', alias: 'event_count' }, { name: 'services', alias: 'service_count' }, 'max_version',

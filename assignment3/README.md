@@ -58,6 +58,7 @@ flowchart LR
 | Cube REST | 24000 | 4000 | `A3_CUBE_PORT` |
 | Cube SQL API | 25432 | 15432 | `A3_CUBE_SQL_PORT` |
 | Superset | 28088 | 8088 | `A3_SUPERSET_PORT` |
+| API של היישום (שלב 5) | 28090 | — (תהליך מקומי, לא קונטיינר) | `A3_APP_PORT` |
 
 PostgreSQL של Polaris אינו מפורסם למחשב. בתוך רשת Compose ה־host של Cube עבור Superset הוא `cube`, ולא `localhost`.
 
@@ -622,6 +623,111 @@ uv run python -m league.stage4b_e2e
 
 `tests/test_scoring.py` בודק בלי המערך: דוגמת 88.75, גבולות SLA, ‏47.5 ו־50%, שבירת שוויון ו־RANK, קבוצה בלי שירותים עם 0, ששתי קבוצות הסבב שוות בציון, שכל הודעות הסבב עוברות את החוזה ואת בדיקות השיוך, ושה־Views והמדיניות במודל נכונים.
 
+## שלב 5 — זהויות והרשאות
+
+</div>
+
+```bash
+docker compose restart cube
+```
+
+```bash
+uv run python -m league.stage5_e2e
+```
+
+```bash
+uv run uvicorn league.app_api:app --host 127.0.0.1 --port 28090
+```
+
+```bash
+uv run python -m league.identity --show-passwords
+```
+
+<div dir="rtl">
+
+1. `docker compose restart cube` — טוען את המדיניות החדשה במודל.
+2. `league.stage5_e2e` — מפעיל את ה־API כשרת HTTP אמיתי, מריץ את בדיקות הקבלה 10–14 ושומר ראיה ב־`evidence/stage5_permissions.json`. הרצה חוזרת נשמרת ב־`evidence/stage5_permissions_rerun.json`.
+3. `uvicorn league.app_api:app` — מפעיל את ה־API ידנית (הצ'אט בשלב 6 ישתמש בו).
+4. `league.identity --show-passwords` — מציג במסוף המקומי את משתמשי ההדגמה ואת הסיסמאות שלהם. בלי הדגל מוצגים רק המשתמשים וההיקף שלהם.
+
+### מי רואה מה
+
+הסינון נעשה ב־Cube, ב־`access_policy` של כל View. הערכים נלקחים רק מה־JWT שהשרת חתם. פילטר שהלקוח שולח מצטרף אליהם ב־AND, כך שהוא יכול לצמצם את התוצאה אבל לא להרחיב אותה. תפקיד שאין לו מדיניות ב־View נדחה.
+
+| View | מנהל סניף | נציג | מעריך | צופה בליגה | מנהל תחרות |
+|---|---|---|---|---|---|
+| ‏Customers | הסניף שלו | לקוחות שהוקצו לו או שטיפל בהם | — | — | הכול |
+| ‏Representatives | הסניף שלו | השורה שלו | — | — | הכול |
+| ‏Service, ‏ServiceEvents | הסניף שלו | השירותים שלו | הקבוצות שלו | — | הכול |
+| ‏ServiceQuality | הסניף שלו | השירותים שלו | הקבוצות שלו | — | הכול |
+| ‏RepresentativeLeague | הסניף שלו | השורה שלו | — | — | הכול |
+| ‏TeamLeague | הכול (מצרפי) | הכול (מצרפי) | הכול (מצרפי) | הכול (מצרפי) | הכול |
+
+"הסניף שלו" = ‏`team_id` וגם `branch_id` מה־JWT. ‏TeamLeague פתוח לכולם כי אין בו מזהים של לקוחות, נציגים או שירותים, רק שורה לכל קבוצה. "לקוחות שהוקצו לנציג" נקבע לפי `dim_case_assignments` ולפי השירותים שהנציג טיפל בהם בפועל (העמודה `assigned_representatives`).
+
+**נמדד** (`P0_matrix` בראיה): מנהל תחרות רואה 5 סניפים. ‏M101 רואה בכל View רק את סניף 101: ‏2 לקוחות, ‏2 נציגים ו־5 שירותים. ‏R101A רואה רק את השירות שלו (T01-S0001) ואת הלקוח שלו. ‏EVAL02 רואה את שירותי T01 ונדחה ב־Customers. הצופה בליגה נדחה בכל View חוץ מ־TeamLeague.
+
+**מגבלה של Cube 1.8.39:** ‏`securityContext` הופך לערך של השאילתה רק כשהוא כתוב בתוך הגדרת ה־View, בנתיב `access_policy.N.row_level.filters.N.values`. פונקציית עזר שבונה את הפילטר נכשלת ב־`securityContext is not defined`. לכן הפילטרים כתובים במפורש בכל View.
+
+**אימות ב־`cube/cube.js`:** כל טוקן חייב לשאת תפקיד אחד מוכר. למנהל סניף חובה `team_id` ו־`branch_id`, לנציג חובה `representative_id`, ולמעריך רשימת קבוצות. כל מזהה נבדק מול תבנית. טוקן שחסר בו שדה שהפילטר צריך לא מגיע לשאילתה.
+
+### ה־API של היישום (`league/app_api.py`)
+
+| נקודת קצה | מה עושה |
+|---|---|
+| ‏`POST /login` | משתמש וסיסמה, ומחזיר טוקן התחברות ל־30 דקות |
+| ‏`GET /me` | הזהות המאומתת |
+| ‏`GET /cube/views`, ‏`POST /cube/load` | שאילתה ל־Cube עם טוקן של דקה אחת שהשרת חותם למשתמש הזה. שדות נוספים בגוף הבקשה (`role`, ‏`branch_id`) לא משפיעים |
+| ‏`POST /events` | אירוע שירות, עם בדיקות בצד השרת ופרסום ל־Kafka |
+| ‏`POST /evaluations` | הודעת הערכה, עם בדיקות בצד השרת ופרסום ל־Kafka |
+
+**הזהות:** ‏`league/identity.py` בונה את המשתמשים מ־`data/hierarchy.json`: מנהלים, נציגים, מעריכים, מנהל התחרות וצופה בליגה (`LEAGUE`). אחרי ההתחברות השרת מחפש את המשתמש בספרייה הזו ובונה ממנה את ההקשר. בטוקן ההתחברות יש רק `sub`, ולכן אי אפשר להכניס לתוכו תפקיד.
+
+**מפתחות:** שני מפתחות נגזרים מ־`A3_CUBE_API_SECRET` עם HMAC ותווית קבועה. לכן לא צריך משתנה חדש ב־`.env`.
+- מפתח החתימה של טוקני ההתחברות. הוא שונה ממפתח Cube, ולכן טוקן התחברות לא תקף ב־Cube, וטוקן של Cube לא תקף כטוקן התחברות. מפתח החתימה של Cube לא יוצא מהשרת.
+- מפתח סיסמאות ההדגמה. הסיסמה של כל משתמש היא HMAC של המזהה שלו.
+
+**בדיקות הכתיבה, לפי הסדר:**
+
+| קוד | מתי |
+|---|---|
+| ‏`ACTOR_MISMATCH` | ‏`actor_id` בהודעה אינו המשתמש המחובר (התחזות) |
+| ‏`REPRESENTATIVE_CANNOT_EVALUATE` | נציג מגיש או מאשר הערכה, כולל לשירות שלו |
+| ‏`NOT_AN_EVALUATOR` | מנהל סניף או צופה בליגה. מנהל מעריך רק אם הוגדר גם כמעריך, ואין כזה בהדגמה |
+| ‏`ROLE_MISMATCH` | ‏`actor_role` אינו התפקיד של המשתמש |
+| ‏`CONTRACT_VIOLATION` | ההודעה לא עומדת בחוזה, כולל שדה ציון מוכן |
+| ‏`UNAUTHORIZED_ACTOR`, ‏`OFFICIAL_NOT_AUTHORIZED` | אותם כללים כמו ב־Flink (מעריך מחוץ לקבוצות שלו, הודעה רשמית) |
+| ‏`ROLE_CANNOT_WRITE_EVENTS` | רק נציג, מנהל סניף ומנהל תחרות כותבים אירועים |
+| ‏`OUTSIDE_USER_SCOPE` | נציג כותב לשירות של נציג אחר, או מנהל כותב לסניף אחר |
+| ‏`MANAGER_BRANCH_MISMATCH` ושאר קודי השיוך | שינוי מנהל או סניף שלא תואם את ההיררכיה, לפי אותם כללים כמו ב־Flink |
+
+הודעה שנשלחת ישירות ל־Kafka, בלי לעבור ב־API, עדיין נבדקת שוב ב־Flink (ראו שלב 4א).
+
+### בדיקות הקבלה (סעיף 13)
+
+| # | בדיקה | תוצאה |
+|---|---|---|
+| ‏10 | ‏M101 ו־M202 שואלים במקביל את אותה שאלה על לקוחות, 16 בקשות בכל סבב, ישירות ל־Cube ודרך ה־API. בסבב השני התשובה מגיעה מהמטמון (אותו `lastRefreshTime`) | כל אחד מקבל רק את שני הלקוחות של הסניף שלו, בשני הסבבים |
+| ‏11 | ב־Cube: טוקן חסר, פג תוקף, חתימה שגויה, payload שהוחלף, ‏`alg: none`, תפקיד לא מוכר, מנהל בלי סניף, שני תפקידים. ב־API: חסר, פג תוקף, טוקן של Cube במקום טוקן התחברות, טוקן לא תקין | אין נתונים: ‏403/500 ב־Cube, ‏401 ב־API. טוקן תקין מחזיר נתונים |
+| ‏12 | ‏M101 מסנן לסניף 202, לקבוצה T02 ולסניף 102, וגם שולח בגוף הבקשה `role: competition_admin` ו־`branch_id: 202` | תוצאה ריקה, וב־Representatives רק סניף 101. ה־API מחזיר בדיוק את מה ש־Cube מחזיר |
+| ‏13 | ‏R101A מאשר את השירות שלו (T01-S0001) דרך ה־API | ‏403 ‏`REPRESENTATIVE_CANNOT_EVALUATE`, ושום דבר לא נשלח ל־Kafka |
+| ‏13+ | התחזות למנהל תחרות, מנהל שמאשר, מעריך מחוץ לקבוצות שלו, שינוי מנהל, כתיבה לשירות של נציג אחר, ציון מוכן | כל ניסיון נדחה עם הקוד שלו |
+| ‏14 | הצופה בליגה: meta, ‏`Customers.customer_name`, ‏`ServiceQuality`, ‏`TeamLeague.customer_id`, ‏`RepresentativeLeague`, ודרך SQL API | רואה רק את TeamLeague, שאין בו מזהי לקוח, נציג או שירות. כל השאר נדחה, וגם ב־SQL API |
+| ‏W1 | ‏R991A פותח שירות T99-S9601 דרך ה־API (ביקורת חיובית) | ‏202, והשירות מופיע ב־Cube בהיקף של R991A |
+
+סה״כ 19 בדיקות, כולן עברו, גם בהרצה החוזרת. ב־W1 שתי ההרצות שנשמרו מצאו את השירות כבר קיים מהרצת פיתוח קודמת, כי האירוע נשלח שוב עם אותו `event_id` וסונן ככפילות. לכן 0.6 השניות שנמדדו אינן זמן רענון (זמני הרענון נמדדו בשלב 4ב). ‏בדיקה 12 דרך הצ'אט תיבדק בשלב 6.
+
+**שגיאות ב־Cube:** בקשה ל־View שאין לתפקיד מדיניות בו מחזירה ב־REST קוד 500 עם הודעה על חבר מוסתר, וב־SQL API הודעה שהטבלה לא נמצאה. ה־API של היישום מתרגם אותן ל־403 ‏`CUBE_REFUSED`.
+
+### ראיות
+
+| קובץ | מה הוא מוכיח |
+|---|---|
+| `evidence/stage5_permissions.json` | ‏19 בדיקות: מטריצת תפקיד × View, בקשות מקבילות ומטמון, טוקנים פגומים, סניף אחר, ניסיונות כתיבה, צופה בליגה ו־SQL API |
+| `evidence/stage5_permissions_rerun.json` | אותה תוצאה בהרצה חוזרת |
+
+הבדיקות שרצות בלי המערך: ‏`tests/test_permissions.py` בודק את המדיניות בטקסט של המודל. ‏`tests/test_app_api.py` בודק את ה־API, עם Cube ו־Kafka מדומים: התחברות, טוקנים, הקשר שנבנה מהספרייה, וכל כללי הכתיבה.
+
 ## חוזי נתונים
 
 | קובץ | תוכן |
@@ -650,6 +756,8 @@ uv run python -m league.stage4b_e2e
 | `league/hierarchy.py`, ‏`league/dimensions.py`, ‏`league/curated.py`, ‏`flink/curated_events.sql`, ‏`flink/curated_evaluations.sql`, ‏`league/stage3_e2e.py`, ‏`league/stage4a_e2e.py`, ‏`league/replay_check.py` | נכתבו למטלה הזו | הפעלת ה־job דרך ה־SQL Gateway משותפת עם `league/pipeline.py` |
 | `cube/model/scoring.js` | אותו מבנה כמו `cube/model/league.js` | נכתב למטלה הזו: ציון, זכאות וליגה |
 | `league/demo_round.py`, ‏`league/scoring_oracle.py`, ‏`league/stage4b_e2e.py` | נכתבו למטלה הזו | — |
+| `league/identity.py`, ‏`league/app_api.py`, ‏`league/stage5_e2e.py` | נכתבו למטלה הזו | ‏FastAPI; ‏`issue_token` מ־`league/cube_client.py` |
+| מדיניות השורות ב־`cube/model/*.js` | ‏`access_policy` ו־`row_level` של `cube_bank_lab/conf/model/bank.js` ומחברת `08_cube_branch_permissions_HE.ipynb` | פילטרים לכל תפקיד, וכתובים במפורש בכל View (ראו המגבלה בשלב 5) |
 | `league/producer.py` | הגישה של ה־producer במטלה 2 (`assignment2/shopil_flink.py`) | בדיקה מול החוזה לפני שליחה, מפתח `team_id:service_id`, ‏producer אידמפוטנטי |
 | `league/s3.py` | יצירת ה־bucket ב־`polaris_stack/lab.py` | הורחב ל־GET עם query, לרשימת הקבצים ב־MinIO |
 

@@ -3,7 +3,7 @@
 // Identity comes only from a server-issued HS256 JWT (CUBEJS_API_SECRET) or,
 // for Superset, from the SQL API login checked below. Nothing a browser, a
 // form field or a model prompt sends can create or widen a security context.
-// Row-level access policies live in the data model (model/*.yml).
+// Row-level access policies live in the data model (model/*.js).
 
 const ROLES = new Set([
   'representative',
@@ -12,8 +12,11 @@ const ROLES = new Set([
   'league_viewer',
   'competition_admin',
 ]);
-// Roles whose data is scoped to one team must carry team_id.
-const TEAM_SCOPED = new Set(['representative', 'branch_manager', 'evaluator']);
+// Roles whose data is scoped to one team must carry team_id; an evaluator
+// carries the list of teams handed to them. Row filters in the model read
+// these claims, so a token without them must never reach a query.
+const TEAM_SCOPED = new Set(['representative', 'branch_manager']);
+const ID = /^[A-Za-z0-9_-]{1,32}$/;
 
 function fail(message) {
   throw new Error(message);
@@ -27,14 +30,18 @@ function validateClaims(claims) {
     fail('The principal must hold exactly one known league role');
   }
   const role = claims.groups[0];
-  if (TEAM_SCOPED.has(role) && typeof claims.team_id !== 'string') {
+  const isId = (v) => typeof v === 'string' && ID.test(v);
+  if (TEAM_SCOPED.has(role) && !isId(claims.team_id)) {
     fail('A team-scoped role requires team_id');
   }
-  if (role === 'branch_manager' && typeof claims.branch_id !== 'string') {
+  if (role === 'branch_manager' && !isId(claims.branch_id)) {
     fail('A branch manager token requires branch_id');
   }
-  if (role === 'representative' && typeof claims.representative_id !== 'string') {
+  if (role === 'representative' && !isId(claims.representative_id)) {
     fail('A representative token requires representative_id');
+  }
+  if (role === 'evaluator' && !(Array.isArray(claims.teams) && claims.teams.length > 0 && claims.teams.every(isId))) {
+    fail('An evaluator token requires the list of teams');
   }
   return claims;
 }

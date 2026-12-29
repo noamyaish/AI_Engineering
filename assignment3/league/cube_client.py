@@ -2,7 +2,8 @@
 
 Tokens are signed here with CUBEJS_API_SECRET from .env; the secret never
 leaves the server process, and the claims (role, team, branch) come from
-this code, not from user input. Stage 5 adds the per-user identities.
+this code, not from user input. Per-user identities and their claims come
+from league.identity (stage 5).
 """
 from __future__ import annotations
 

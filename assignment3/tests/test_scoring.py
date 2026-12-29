@@ -127,10 +127,7 @@ def view_block(name: str) -> str:
 
 def test_scoring_views_and_policies():
     assert set(re.findall(r"^view\('(\w+)'", MODEL, re.M)) == {"ServiceQuality", "TeamLeague", "RepresentativeLeague"}
-    assert "access_policy: leagueReaders()" in view_block("TeamLeague")
-    for name in ("ServiceQuality", "RepresentativeLeague"):
-        assert "access_policy: adminOnly()" in view_block(name)
-    assert "league_viewer" not in re.search(r"const adminOnly = \(\) => \[(.*?)\];", MODEL, re.S).group(1)
+    assert "access_policy: leagueReaders()" in view_block("TeamLeague")  # policies: tests/test_permissions.py
     for body in re.findall(r"^cube\('\w+'.*?^\}\);", MODEL, re.S | re.M):
         assert "public: false" in body
 

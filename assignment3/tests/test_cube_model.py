@@ -33,14 +33,6 @@ def test_views_match_section9_names_and_have_hebrew_titles():
         assert re.search(r"[\u0590-\u05ff]", title), name
 
 
-def test_every_view_has_its_own_access_policy():
-    # A shared policy constant hid the members of all views but one (Cube
-    # 1.8.39 expands the object in place), so each view calls adminOnly().
-    for name, body in blocks("view").items():
-        assert "access_policy: adminOnly()" in body, name
-    assert "league_viewer" not in re.search(r"const adminOnly = \(\) => \[(.*?)\];", MODEL, re.S).group(1)
-
-
 def test_joins_are_many_to_one_only():
     relationships = re.findall(r"relationship: '(\w+)'", MODEL)
     assert relationships and set(relationships) == {"many_to_one"}

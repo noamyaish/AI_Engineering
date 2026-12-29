@@ -22,15 +22,12 @@
 
 const NS = 'lake.bank_service';
 
-const adminOnly = () => [
-  { group: 'competition_admin', member_level: { includes: '*' }, row_level: { allow_all: true } },
-];
+// Policies as in league.js (model files share no code; row filters inline, see there).
+const all = (group) => ({ group, member_level: { includes: '*' }, row_level: { allow_all: true } });
 // The league tray is aggregate per team (no customer or representative ids),
-// so Superset's shared league account may read it.
-const leagueReaders = () => [
-  { group: 'competition_admin', member_level: { includes: '*' }, row_level: { allow_all: true } },
-  { group: 'league_viewer', member_level: { includes: '*' }, row_level: { allow_all: true } },
-];
+// so every role may read it, including Superset's shared league account.
+const leagueReaders = () => ['competition_admin', 'league_viewer', 'branch_manager', 'representative', 'evaluator']
+  .map(all);
 
 // No evaluation -> NULL levels -> NULL components (not 0).
 const lvl = (col) => `(CASE ${col} WHEN 'complete' THEN 25.0 WHEN 'partial' THEN 12.5 WHEN 'missing' THEN 0 END)`;
@@ -252,7 +249,17 @@ view('ServiceQuality', {
   title: 'איכות שירות',
   description: 'שירות אחד והערכתו המאושרת הנוכחית: Q, C, S, D, הציון, ומדוע הוא נספר או לא. '
     + 'שאלה לדוגמה: מה הציון, Q, C, S ו־D, ומה גרסת ההערכה?',
-  access_policy: adminOnly(),
+  access_policy: [
+    all('competition_admin'),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'representative_id', operator: 'equals', values: [securityContext.representative_id] }] } },
+    { group: 'evaluator', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: securityContext.teams }] } },
+  ],
   cubes: [{ join_path: service_scores, includes: [
     { name: 'count', alias: 'service_count' }, 'counted_count', 'total_points', 'avg_final_score',
     'service_id', 'team_id', 'league_member', 'case_id', 'case_title', 'case_round', 'branch_id',
@@ -275,7 +282,15 @@ view('TeamLeague', {
 view('RepresentativeLeague', {
   title: 'דירוג נציגים',
   description: 'נציג אחד: שירותים, ציון ממוצע, שיעור השלמה ועמידה ביעד. אינו מחליף את דירוג הקבוצות.',
-  access_policy: adminOnly(),
+  access_policy: [
+    all('competition_admin'),
+    { group: 'branch_manager', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'branch_id', operator: 'equals', values: [securityContext.branch_id] }] } },
+    { group: 'representative', member_level: { includes: '*' }, row_level: { filters: [
+      { member: 'team_id', operator: 'equals', values: [securityContext.team_id] },
+      { member: 'representative_id', operator: 'equals', values: [securityContext.representative_id] }] } },
+  ],
   cubes: [{ join_path: representative_league, includes: [
     'representatives', 'services', 'approved_cases', 'total_points', 'avg_score', 'completion_rate', 'on_time_rate',
     'representative_id', 'representative_name', 'team_id', 'branch_id', 'manager_id', 'league_member',

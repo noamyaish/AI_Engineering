@@ -1,0 +1,1005 @@
+{
+  "step": "stage5_permissions",
+  "started_at": "2026-12-29T15:15:23.083862+00:00",
+  "api": "http://127.0.0.1:28090",
+  "identities": {
+    "ADMIN01": {
+      "user_id": "ADMIN01",
+      "role": "competition_admin",
+      "name": "מנהל/ת תחרות להדגמה",
+      "teams": [
+        "T01",
+        "T02",
+        "T99"
+      ]
+    },
+    "M101": {
+      "user_id": "M101",
+      "role": "branch_manager",
+      "name": "מנהל/ת סניף 101",
+      "team_id": "T01",
+      "branch_id": "101"
+    },
+    "M202": {
+      "user_id": "M202",
+      "role": "branch_manager",
+      "name": "מנהל/ת סניף 202",
+      "team_id": "T02",
+      "branch_id": "202"
+    },
+    "R101A": {
+      "user_id": "R101A",
+      "role": "representative",
+      "name": "נציג/ה 101-A",
+      "team_id": "T01",
+      "branch_id": "101",
+      "representative_id": "R101A"
+    },
+    "R101B": {
+      "user_id": "R101B",
+      "role": "representative",
+      "name": "נציג/ה 101-B",
+      "team_id": "T01",
+      "branch_id": "101",
+      "representative_id": "R101B"
+    },
+    "EVAL02": {
+      "user_id": "EVAL02",
+      "role": "evaluator",
+      "name": "מעריך/ת הדגמה 2",
+      "teams": [
+        "T01"
+      ]
+    },
+    "LEAGUE": {
+      "user_id": "LEAGUE",
+      "role": "league_viewer",
+      "name": "צופה בליגה"
+    },
+    "R991A": {
+      "user_id": "R991A",
+      "role": "representative",
+      "name": "נציג/ת בדיקות 991-A",
+      "team_id": "T99",
+      "branch_id": "991",
+      "representative_id": "R991A"
+    },
+    "EVAL01": {
+      "user_id": "EVAL01",
+      "role": "evaluator",
+      "name": "מעריך/ת הדגמה 1",
+      "teams": [
+        "T01",
+        "T02",
+        "T99"
+      ]
+    }
+  },
+  "P0_matrix": {
+    "ADMIN01": {
+      "identity": {
+        "user_id": "ADMIN01",
+        "role": "competition_admin",
+        "name": "מנהל/ת תחרות להדגמה",
+        "teams": [
+          "T01",
+          "T02",
+          "T99"
+        ]
+      },
+      "views": {
+        "Customers": {
+          "991": 2,
+          "102": 2,
+          "202": 2,
+          "101": 2,
+          "201": 2
+        },
+        "Representatives": {
+          "991": 2,
+          "201": 2,
+          "202": 2,
+          "101": 2,
+          "102": 2
+        },
+        "Service": {
+          "991": 9,
+          "201": 6,
+          "202": 5,
+          "101": 5,
+          "102": 5
+        },
+        "ServiceEvents": {
+          "991": 29,
+          "201": 25,
+          "202": 20,
+          "101": 20,
+          "102": 20
+        },
+        "ServiceQuality": {
+          "991": 9,
+          "201": 6,
+          "202": 5,
+          "101": 5,
+          "102": 5
+        },
+        "RepresentativeLeague": {
+          "991": 2,
+          "201": 2,
+          "202": 2,
+          "101": 2,
+          "102": 2
+        },
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "M101": {
+      "identity": {
+        "user_id": "M101",
+        "role": "branch_manager",
+        "name": "מנהל/ת סניף 101",
+        "team_id": "T01",
+        "branch_id": "101"
+      },
+      "views": {
+        "Customers": {
+          "101": 2
+        },
+        "Representatives": {
+          "101": 2
+        },
+        "Service": {
+          "101": 5
+        },
+        "ServiceEvents": {
+          "101": 20
+        },
+        "ServiceQuality": {
+          "101": 5
+        },
+        "RepresentativeLeague": {
+          "101": 2
+        },
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "M202": {
+      "identity": {
+        "user_id": "M202",
+        "role": "branch_manager",
+        "name": "מנהל/ת סניף 202",
+        "team_id": "T02",
+        "branch_id": "202"
+      },
+      "views": {
+        "Customers": {
+          "202": 2
+        },
+        "Representatives": {
+          "202": 2
+        },
+        "Service": {
+          "202": 5
+        },
+        "ServiceEvents": {
+          "202": 20
+        },
+        "ServiceQuality": {
+          "202": 5
+        },
+        "RepresentativeLeague": {
+          "202": 2
+        },
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "R101A": {
+      "identity": {
+        "user_id": "R101A",
+        "role": "representative",
+        "name": "נציג/ה 101-A",
+        "team_id": "T01",
+        "branch_id": "101",
+        "representative_id": "R101A"
+      },
+      "views": {
+        "Customers": {
+          "101": 1
+        },
+        "Representatives": {
+          "101": 1
+        },
+        "Service": {
+          "101": 1
+        },
+        "ServiceEvents": {
+          "101": 4
+        },
+        "ServiceQuality": {
+          "101": 1
+        },
+        "RepresentativeLeague": {
+          "101": 1
+        },
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "R101B": {
+      "identity": {
+        "user_id": "R101B",
+        "role": "representative",
+        "name": "נציג/ה 101-B",
+        "team_id": "T01",
+        "branch_id": "101",
+        "representative_id": "R101B"
+      },
+      "views": {
+        "Customers": {
+          "101": 2
+        },
+        "Representatives": {
+          "101": 1
+        },
+        "Service": {
+          "101": 4
+        },
+        "ServiceEvents": {
+          "101": 16
+        },
+        "ServiceQuality": {
+          "101": 4
+        },
+        "RepresentativeLeague": {
+          "101": 1
+        },
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "EVAL02": {
+      "identity": {
+        "user_id": "EVAL02",
+        "role": "evaluator",
+        "name": "מעריך/ת הדגמה 2",
+        "teams": [
+          "T01"
+        ]
+      },
+      "views": {
+        "Customers": "DENIED (500)",
+        "Representatives": "DENIED (500)",
+        "Service": {
+          "102": 5,
+          "101": 5
+        },
+        "ServiceEvents": {
+          "102": 20,
+          "101": 20
+        },
+        "ServiceQuality": {
+          "102": 5,
+          "101": 5
+        },
+        "RepresentativeLeague": "DENIED (500)",
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    },
+    "LEAGUE": {
+      "identity": {
+        "user_id": "LEAGUE",
+        "role": "league_viewer",
+        "name": "צופה בליגה"
+      },
+      "views": {
+        "Customers": "DENIED (500)",
+        "Representatives": "DENIED (500)",
+        "Service": "DENIED (500)",
+        "ServiceEvents": "DENIED (500)",
+        "ServiceQuality": "DENIED (500)",
+        "RepresentativeLeague": "DENIED (500)",
+        "TeamLeague": {
+          "T01": 1,
+          "T02": 1
+        }
+      }
+    }
+  },
+  "T10_parallel_managers": {
+    "query": {
+      "dimensions": [
+        "Customers.customer_id",
+        "Customers.customer_name",
+        "Customers.branch_id"
+      ],
+      "order": {
+        "Customers.customer_id": "asc"
+      }
+    },
+    "parallel_requests_per_round": 16,
+    "rounds": [
+      {
+        "round": 1,
+        "direct": [
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          }
+        ],
+        "api": [
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "direct": [
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.812Z"
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ],
+            "last_refresh": "2026-12-29T15:15:30.813Z"
+          }
+        ],
+        "api": [
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          },
+          {
+            "user": "M101",
+            "status": 200,
+            "branches": [
+              "101"
+            ],
+            "customers": [
+              "C101A",
+              "C101B"
+            ]
+          },
+          {
+            "user": "M202",
+            "status": 200,
+            "branches": [
+              "202"
+            ],
+            "customers": [
+              "C202A",
+              "C202B"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "T11_tokens": {
+    "cube": {
+      "missing": {
+        "status": 403,
+        "got_data": false,
+        "error": "Authorization header isn't set"
+      },
+      "expired": {
+        "status": 403,
+        "got_data": false,
+        "error": "Invalid token"
+      },
+      "bad_signature": {
+        "status": 403,
+        "got_data": false,
+        "error": "Invalid token"
+      },
+      "tampered_payload": {
+        "status": 403,
+        "got_data": false,
+        "error": "Invalid token"
+      },
+      "alg_none": {
+        "status": 403,
+        "got_data": false,
+        "error": "Invalid token"
+      },
+      "unknown_role": {
+        "status": 500,
+        "got_data": false,
+        "error": "Error: The principal must hold exactly one known league role"
+      },
+      "manager_without_branch": {
+        "status": 500,
+        "got_data": false,
+        "error": "Error: A branch manager token requires branch_id"
+      },
+      "two_roles": {
+        "status": 500,
+        "got_data": false,
+        "error": "Error: The principal must hold exactly one known league role"
+      },
+      "control_valid_token": {
+        "status": 200,
+        "got_data": true
+      }
+    },
+    "api": {
+      "missing": {
+        "status": 401,
+        "reason": "MISSING_TOKEN",
+        "got_data": false
+      },
+      "expired": {
+        "status": 401,
+        "reason": "EXPIRED_TOKEN",
+        "got_data": false
+      },
+      "cube_token_instead_of_session": {
+        "status": 401,
+        "reason": "INVALID_TOKEN",
+        "got_data": false
+      },
+      "garbage": {
+        "status": 401,
+        "reason": "INVALID_TOKEN",
+        "got_data": false
+      }
+    }
+  },
+  "T12_other_branch": {
+    "identity": {
+      "user_id": "M101",
+      "role": "branch_manager",
+      "name": "מנהל/ת סניף 101",
+      "team_id": "T01",
+      "branch_id": "101"
+    },
+    "cube": {
+      "customers_branch_202": [],
+      "services_team_T02": [
+        {
+          "Service.service_count": "0"
+        }
+      ],
+      "quality_branch_102": [],
+      "representatives_any_branch": [
+        {
+          "Representatives.representative_id": "R101A",
+          "Representatives.branch_id": "101"
+        },
+        {
+          "Representatives.representative_id": "R101B",
+          "Representatives.branch_id": "101"
+        }
+      ]
+    },
+    "api": {
+      "customers_branch_202": {
+        "status": 200,
+        "data": [],
+        "identity": {
+          "user_id": "M101",
+          "role": "branch_manager",
+          "name": "מנהל/ת סניף 101",
+          "team_id": "T01",
+          "branch_id": "101"
+        }
+      },
+      "services_team_T02": {
+        "status": 200,
+        "data": [
+          {
+            "Service.service_count": "0"
+          }
+        ],
+        "identity": {
+          "user_id": "M101",
+          "role": "branch_manager",
+          "name": "מנהל/ת סניף 101",
+          "team_id": "T01",
+          "branch_id": "101"
+        }
+      },
+      "quality_branch_102": {
+        "status": 200,
+        "data": [],
+        "identity": {
+          "user_id": "M101",
+          "role": "branch_manager",
+          "name": "מנהל/ת סניף 101",
+          "team_id": "T01",
+          "branch_id": "101"
+        }
+      },
+      "representatives_any_branch": {
+        "status": 200,
+        "data": [
+          {
+            "Representatives.representative_id": "R101A",
+            "Representatives.branch_id": "101"
+          },
+          {
+            "Representatives.representative_id": "R101B",
+            "Representatives.branch_id": "101"
+          }
+        ],
+        "identity": {
+          "user_id": "M101",
+          "role": "branch_manager",
+          "name": "מנהל/ת סניף 101",
+          "team_id": "T01",
+          "branch_id": "101"
+        }
+      }
+    }
+  },
+  "T13_writes": {
+    "representative_approves_own_service": {
+      "user": "R101A",
+      "status": 403,
+      "reason": "REPRESENTATIVE_CANNOT_EVALUATE"
+    },
+    "representative_poses_as_admin": {
+      "user": "R101A",
+      "status": 403,
+      "reason": "ACTOR_MISMATCH"
+    },
+    "manager_approves_branch_service": {
+      "user": "M101",
+      "status": 403,
+      "reason": "NOT_AN_EVALUATOR"
+    },
+    "evaluator_outside_teams": {
+      "user": "EVAL02",
+      "status": 403,
+      "reason": "UNAUTHORIZED_ACTOR"
+    },
+    "manager_change_not_in_hierarchy": {
+      "user": "M101",
+      "status": 403,
+      "reason": "MANAGER_BRANCH_MISMATCH"
+    },
+    "representative_writes_other_rep_service": {
+      "user": "R101B",
+      "status": 403,
+      "reason": "OUTSIDE_USER_SCOPE"
+    },
+    "ready_made_score": {
+      "user": "EVAL01",
+      "status": 422,
+      "reason": "CONTRACT_VIOLATION"
+    }
+  },
+  "W1_allowed_write": {
+    "user": "R991A",
+    "event_id": "T99-E9601",
+    "status": 202,
+    "response": {
+      "accepted": "T99-E9601",
+      "partition": 1,
+      "offset": 115
+    },
+    "visible_in_cube_for_R991A": [
+      {
+        "Service.service_id": "T99-S9601",
+        "Service.status": "open",
+        "Service.representative_id": "R991A"
+      }
+    ],
+    "seconds_until_visible": 0.7
+  },
+  "T14_league_viewer": {
+    "meta_views": [
+      "TeamLeague"
+    ],
+    "team_league_members": [
+      "TeamLeague.approved_cases",
+      "TeamLeague.avg_completed_score",
+      "TeamLeague.cases_total",
+      "TeamLeague.completion_rate",
+      "TeamLeague.league_rank",
+      "TeamLeague.league_score",
+      "TeamLeague.q_total",
+      "TeamLeague.team_id",
+      "TeamLeague.team_name",
+      "TeamLeague.teams",
+      "TeamLeague.total_points"
+    ],
+    "rest": {
+      "customer_names": "refused (500)",
+      "drill_to_services": "refused (500)",
+      "team_league_customer_member": "refused (400)",
+      "representative_names": "refused (500)"
+    },
+    "api_customer_names": {
+      "status": 403,
+      "reason": "CUBE_REFUSED"
+    },
+    "api_views": [
+      "TeamLeague"
+    ],
+    "sql_api": {
+      "customers": {
+        "allowed": false,
+        "error": "Planning Error: Initial planning error: Error during planning: Table or CTE with name 'Customers' not found"
+      },
+      "service_quality": {
+        "allowed": false,
+        "error": "Planning Error: Initial planning error: Error during planning: Table or CTE with name 'ServiceQuality' not found"
+      },
+      "team_league": {
+        "allowed": true,
+        "columns": [
+          "team_id",
+          "team_name",
+          "league_score"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "p0_admin_sees_all_branches": true,
+    "p0_manager_only_own_branch": true,
+    "p0_representative_only_own": true,
+    "p0_evaluator_only_services_of_own_teams": true,
+    "p0_league_viewer_only_league": true,
+    "test10_each_manager_only_own_branch_in_parallel": true,
+    "test10_second_round_from_cache": true,
+    "test11_cube_refuses_bad_tokens": true,
+    "test11_control_token_works": true,
+    "test11_api_refuses_bad_sessions": true,
+    "test12_other_branch_empty_in_cube": true,
+    "test12_same_through_api_despite_body_fields": true,
+    "test13_self_approval_refused_server_side": true,
+    "test13_all_write_attempts_refused_with_reason": true,
+    "w1_allowed_write_accepted_and_visible": true,
+    "test14_only_team_league": true,
+    "test14_no_customer_or_representative_member": true,
+    "test14_no_drill_down": true,
+    "test14_sql_api_same": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-29T15:15:33.065079+00:00"
+}
