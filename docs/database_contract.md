@@ -51,6 +51,12 @@ python -m database.migrate --reset   # deletes all local data
 - אחרי החלטת בודק ב־`fraud_reviews` קוראים ל־`transfers.continue_after_review` או ל־`withdrawals.continue_after_review`.
 - עד שהמודל מוכן משתמשים ב־`StubRiskService`. ההחלטות שלו מסומנות `POLICY_STUB` ואינן תוצאת מודל.
 
+## שינוי תוכנית שירות: הצעה לחוזה בין מיכל לנועם
+
+1. נועם שומר ב־`offers` שורה מסוג `SERVICE_PLAN` עם `current_assignment_id`, `expected_assignment_version`, `proposed_plan_id` ו־`effective_at` שהוא תחילת החודש הבא ב־UTC, ואת שני האישורים ב־`human_decisions`.
+2. אחרי `CUSTOMER_ACCEPTED` קוראים ל־`service_plans.schedule_plan_change`. ההצעה עוברת ל־`CHANGE_SCHEDULED`.
+3. בדחייה לא קוראים לשירות, והתוכנית נשארת כפי שהיא.
+
 ## הצעת פיקדון: הצעה לחוזה בין מיכל לנועם
 
 1. נועם קורא ל־`deposits.check_deposit`, ומקבל את התנאים המדויקים או סירוב. `INFORMATION_REQUIRED` פירושו שצריך לשאול את הלקוח.
@@ -63,6 +69,7 @@ python -m database.migrate --reset   # deletes all local data
 
 | פעולה | פונקציה |
 |---|---|
+| יתרה והיסטוריה | `balances.get_balance`, `balances.get_transactions` |
 | הצגת תנאים לשולח | `transfers.quote_transfer` |
 | אישור שולח ויצירת העברה | `transfers.create_transfer` |
 | העברות שמחכות למקבל | `transfers.get_pending_incoming_transfers` |
@@ -75,6 +82,10 @@ python -m database.migrate --reset   # deletes all local data
 | בירור חיוב לא ידוע | `funding.reconcile_card_funding` |
 | פיקדונות: פתיחה, צפייה ופדיון | `deposits.open_deposit`, `get_deposits`, `redeem_deposit` |
 | פדיון מתוזמן | `deposits.mature_deposits` |
+| חשבונות עמלה: צפייה ותשלום | `fee_invoices.get_fee_invoices`, `pay_invoice` |
+| יצירת חשבונות מתוזמנת, ובירור חיוב לא ידוע | `fee_invoices.create_due_invoices`, `reconcile_invoice` |
+| שינוי תוכנית ושימוש בשירות | `service_plans.schedule_plan_change`, `record_service_use` |
+| החלפת תוכנית ודמי חבילה, מתוזמן | `service_plans.apply_due_plan_changes`, `charge_monthly_fees` |
 | קידום שעון (מנהל בלבד) | `clock.set_clock` |
 
 - כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.

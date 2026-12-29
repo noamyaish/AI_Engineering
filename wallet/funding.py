@@ -79,7 +79,7 @@ def prepare_card_funding(
         except IdempotencyConflict:
             raise InvalidInput("this idempotency key was already used for a different request") from None
         if created:
-            _check_card(conn, card_id, customer, amount_agorot)
+            check_card(conn, card_id, customer, amount_agorot)
             conn.execute(
                 """INSERT INTO card_funding_requests (card_funding_request_id, operation_id, customer_id, wallet_id,
                        card_id, amount_agorot, status, created_at, expires_at, gateway_idempotency_key)
@@ -111,7 +111,7 @@ def confirm_card_funding(
             amount = row["amount_agorot"]
             if (amount_agorot, funding_version) != (amount, row["funding_version"]):
                 raise StaleTerms("the approved amount or version is not the current one")
-            _check_card(conn, row["card_id"], customer, amount)
+            check_card(conn, row["card_id"], customer, amount)
             cap = limits.limits_in_force(conn, now)["max_total_funds_agorot"]
             if limits.total_funds(conn, customer) + amount > cap:
                 raise LimitExceeded("the wallet would pass the holding cap", limit="TOTAL_FUNDS")
@@ -235,7 +235,7 @@ def _update(conn, row: dict, status: str, actor_id: str, now: datetime, event: b
     return version
 
 
-def _check_card(conn, card_id: str, customer: str, amount: int) -> None:
+def check_card(conn, card_id: str, customer: str, amount: int) -> None:
     """Lock the card and check its owner, status and free credit."""
     card = conn.execute(
         """SELECT status, credit_limit_agorot - used_credit_agorot - held_credit_agorot AS free

@@ -21,6 +21,7 @@ from financial_core.errors import (
 from financial_core.fees import PROFILE
 from financial_core.holds import available, lock_wallets
 from financial_core.ledger import add_audit, add_cash_event, create_operation, post_transaction
+from financial_core.offers import require_offer_approvals
 
 INTEREST_ACCOUNT = "SYS-DEPOSIT-INTEREST"
 MUST_KNOW = ("minimum_liquid_balance_agorot", "allow_locked_deposit", "max_lock_days", "known_upcoming_obligation_agorot")
@@ -104,7 +105,7 @@ def open_deposit(conn: psycopg.Connection, user_id: str, offer_id: str, offer_ve
         lock_wallets(conn, wallet)
         if offer["status"] != "CUSTOMER_ACCEPTED" or business_now(conn) >= offer["expires_at"]:
             raise InvalidState("the offer was not accepted or has expired", status=offer["status"])
-        approval = _approvals(conn, offer)
+        approval = require_offer_approvals(conn, offer)
         terms = check_deposit(conn, customer, offer["deposit_product_id"], offer["principal_agorot"])
         for field, approved in [
             ("product_version", offer["deposit_product_version"]),
@@ -192,26 +193,6 @@ def _redeem(conn, deposit_id: str, actor_id: str, customer: str | None = None) -
         _record(conn, row, "DEPOSIT_REDEMPTION", operation_id, transaction_id, correlation_id, actor_id, now,
                 {"principal": principal, "interest": interest})
     return {**_view(row, now), "redeemed_now": True}
-
-
-def _approvals(conn, offer: dict) -> dict:
-    """A representative of the customer's branch approved this version, and then the customer accepted it."""
-    found = conn.execute(
-        """SELECT rep.evidence_reference AS rep_reference, cust.evidence_reference AS customer_reference,
-                  r.representative_id
-           FROM human_decisions rep
-           JOIN human_decisions cust USING (offer_id, offer_version)
-           JOIN app_users ru ON ru.user_id = rep.actor_id AND ru.active
-           JOIN service_representatives r ON r.representative_id = ru.representative_id AND r.active
-           JOIN app_users cu ON cu.user_id = cust.actor_id AND cu.customer_id = %(customer)s
-           JOIN customers c ON c.customer_id = cu.customer_id AND c.branch_id = r.branch_id
-           WHERE offer_id = %(offer)s AND offer_version = %(version)s
-             AND rep.decision = 'REP_APPROVED' AND cust.decision = 'CUSTOMER_ACCEPTED'
-             AND rep.decided_at <= cust.decided_at""",
-        {"customer": offer["customer_id"], "offer": offer["offer_id"], "version": offer["offer_version"]}).fetchone()
-    if found is None:
-        raise InvalidState("the offer needs a representative's approval and then the customer's acceptance")
-    return found
 
 
 def _record(conn, row, operation_type, operation_id, transaction_id, correlation_id, actor_id, now, amounts) -> None:
