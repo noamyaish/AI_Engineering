@@ -2,6 +2,11 @@ from dataclasses import dataclass, field
 
 import jwt
 
+ISSUER = "bit-app"
+AUDIENCE = "bit-mcp"
+ALGORITHM = "HS256"
+MIN_KEY_BYTES = 32
+
 
 class Unauthenticated(Exception):
     """No valid application session for this call."""
@@ -15,15 +20,15 @@ class Session:
     signing_key: str = field(repr=False)
 
     def user_id(self) -> str:
-        if not self.token or len(self.signing_key.encode()) < 32:
+        if not self.token or len(self.signing_key.encode()) < MIN_KEY_BYTES:
             raise Unauthenticated
         try:
             claims = jwt.decode(
                 self.token,
                 self.signing_key,
-                algorithms=["HS256"],
-                issuer="bit-app",
-                audience="bit-mcp",
+                algorithms=[ALGORITHM],
+                issuer=ISSUER,
+                audience=AUDIENCE,
                 options={"require": ["sub", "iat", "exp"]},
             )
         except (jwt.InvalidTokenError, ValueError, TypeError, OverflowError):
