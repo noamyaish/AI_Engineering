@@ -24,7 +24,7 @@ class Balance(Contract):
 
 
 class ToolError(Contract):
-    code: Literal["SERVICE_UNAVAILABLE"] = "SERVICE_UNAVAILABLE"
+    code: Literal["SERVICE_UNAVAILABLE", "UNAUTHENTICATED", "NOT_AUTHORIZED"] = "SERVICE_UNAVAILABLE"
     message_he: str = "לא ניתן לקבל את היתרה כרגע. אפשר לנסות שוב."
     retryable: bool = True
 
@@ -35,16 +35,18 @@ class BalanceResult(Contract):
     correlation_id: UUID = Field(default_factory=uuid4)
     row_version: int | None = None
     expires_at: None = None
-    source: Literal["MOCK"] = "MOCK"
+    source: Literal["MOCK", "WALLET"] = "MOCK"
     status: Literal["SUCCESS", "ERROR"]
-    next_action: Literal["NONE", "RETRY"]
+    next_action: Literal["NONE", "RETRY", "SIGN_IN", "STOP"]
     data: Balance | None = None
     error: ToolError | None = None
 
     @model_validator(mode="after")
     def check_outcome(self) -> "BalanceResult":
-        success = self.status == "SUCCESS"
-        if (self.data is not None, self.error is None, self.next_action == "NONE") != (success,) * 3:
+        if self.status == "SUCCESS":
+            if self.data is None or self.error is not None or self.next_action != "NONE":
+                raise ValueError("Inconsistent balance result")
+        elif self.data is not None or self.error is None or self.next_action == "NONE":
             raise ValueError("Inconsistent balance result")
         return self
 
