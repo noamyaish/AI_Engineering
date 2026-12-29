@@ -25,10 +25,16 @@ def connection_settings() -> dict[str, str]:
     }
 
 
-def connect() -> psycopg.Connection:
-    """Open a connection in UTC. Use as a context manager: commit or roll back as one unit."""
+def connect(autocommit: bool = False) -> psycopg.Connection:
+    """Open a connection in UTC.
+
+    Default: use it as a context manager, and everything commits or rolls back as one unit.
+    The financial services need autocommit=True, because they open their own short transactions
+    and must not hold locks while waiting for a person or for the fraud model.
+    """
     return psycopg.connect(
         **connection_settings(),
+        autocommit=autocommit,
         row_factory=dict_row,
         connect_timeout=5,
         options="-c timezone=UTC",
