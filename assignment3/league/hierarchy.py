@@ -28,7 +28,9 @@ ID_PATTERNS = {
     "manager_id": r"^M[0-9]{3}$",
     "representative_id": r"^R[0-9]{3}[A-Z]$",
     "customer_id": r"^C[0-9]{3}[A-Z]$",
+    "evaluator_id": r"^(EVAL|ADMIN)[0-9]{2}$",
 }
+EVALUATOR_ROLES = {"evaluator", "competition_admin"}
 # Keys are pasted into SQL text: allow only characters that cannot break a
 # string literal.
 SAFE_KEY = re.compile(r"^[A-Za-z0-9_/\-]+$")
@@ -101,6 +103,21 @@ def validate(h: dict) -> list[str]:
             errors.append(f"manager {m} has {n} representatives (exactly 2)")
     if not any(t.get("league_member") for t in h.get("teams", [])):
         errors.append("no league team")
+
+    # Evaluators: known role, known teams, and never a representative (a
+    # representative may not evaluate or approve their own service).
+    evaluators = h.get("evaluators", [])
+    unique(evaluators, "evaluator_id", "evaluator_id")
+    rep_ids = {r.get("representative_id") for r in h.get("representatives", [])}
+    for e in evaluators:
+        if e.get("role") not in EVALUATOR_ROLES:
+            errors.append(f"evaluator {e.get('evaluator_id')} has unknown role {e.get('role')!r}")
+        if not e.get("teams") or any(t not in teams for t in e.get("teams", [])):
+            errors.append(f"evaluator {e.get('evaluator_id')} -> unknown or empty teams {e.get('teams')}")
+        if e.get("evaluator_id") in rep_ids:
+            errors.append(f"evaluator {e.get('evaluator_id')} is also a representative")
+        if not isinstance(e.get("official"), bool):
+            errors.append(f"evaluator {e.get('evaluator_id')}: official must be true/false")
     return errors
 
 
@@ -159,6 +176,11 @@ def dimension_rows(h: dict, cases: dict) -> dict[str, list[dict]]:
             for c in cases["cases"]
         ],
         "dim_case_assignments": case_assignments(h, cases),
+        "dim_evaluators": [
+            {"evaluator_id": e["evaluator_id"], "team_id": team, "evaluator_name": e["evaluator_name"],
+             "role": e["role"], "official": bool(e["official"])}
+            for e in h.get("evaluators", []) for team in e["teams"]
+        ],
     }
 
 
@@ -201,6 +223,9 @@ def ownership_keys(h: dict, cases: dict) -> dict[str, str]:
     CUSTOMER_KEYS branch_id/customer_id              customer belongs to that branch
     CASE_KEYS     case_id
     CASE_ATTR_KEYS case_id/service_type/priority     event matches the case pack
+    REP_IDS       representative_id                  may not act as evaluator
+    EVALUATOR_KEYS team_id/actor_id/role             may submit, approve, revoke for that team
+    OFFICIAL_KEYS  team_id/actor_id                  may send data_origin = official
     """
     require_valid(h)
     _, manager = _index(h)
@@ -213,6 +238,10 @@ def ownership_keys(h: dict, cases: dict) -> dict[str, str]:
         "CUSTOMER_KEYS": [f"{c['branch_id']}/{c['customer_id']}" for c in h["customers"]],
         "CASE_KEYS": [c["case_id"] for c in cases["cases"]],
         "CASE_ATTR_KEYS": [f"{c['case_id']}/{c['service_type']}/{c['priority']}" for c in cases["cases"]],
+        "REP_IDS": [r["representative_id"] for r in h["representatives"]],
+        "EVALUATOR_KEYS": [f"{t}/{e['evaluator_id']}/{e['role']}" for e in h.get("evaluators", []) for t in e["teams"]],
+        "OFFICIAL_KEYS": [f"{t}/{e['evaluator_id']}" for e in h.get("evaluators", []) if e["official"]
+                          for t in e["teams"]],
     }
     out = {}
     for name, values in keys.items():
@@ -251,13 +280,34 @@ def check_ownership(event: dict, h: dict, cases: dict) -> str | None:
     return None
 
 
+def check_evaluation_actor(message: dict, h: dict, cases: dict) -> str | None:
+    """Python mirror of the actor rules in flink/curated_evaluations.sql."""
+    k = ownership_keys(h, cases)
+
+    def has(name, key):
+        return f"|{key}|" in k[name]
+
+    if not has("CASE_KEYS", message["case_id"]):
+        return "UNKNOWN_CASE"
+    if not has("TEAM_KEYS", message["team_id"]):
+        return "UNKNOWN_TEAM"
+    if has("REP_IDS", message["actor_id"]):
+        return "REPRESENTATIVE_CANNOT_EVALUATE"
+    if not has("EVALUATOR_KEYS", f"{message['team_id']}/{message['actor_id']}/{message['actor_role']}"):
+        return "UNAUTHORIZED_ACTOR"
+    if message["data_origin"] == "official" and not has("OFFICIAL_KEYS", f"{message['team_id']}/{message['actor_id']}"):
+        return "OFFICIAL_NOT_AUTHORIZED"
+    return None
+
+
 def main() -> int:
     h = load()
     errors = validate(h)
     cases = load_cases()
     summary = {
         "valid": not errors, "errors": errors,
-        "counts": {k: len(h.get(k, [])) for k in ("teams", "branches", "managers", "representatives", "customers")},
+        "counts": {k: len(h.get(k, [])) for k in ("teams", "branches", "managers", "representatives", "customers",
+                                                    "evaluators")},
         "cases": len(cases["cases"]),
     }
     if not errors:

@@ -128,6 +128,9 @@ def rejected_topic_messages(settings: Settings, wanted: set[tuple[int, int]], ti
             if msg is None or msg.error():
                 continue
             body = json.loads(msg.value())
+            # Messages from before stage 4a have no source_topic: they all came from the events topic.
+            if body.get("source_topic", config.TOPIC_EVENTS) != config.TOPIC_EVENTS:
+                continue
             src = (body.get("source_partition"), body.get("source_offset"))
             if src in wanted:
                 found[src] = {"rejected_topic_partition": msg.partition(), "rejected_topic_offset": msg.offset(),

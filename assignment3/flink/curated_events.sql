@@ -45,11 +45,14 @@ CREATE TEMPORARY TABLE kafka_service_events_curated (
   'value.fields-include' = 'EXCEPT_KEY'
 )
 ;
+-- Shared reject feed for both curated jobs: source_topic + source partition /
+-- offset identify the original record; record_id is event_id or message_id.
 CREATE TEMPORARY TABLE kafka_service_rejected (
   kafka_key       STRING,
+  source_topic    STRING,
   reason_code     STRING,
   reason_detail   STRING,
-  event_id        STRING,
+  record_id       STRING,
   team_id         STRING,
   source_partition INT,
   source_offset   BIGINT,
@@ -353,7 +356,8 @@ INSERT INTO lake.bank_service.service_events_rejected
 SELECT * FROM rejected_events;
 
 INSERT INTO kafka_service_rejected
-SELECT kafka_key, reason_code, reason_detail, event_id, team_id, kafka_partition, kafka_offset, payload, rejected_at
+SELECT kafka_key, 'bank.service.events', reason_code, reason_detail, event_id, team_id, kafka_partition, kafka_offset,
+  payload, rejected_at
 FROM rejected_events;
 
 INSERT INTO lake.bank_service.event_id_quality

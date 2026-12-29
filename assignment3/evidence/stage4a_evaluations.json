@@ -1,0 +1,457 @@
+{
+  "step": "stage4a_evaluations",
+  "started_at": "2026-12-27T16:41:22.182181+00:00",
+  "test_team": "T99 (league_member = false)",
+  "service": {
+    "team_id": "T99",
+    "case_id": "CASE-01",
+    "service_id": "T99-S9001",
+    "evaluated_service_version": 4,
+    "evaluated_closure_event_id": "T99-E9004"
+  },
+  "pipeline": {
+    "job_name": "a3-curated-evaluations",
+    "job_id": "05f9aea7a86c351299b46050fbf23e8c",
+    "state": "RUNNING",
+    "status": "already_running",
+    "tables": [
+      "league.bank_service.evaluation_history",
+      "league.bank_service.evaluation_versions",
+      "league.bank_service.evaluation_current",
+      "league.bank_service.evaluations_rejected",
+      "league.bank_service.evaluation_message_quality"
+    ],
+    "source_topic": "bank.service.evaluations",
+    "reject_topic": "bank.service.rejected",
+    "consumer_group": "a3-curated-evaluations"
+  },
+  "mode": "first_run",
+  "steps": {
+    "E1_submit_v1": {
+      "sent": [
+        "T99-EV9001"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9001",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 0,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "seconds_until_visible": 10.6,
+      "evaluation_current": null
+    },
+    "E2_approve_v1": {
+      "sent": [
+        "T99-EV9002"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9002",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 1,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "seconds_until_visible": 8.3,
+      "evaluation_current": {
+        "evaluation_version": "1",
+        "approval_state": "approved",
+        "is_active": "1",
+        "approved_by": "ADMIN01",
+        "revoked_by": null,
+        "approved_versions": "1"
+      }
+    },
+    "E3_submit_v2_draft": {
+      "sent": [
+        "T99-EV9003"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9003",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 2,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "evaluation_current": {
+        "evaluation_version": "1",
+        "approval_state": "approved",
+        "is_active": "1",
+        "approved_by": "ADMIN01",
+        "revoked_by": null,
+        "approved_versions": "1"
+      }
+    },
+    "E4_approve_v2": {
+      "sent": [
+        "T99-EV9004"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9004",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 3,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "seconds_until_visible": 8.5,
+      "evaluation_current": {
+        "evaluation_version": "2",
+        "approval_state": "approved",
+        "is_active": "1",
+        "approved_by": "ADMIN01",
+        "revoked_by": null,
+        "approved_versions": "2"
+      }
+    },
+    "E5_revoke_v2": {
+      "sent": [
+        "T99-EV9005"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9005",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 4,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "seconds_until_visible": 10.6,
+      "evaluation_current": {
+        "evaluation_version": "2",
+        "approval_state": "revoked",
+        "is_active": "0",
+        "approved_by": "ADMIN01",
+        "revoked_by": "ADMIN01",
+        "approved_versions": "2"
+      }
+    },
+    "E6_resend_approve_v1": {
+      "kafka": [
+        {
+          "event_id": "T99-EV9002",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 5,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "before": {
+        "evaluation_version": "2",
+        "approval_state": "revoked",
+        "is_active": "0",
+        "approved_by": "ADMIN01",
+        "revoked_by": "ADMIN01",
+        "approved_versions": "2"
+      },
+      "after": {
+        "evaluation_version": "2",
+        "approval_state": "revoked",
+        "is_active": "0",
+        "approved_by": "ADMIN01",
+        "revoked_by": "ADMIN01",
+        "approved_versions": "2"
+      }
+    },
+    "E7_second_submission_v2": {
+      "kafka": [
+        {
+          "event_id": "T99-EV9006",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 6,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "v2_before": [
+        {
+          "evaluation_version": "2",
+          "submitted_message_id": "T99-EV9003",
+          "submitted_by": "EVAL01",
+          "customer_rating": "5",
+          "q_request_identification": "complete",
+          "q_solution_correctness": "partial",
+          "q_handling_completeness": "complete",
+          "q_explanation_clarity": "complete",
+          "d_request_description": "complete",
+          "d_actions_taken": "complete",
+          "d_handling_outcome": "partial",
+          "d_follow_up_or_closure": "complete"
+        }
+      ],
+      "v2_after": [
+        {
+          "evaluation_version": "2",
+          "submitted_message_id": "T99-EV9003",
+          "submitted_by": "EVAL01",
+          "customer_rating": "5",
+          "q_request_identification": "complete",
+          "q_solution_correctness": "partial",
+          "q_handling_completeness": "complete",
+          "q_explanation_clarity": "complete",
+          "d_request_description": "complete",
+          "d_actions_taken": "complete",
+          "d_handling_outcome": "partial",
+          "d_follow_up_or_closure": "complete"
+        }
+      ]
+    },
+    "E8_submit_and_approve_v3": {
+      "sent": [
+        "T99-EV9007",
+        "T99-EV9008"
+      ],
+      "kafka": [
+        {
+          "event_id": "T99-EV9007",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 7,
+          "key": "T99:T99-S9001"
+        },
+        {
+          "event_id": "T99-EV9008",
+          "error": null,
+          "topic": "bank.service.evaluations",
+          "partition": 1,
+          "offset": 8,
+          "key": "T99:T99-S9001"
+        }
+      ],
+      "seconds_until_visible": 6.4,
+      "evaluation_current": {
+        "evaluation_version": "3",
+        "approval_state": "approved",
+        "is_active": "1",
+        "approved_by": "ADMIN01",
+        "revoked_by": null,
+        "approved_versions": "3"
+      }
+    }
+  },
+  "final_state": {
+    "evaluation_current": {
+      "service_id": "T99-S9001",
+      "team_id": "T99",
+      "case_id": "CASE-01",
+      "evaluation_id": "T99-V9001",
+      "evaluation_version": "3",
+      "approval_state": "approved",
+      "is_active": "1",
+      "approved_at": "2026-12-15 12:30:00.000000+00:00",
+      "approved_by": "ADMIN01",
+      "approver_role": "competition_admin",
+      "approved_service_version": "4",
+      "approved_closure_event_id": "T99-E9004",
+      "revoked_at": null,
+      "revoked_by": null,
+      "approved_versions": "3"
+    },
+    "evaluation_versions": [
+      {
+        "evaluation_version": "1",
+        "submitted_message_id": "T99-EV9001",
+        "submitted_by": "EVAL01",
+        "customer_rating": "3",
+        "q_request_identification": "complete",
+        "q_solution_correctness": "complete",
+        "q_handling_completeness": "complete",
+        "q_explanation_clarity": "complete",
+        "d_request_description": "complete",
+        "d_actions_taken": "complete",
+        "d_handling_outcome": "complete",
+        "d_follow_up_or_closure": "complete"
+      },
+      {
+        "evaluation_version": "2",
+        "submitted_message_id": "T99-EV9003",
+        "submitted_by": "EVAL01",
+        "customer_rating": "5",
+        "q_request_identification": "complete",
+        "q_solution_correctness": "partial",
+        "q_handling_completeness": "complete",
+        "q_explanation_clarity": "complete",
+        "d_request_description": "complete",
+        "d_actions_taken": "complete",
+        "d_handling_outcome": "partial",
+        "d_follow_up_or_closure": "complete"
+      },
+      {
+        "evaluation_version": "3",
+        "submitted_message_id": "T99-EV9007",
+        "submitted_by": "EVAL01",
+        "customer_rating": "4",
+        "q_request_identification": "complete",
+        "q_solution_correctness": "complete",
+        "q_handling_completeness": "complete",
+        "q_explanation_clarity": "partial",
+        "d_request_description": "complete",
+        "d_actions_taken": "complete",
+        "d_handling_outcome": "complete",
+        "d_follow_up_or_closure": "complete"
+      }
+    ]
+  },
+  "rejects": {
+    "rows": [
+      {
+        "expected": "REPRESENTATIVE_CANNOT_EVALUATE",
+        "reason_code": "REPRESENTATIVE_CANNOT_EVALUATE",
+        "reason_detail": "R991A is a representative and may not evaluate or approve",
+        "message_id": "T99-EV9101",
+        "partition": 1,
+        "offset": 9
+      },
+      {
+        "expected": "UNAUTHORIZED_ACTOR",
+        "reason_code": "UNAUTHORIZED_ACTOR",
+        "reason_detail": "EVAL02 (evaluator) is not an authorised evaluator for T99",
+        "message_id": "T99-EV9102",
+        "partition": 1,
+        "offset": 10
+      },
+      {
+        "expected": "UNAUTHORIZED_ACTOR",
+        "reason_code": "UNAUTHORIZED_ACTOR",
+        "reason_detail": "EVAL01 (competition_admin) is not an authorised evaluator for T99",
+        "message_id": "T99-EV9103",
+        "partition": 1,
+        "offset": 11
+      },
+      {
+        "expected": "OFFICIAL_NOT_AUTHORIZED",
+        "reason_code": "OFFICIAL_NOT_AUTHORIZED",
+        "reason_detail": "EVAL01 may not send official evaluations (demo only)",
+        "message_id": "T99-EV9104",
+        "partition": 1,
+        "offset": 12
+      },
+      {
+        "expected": "MISSING_LEVELS",
+        "reason_code": "MISSING_LEVELS",
+        "reason_detail": "a submission needs all 4 Q levels, all 4 D levels, customer_rating and rating_source",
+        "message_id": "T99-EV9105",
+        "partition": 1,
+        "offset": 13
+      },
+      {
+        "expected": "INVALID_RATING",
+        "reason_code": "INVALID_RATING",
+        "reason_detail": "INVALID_RATING",
+        "message_id": "T99-EV9106",
+        "partition": 1,
+        "offset": 14
+      }
+    ],
+    "in_history": []
+  },
+  "rejected_topic": [
+    {
+      "reason_code": "REPRESENTATIVE_CANNOT_EVALUATE",
+      "record_id": "T99-EV9101",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 0
+    },
+    {
+      "reason_code": "UNAUTHORIZED_ACTOR",
+      "record_id": "T99-EV9102",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 1
+    },
+    {
+      "reason_code": "UNAUTHORIZED_ACTOR",
+      "record_id": "T99-EV9103",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 2
+    },
+    {
+      "reason_code": "OFFICIAL_NOT_AUTHORIZED",
+      "record_id": "T99-EV9104",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 3
+    },
+    {
+      "reason_code": "MISSING_LEVELS",
+      "record_id": "T99-EV9105",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 4
+    },
+    {
+      "reason_code": "INVALID_RATING",
+      "record_id": "T99-EV9106",
+      "rejected_topic_partition": 1,
+      "rejected_topic_offset": 5
+    }
+  ],
+  "flink": {
+    "job_name": "a3-curated-evaluations",
+    "job_id": "05f9aea7a86c351299b46050fbf23e8c",
+    "state": "RUNNING",
+    "checkpoints": {
+      "restored": 0,
+      "total": 21,
+      "in_progress": 0,
+      "completed": 20,
+      "failed": 1
+    }
+  },
+  "iceberg_latest_snapshots": {
+    "evaluation_history": {
+      "snapshot_id": 854602477126223160,
+      "committed_at": "2026-12-27 16:42:52.696000+00:00"
+    },
+    "evaluation_versions": {
+      "snapshot_id": 5022091610798630937,
+      "committed_at": "2026-12-27 16:42:52.696000+00:00"
+    },
+    "evaluation_current": {
+      "snapshot_id": 8162710062362866487,
+      "committed_at": "2026-12-27 16:42:52.696000+00:00"
+    },
+    "evaluations_rejected": {
+      "snapshot_id": 744580978046482709,
+      "committed_at": "2026-12-27 16:43:02.654000+00:00"
+    },
+    "evaluation_message_quality": {
+      "snapshot_id": 7854509059041533835,
+      "committed_at": "2026-12-27 16:42:22.667000+00:00"
+    }
+  },
+  "totals": {
+    "history": 8,
+    "versions": 3,
+    "current_rows": 1,
+    "rejected": 6
+  },
+  "checks": {
+    "E1_draft_not_active": true,
+    "E2_v1_active": true,
+    "E3_draft_keeps_v1": true,
+    "E4_v2_supersedes_v1": true,
+    "E5_revoke_leaves_no_active": true,
+    "E6_resend_changes_nothing": true,
+    "E7_version_content_immutable": true,
+    "E8_new_version_active_after_revoke": true,
+    "actor_and_content_rules_rejected": true,
+    "rejects_on_kafka_with_source_topic": true,
+    "flink_job_running": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T16:43:05.200823+00:00"
+}

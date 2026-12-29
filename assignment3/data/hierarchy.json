@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "synthetic_only": true,
-  "description": "Synthetic demo hierarchy. T01 and T02 are demo league teams (section 8: at least two synthetic teams). T99 holds acceptance-test fixtures and is never part of the league.",
+  "description": "Synthetic demo hierarchy. T01 and T02 are demo league teams (section 8: at least two synthetic teams). T99 holds acceptance-test fixtures and is never part of the league. Evaluators are demo identities (official = false): only the lecturer can approve for the official league.",
   "teams": [
     {"team_id": "T01", "team_name": "קבוצת הדגמה 1", "league_member": true, "is_demo": true},
     {"team_id": "T02", "team_name": "קבוצת הדגמה 2", "league_member": true, "is_demo": true},
@@ -44,5 +44,10 @@
     {"customer_id": "C202B", "branch_id": "202", "customer_name": "לקוח/ה סינתטי/ת 202-B"},
     {"customer_id": "C991A", "branch_id": "991", "customer_name": "לקוח/ת בדיקות 991-A"},
     {"customer_id": "C991B", "branch_id": "991", "customer_name": "לקוח/ת בדיקות 991-B"}
+  ],
+  "evaluators": [
+    {"evaluator_id": "EVAL01", "evaluator_name": "מעריך/ת הדגמה 1", "role": "evaluator", "teams": ["T01", "T02", "T99"], "official": false},
+    {"evaluator_id": "EVAL02", "evaluator_name": "מעריך/ת הדגמה 2", "role": "evaluator", "teams": ["T01"], "official": false},
+    {"evaluator_id": "ADMIN01", "evaluator_name": "מנהל/ת תחרות להדגמה", "role": "competition_admin", "teams": ["T01", "T02", "T99"], "official": false}
   ]
 }

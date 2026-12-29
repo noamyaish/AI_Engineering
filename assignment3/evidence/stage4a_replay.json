@@ -1,0 +1,104 @@
+{
+  "step": "replay_evaluations",
+  "started_at": "2026-12-27T16:43:44.325600+00:00",
+  "before": {
+    "fingerprint": {
+      "evaluation_history": {
+        "rows": 8,
+        "md5": "a49014e8bd800a467e6e1ca67413a878"
+      },
+      "evaluation_versions": {
+        "rows": 3,
+        "md5": "a7de47b2f8ccbd2c434fb4c3411074df"
+      },
+      "evaluation_current": {
+        "rows": 1,
+        "md5": "28d82c0d0eaa2b0a7636431972f0fb5e"
+      },
+      "evaluations_rejected": {
+        "rows": 12,
+        "md5": "fe6e8e8d971755fd91e0fc44239c9c33"
+      },
+      "evaluation_message_quality": {
+        "rows": 8,
+        "md5": "567ef353ae6600839c044eba525c0099"
+      }
+    },
+    "totals": {
+      "messages": 8,
+      "versions": 3,
+      "active_evaluations": 1,
+      "rejected": 12
+    }
+  },
+  "reset": {
+    "job": "a3-curated-evaluations",
+    "canceled": {
+      "job_id": "05f9aea7a86c351299b46050fbf23e8c",
+      "state": "CANCELED"
+    },
+    "dropped": [
+      "evaluation_history",
+      "evaluation_versions",
+      "evaluation_current",
+      "evaluations_rejected",
+      "evaluation_message_quality"
+    ]
+  },
+  "pipeline": {
+    "job_name": "a3-curated-evaluations",
+    "job_id": "925c7eaa677fa6013512868f9497f5f2",
+    "state": "RUNNING",
+    "status": "submitted",
+    "restored_from": null,
+    "flink_ui": "http://127.0.0.1:28081/#/job/running/925c7eaa677fa6013512868f9497f5f2/overview",
+    "tables": [
+      "league.bank_service.evaluation_history",
+      "league.bank_service.evaluation_versions",
+      "league.bank_service.evaluation_current",
+      "league.bank_service.evaluations_rejected",
+      "league.bank_service.evaluation_message_quality"
+    ],
+    "source_topic": "bank.service.evaluations",
+    "reject_topic": "bank.service.rejected",
+    "consumer_group": "a3-curated-evaluations"
+  },
+  "seconds_until_identical": 5.4,
+  "after": {
+    "fingerprint": {
+      "evaluation_history": {
+        "rows": 8,
+        "md5": "a49014e8bd800a467e6e1ca67413a878"
+      },
+      "evaluation_versions": {
+        "rows": 3,
+        "md5": "a7de47b2f8ccbd2c434fb4c3411074df"
+      },
+      "evaluation_current": {
+        "rows": 1,
+        "md5": "28d82c0d0eaa2b0a7636431972f0fb5e"
+      },
+      "evaluations_rejected": {
+        "rows": 12,
+        "md5": "fe6e8e8d971755fd91e0fc44239c9c33"
+      },
+      "evaluation_message_quality": {
+        "rows": 8,
+        "md5": "567ef353ae6600839c044eba525c0099"
+      }
+    },
+    "totals": {
+      "messages": 8,
+      "versions": 3,
+      "active_evaluations": 1,
+      "rejected": 12
+    }
+  },
+  "checks": {
+    "fingerprint_identical": true,
+    "totals_identical": true,
+    "started_without_state": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-27T16:44:06.736151+00:00"
+}

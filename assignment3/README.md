@@ -373,6 +373,118 @@ uv run python -m league.stage3b_reconcile
 
 **דחייה ב־REST:** כש־`league_viewer` מבקש מדד מ־View שאסור לו, ‏Cube מחזיר שגיאה 500 עם ההודעה "hidden member", ולא 403. ב־SQL API ה־View פשוט לא קיים עבורו ("Table … not found").
 
+## שלב 4א — זרם ההערכות
+
+</div>
+
+```bash
+uv run python -m league.dimensions
+```
+
+```bash
+uv run python -m league.curated evaluations
+```
+
+```bash
+uv run python -m league.stage4a_e2e
+```
+
+```bash
+uv run python -m league.replay_check evaluations
+```
+
+<div dir="rtl">
+
+1. `league.dimensions` — טוען מחדש את טבלאות הממד, כולל הטבלה החדשה `dim_evaluators`.
+2. `league.curated evaluations` — מפעיל את ה־job ‏`a3-curated-evaluations`. בלי שם job, הפקודה מפעילה את שני ה־jobs המאוצרים. ‏`--reset` מבטל job, מוחק את הטבלאות שלו ומריץ replay מלא.
+3. `league.stage4a_e2e` — מריץ את תרחישי ההערכה ושומר ראיה ב־`evidence/stage4a_evaluations.json`. הרצה חוזרת נשמרת ב־`evidence/stage4a_evaluations_rerun.json`.
+4. `league.replay_check evaluations` — בדיקת replay ל־job ההערכות, עם תוצאה ב־`evidence/stage4a_replay.json`.
+
+### גבול האחריות: עובדות ב־Flink, ציון ב־Cube
+
+ה־job שומר עובדות בלבד: מי הגיש, מי אישר או ביטל, איזו גרסה, 8 הרמות ודירוג הלקוח. **אין ב־Flink שום חישוב של Q, ‏C, ‏S, ‏D או ציון.** הנוסחה מוגדרת במקום אחד, במודל של Cube (שלב 4ב), ולכן ל־Superset, לצ'אט ולליגה תהיה בדיוק אותה הגדרה (סעיף 9). בדיקה ב־`tests/test_evaluations.py` מוודאת שאין מקדמי נוסחה ב־SQL של Flink. גם החוזה דוחה הודעה עם שדה ציון מוכן.
+
+### מעריכים
+
+ב־`data/hierarchy.json` נוספה רשימת `evaluators`. כולם זהויות הדגמה (`official: false`):
+
+| מזהה | תפקיד | קבוצות |
+|---|---|---|
+| ‏EVAL01 | ‏`evaluator` | ‏T01, ‏T02, ‏T99 |
+| ‏EVAL02 | ‏`evaluator` | ‏T01 בלבד, כדי לבדוק מעריך שפועל מחוץ לסמכותו |
+| ‏ADMIN01 | ‏`competition_admin` | ‏T01, ‏T02, ‏T99 |
+
+מאחר שאין מעריך רשמי מקומי, הודעה עם `data_origin: official` נדחית. רק המרצה מאשר לליגה הרשמית (סעיף 7).
+
+### ה־job ‏`a3-curated-evaluations`
+
+`flink/curated_evaluations.sql` קורא את `bank.service.evaluations` וכותב לשישה יעדים:
+
+| יעד | מפתח | תוכן |
+|---|---|---|
+| `evaluation_history` | ‏`message_id` | כל הודעה תקינה: הגשה, אישור וביטול. ביטול נשמר בהיסטוריה |
+| `evaluation_versions` | ‏(`evaluation_id`, גרסה) | ההגשה הראשונה של כל גרסה: 8 רמות, דירוג, מקור הדירוג, המגיש ונימוק |
+| `evaluation_current` | ‏`service_id` | הגרסה המאושרת הגבוהה של השירות, ‏`approval_state` (‏`approved`/`revoked`), ‏`is_active`, המאשר, ההפניה לגרסת הסגירה שהוערכה, ומי ביטל |
+| `evaluations_rejected` | ‏(partition, offset) | הודעה פסולה וסיבה |
+| Kafka `bank.service.rejected` | — | אותן דחיות, בזרם המשותף |
+| `evaluation_message_quality` | ‏`message_id` | הודעות שהגיעו יותר מפעם אחת |
+
+**כללי האישור (סעיף 7):**
+- ההערכה הפעילה היא **הגרסה המאושרת הגבוהה ביותר** של השירות.
+- טיוטה (`submitted`) לא משנה אותה.
+- אישור של גרסה גבוהה יותר מחליף את הקודמת. ‏`approved_versions` סופר כמה גרסאות אושרו.
+- ביטול של הגרסה הפעילה משאיר את השירות **בלי הערכה פעילה**, ולא חוזרים לגרסה ישנה. גרסה שבוטלה לא מאושרת שוב: צריך לאשר גרסה חדשה וגבוהה יותר.
+- תוכן של גרסה לא משתנה בדיעבד. ההגשה הראשונה של כל גרסה נשמרת, ותיקון הוא גרסה חדשה.
+- כפילות של הודעת אישור או ביטול לא משנה דבר, כי ה־job שומר עבור כל גרסה רק את העובדה שהיא אושרה או בוטלה, ולא סופר הודעות.
+
+**החישוב:** קיבוץ בשתי רמות. רמה ראשונה לכל (שירות, הערכה, גרסה): האם אושרה, האם בוטלה, ומי ומתי. רמה שנייה לכל שירות: ‏`MAX` על מחרוזת "גרסה מרופדת | בוטלה? | …" בוחר את הגרסה המאושרת הגבוהה. אותה טכניקה כמו ב־`service_current`.
+
+**מה נבדק בשלב 4ב, ב־Cube:** הבדיקות שצריכות גם את השירות עצמו נעשות במקום שבו שתי הטבלאות נפגשות, וכך גם אין חיבור בזרם ואין צורך לבטל פליטות שכבר יצאו. השירות סגור, ההערכה מצביעה על **גרסת הסגירה הנוכחית** (שירות שנפתח מחדש ונסגר שוב צריך אישור חדש), המקרה של ההערכה הוא המקרה של השירות, והגרסה המאושרת אכן הוגשה.
+
+**קודי דחייה להערכות** (נוסף על הקודים המשותפים לאירועים, כמו `INVALID_JSON` ו־`MISSING_FIELD`):
+
+| קוד | מתי |
+|---|---|
+| `INVALID_ACTION`, ‏`INVALID_ROLE`, ‏`INVALID_DATA_ORIGIN` | ערך שאינו ברשימת החוזה |
+| `REPRESENTATIVE_CANNOT_EVALUATE` | המבצע הוא נציג. נציג אינו מעריך ואינו מאשר הערכה, גם לא של השירות שלו |
+| `UNAUTHORIZED_ACTOR` | המבצע אינו מעריך מורשה לקבוצה הזו, בתפקיד הזה |
+| `OFFICIAL_NOT_AUTHORIZED` | ‏`official` ממעריך הדגמה |
+| `MISSING_LEVELS` | הגשה בלי כל 4 רמות Q, כל 4 רמות D, דירוג ומקור דירוג |
+| `INVALID_LEVEL`, ‏`INVALID_RATING` | רמה שאינה `missing`/`partial`/`complete`; דירוג שאינו 1–5 |
+
+**זרם הדחיות המשותף:** לשני ה־jobs יש עכשיו אותו מבנה הודעה ב־`bank.service.rejected`: ‏`source_topic`, ‏`record_id` (‏`event_id` או `message_id`), ‏`source_partition` ו־`source_offset`. בלי `source_topic`, ה־partition וה־offset של המקור היו דו־משמעיים בין שני הנושאים. ה־job של האירועים הופעל מחדש עם replay כדי לקבל את השינוי, ונבדק שטביעת האצבע של ארבע הטבלאות שלו לא השתנתה.
+
+### התרחישים (שירות `T99-S9001`, סגור בגרסה 4)
+
+| שלב | פעולה | תוצאה |
+|---|---|---|
+| ‏E1 | הגשת v1 | הגרסה נשמרת, אין הערכה פעילה |
+| ‏E2 | אישור v1 (‏ADMIN01) | ‏v1 פעילה |
+| ‏E3 | טיוטת תיקון v2 | ‏v1 עדיין פעילה |
+| ‏E4 | אישור v2 | ‏v2 פעילה, ‏v1 הוחלפה |
+| ‏E5 | ביטול v2 | אין הערכה פעילה, ואין חזרה ל־v1 |
+| ‏E6 | שליחה חוזרת של הודעת האישור של v1 | אין שינוי, וההודעה מסומנת כעותק |
+| ‏E7 | הגשה נוספת לגרסה 2, עם תוכן אחר | התוכן של v2 לא משתנה |
+| ‏E8 | הגשה ואישור של v3 | ‏v3 פעילה. זו דוגמת סעיף 7: ‏Q=87.5, דירוג 4 ו־D מלא. הציון (88.75) יחושב בשלב 4ב |
+| ‏R1–R6 | נציג כמעריך, ‏EVAL02 מחוץ לסמכותו, ‏EVAL01 בתפקיד מנהל, ‏`official`, הגשה בלי רמות, דירוג 7 | כל אחת נדחית עם הסיבה הצפויה, ומופיעה גם ב־Kafka עם `source_topic` |
+
+### ראיות
+
+| קובץ | מה הוא מוכיח |
+|---|---|
+| `evidence/stage4a_evaluations.json` | ‏11 בדיקות: כל שלב E1–E8 עם מצב `evaluation_current` אחריו, הדחיות, הנושא ב־Kafka, ה־job ו־snapshot אחרון לכל טבלה |
+| `evidence/stage4a_evaluations_rerun.json` | שליחה חוזרת של כל ההודעות לא שינתה את `evaluation_current` ואת `evaluation_versions` |
+| `evidence/stage4a_replay.json` | replay מלא של ה־job בלי מצב החזיר טבלאות זהות, אחרי 5.4 שניות |
+
+**צילום תומך:** ‏[`evidence/screenshots/stage4a_flink_jobs.webp`](evidence/screenshots/stage4a_flink_jobs.webp). ה־Dashboard של Flink אחרי שלב 4א:
+- שלושה jobs זורמים במצב RUNNING: ‏`a3-raw-service-events`, ‏`a3-curated-service-events` ו־`a3-curated-evaluations`. הם רצים כ־1.7 ימים ברציפות, בלי הפעלה מחדש.
+- 4 slots בסך הכול, ו־1 פנוי לטעינות באצווה.
+- ‏Finished 5: טעינות הממד. ‏Canceled 4: הביטולים בבדיקות ה־replay ובהפעלה מחדש של ה־job של האירועים. ‏Failed 0.
+
+השעות בצילום הן בשעון המקומי (UTC+2).
+
+**משאבים:** שלושה jobs זורמים תופסים 3 מתוך 4 ה־slots, ו־slot אחד נשאר לטעינות באצווה. נמדד עם שלושתם רצים: ‏TaskManager ‏1.16GB מתוך 1.5GB, ‏Doris ‏2.9GB, ‏JobManager ‏1.0GB, ‏SQL Gateway ‏1.0GB. סה״כ כ־6.9GB.
+
 ## חוזי נתונים
 
 | קובץ | תוכן |
@@ -398,7 +510,7 @@ uv run python -m league.stage3b_reconcile
 | `league/cube_client.py`, ‏`league/stage3b_reconcile.py` | נכתבו למטלה הזו | ‏`issue_token` מבוסס על `cube_token` ב־`league/health.py` |
 | `league/flink_gateway.py` | ‏`SQLGateway` ב־`polaris_stack/lab.py` | אותו פרוטוקול, עם `requests` |
 | `league/pipeline.py`, ‏`flink/raw_events.sql` | ‏`sql_plan` ו־`create_pipeline` ב־`polaris_stack/lab.py` | ‏`flink_writer` במקום root, מפתח ומטא־דטה של Kafka, ‏job יחיד לפי שם |
-| `league/hierarchy.py`, ‏`league/dimensions.py`, ‏`league/curated.py`, ‏`flink/curated_events.sql`, ‏`league/stage3_e2e.py`, ‏`league/replay_check.py` | נכתבו למטלה הזו | הפעלת ה־job דרך ה־SQL Gateway משותפת עם `league/pipeline.py` |
+| `league/hierarchy.py`, ‏`league/dimensions.py`, ‏`league/curated.py`, ‏`flink/curated_events.sql`, ‏`flink/curated_evaluations.sql`, ‏`league/stage3_e2e.py`, ‏`league/stage4a_e2e.py`, ‏`league/replay_check.py` | נכתבו למטלה הזו | הפעלת ה־job דרך ה־SQL Gateway משותפת עם `league/pipeline.py` |
 | `league/producer.py` | הגישה של ה־producer במטלה 2 (`assignment2/shopil_flink.py`) | בדיקה מול החוזה לפני שליחה, מפתח `team_id:service_id`, ‏producer אידמפוטנטי |
 | `league/s3.py` | יצירת ה־bucket ב־`polaris_stack/lab.py` | הורחב ל־GET עם query, לרשימת הקבצים ב־MinIO |
 

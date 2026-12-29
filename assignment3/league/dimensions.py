@@ -31,6 +31,8 @@ DIM_SCHEMAS: dict[str, dict[str, str]] = {
                   "first_response_target_minutes": "INT", "title_he": "STRING", "success_criterion_he": "STRING"},
     "dim_case_assignments": {"team_id": "STRING", "case_id": "STRING", "round": "INT", "branch_id": "STRING",
                              "manager_id": "STRING", "representative_id": "STRING", "customer_id": "STRING"},
+    "dim_evaluators": {"evaluator_id": "STRING", "team_id": "STRING", "evaluator_name": "STRING", "role": "STRING",
+                       "official": "BOOLEAN"},
 }
 
 
