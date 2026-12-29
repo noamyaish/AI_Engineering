@@ -39,3 +39,9 @@ class InsufficientFunds(FinancialError):
 
 class LimitExceeded(FinancialError):
     code = "LIMIT_EXCEEDED"
+
+
+class InformationRequired(FinancialError):
+    """The customer must be asked first. Missing information is never guessed."""
+
+    code = "INFORMATION_REQUIRED"

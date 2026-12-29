@@ -51,6 +51,12 @@ python -m database.migrate --reset   # deletes all local data
 - אחרי החלטת בודק ב־`fraud_reviews` קוראים ל־`transfers.continue_after_review` או ל־`withdrawals.continue_after_review`.
 - עד שהמודל מוכן משתמשים ב־`StubRiskService`. ההחלטות שלו מסומנות `POLICY_STUB` ואינן תוצאת מודל.
 
+## הצעת פיקדון: הצעה לחוזה בין מיכל לנועם
+
+1. נועם קורא ל־`deposits.check_deposit`, ומקבל את התנאים המדויקים או סירוב. `INFORMATION_REQUIRED` פירושו שצריך לשאול את הלקוח.
+2. נועם שומר ב־`offers` שורה מסוג `DEPOSIT` עם התנאים האלה, ואת שני האישורים ב־`human_decisions`: קודם נציג מהסניף של הלקוח, ואז הלקוח.
+3. אחרי שההצעה במצב `CUSTOMER_ACCEPTED`, הלקוח קורא ל־`deposits.open_deposit`. הכול נבדק שוב לפני שהכסף זז.
+
 ## שירותים פיננסיים: מה עדי חושפת ככלים
 
 החיבור נפתח עם `connect(autocommit=True)`. ה־`user_id` מגיע מההזדהות בשרת, ולעולם לא מטיעוני הכלי.
@@ -67,6 +73,8 @@ python -m database.migrate --reset   # deletes all local data
 | מקורות מימון | `funding.get_funding_sources` |
 | טעינה מכרטיס | `funding.prepare_card_funding`, `confirm_card_funding`, `cancel_card_funding`, `get_card_funding` |
 | בירור חיוב לא ידוע | `funding.reconcile_card_funding` |
+| פיקדונות: פתיחה, צפייה ופדיון | `deposits.open_deposit`, `get_deposits`, `redeem_deposit` |
+| פדיון מתוזמן | `deposits.mature_deposits` |
 | קידום שעון (מנהל בלבד) | `clock.set_clock` |
 
 - כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.
