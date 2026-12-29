@@ -167,7 +167,9 @@ def main() -> int:
                     "untitled_members": [m["name"] for m in c.get("measures", []) + c.get("dimensions", [])
                                          if not m.get("shortTitle") and not m.get("title")]}
         for c in meta.get("cubes", [])}
-    checks["only_views_exposed"] = sorted(report["views"]) == sorted(VIEWS) and all(
+    # Stage 4b added the scoring views (cube/model/scoring.js); this stage checks its own four are
+    # there and that Cube still exposes views only, never a base cube.
+    checks["only_views_exposed"] = set(VIEWS) <= set(report["views"]) and all(
         v["type"] == "view" for v in report["views"].values())
     checks["hebrew_titles"] = all(any("\u0590" <= ch <= "\u05ff" for ch in (v["title"] or ""))
                                   for v in report["views"].values())

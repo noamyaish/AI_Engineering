@@ -322,10 +322,14 @@ SELECT
   opened_at,
   first_response_at,
   SPLIT_INDEX(latest, '|', 4) = 'closed',
-  IF(SPLIT_INDEX(latest, '|', 4) = 'closed', SPLIT_INDEX(latest, '|', 2), CAST(NULL AS STRING)),
-  IF(SPLIT_INDEX(latest, '|', 4) = 'closed', CAST(SPLIT_INDEX(latest, '|', 0) AS INT), CAST(NULL AS INT)),
+  -- The closure an evaluation must point to: the highest-version
+  -- status_changed -> closed event, while the service is closed now. A later
+  -- documentation_added (status stays closed) does not move it; a reopen
+  -- clears it until a new close.
+  IF(SPLIT_INDEX(latest, '|', 4) = 'closed', SPLIT_INDEX(closing, '|', 2), CAST(NULL AS STRING)),
+  IF(SPLIT_INDEX(latest, '|', 4) = 'closed', CAST(SPLIT_INDEX(closing, '|', 0) AS INT), CAST(NULL AS INT)),
   IF(SPLIT_INDEX(latest, '|', 4) = 'closed',
-     CAST(TO_TIMESTAMP(SPLIT_INDEX(latest, '|', 1), 'yyyy-MM-dd HH:mm:ss.SSS') AS TIMESTAMP_LTZ(3)),
+     CAST(TO_TIMESTAMP(SPLIT_INDEX(closing, '|', 1), 'yyyy-MM-dd HH:mm:ss.SSS') AS TIMESTAMP_LTZ(3)),
      CAST(NULL AS TIMESTAMP_LTZ(3))),
   reopen_count,
   event_count,
@@ -341,6 +345,9 @@ FROM (
     MIN(CONCAT(LPAD(CAST(event_version AS STRING), 10, '0'), '|',
       DATE_FORMAT(occurred_ts, 'yyyy-MM-dd HH:mm:ss.SSS'), '|', event_id, '|', case_id, '|', branch_id, '|',
       manager_id, '|', representative_id, '|', customer_id, '|', service_type, '|', priority, '|', channel)) AS opening,
+    MAX(IF(event_type = 'status_changed' AND status = 'closed',
+      CONCAT(LPAD(CAST(event_version AS STRING), 10, '0'), '|', DATE_FORMAT(occurred_ts, 'yyyy-MM-dd HH:mm:ss.SSS'),
+        '|', event_id), CAST(NULL AS STRING))) AS closing,
     MIN(IF(event_type = 'service_opened', occurred_at, CAST(NULL AS TIMESTAMP_LTZ(3)))) AS opened_at,
     MIN(IF(event_type = 'first_response', occurred_at, CAST(NULL AS TIMESTAMP_LTZ(3)))) AS first_response_at,
     CAST(SUM(IF(event_type = 'service_reopened', 1, 0)) AS INT) AS reopen_count,

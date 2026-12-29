@@ -223,6 +223,10 @@ services:
         mem_limit = 3G
     mem_limit: 5g
     cpus: 2.0
+    # Measured: after ~1 day with 3 Flink jobs the 8GB Docker VM ran out of
+    # memory and the kernel killed the Doris BE (OOMKilled, exit 1). Restart it
+    # by itself; the catalog and users live in the volumes below.
+    restart: unless-stopped
     ulimits:
       nofile:
         soft: 65536
