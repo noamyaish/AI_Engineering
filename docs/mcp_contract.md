@@ -19,7 +19,32 @@ uv run --project mcp_server --locked python -m pytest --confcutdir=tests/mcp_ser
 
 <div dir="rtl">
 
-התוצאה הצפויה היא `27 passed`. הדגל `--confcutdir` מבודד את הבדיקות מהאתחול האוטומטי של מסדי הבדיקה ב־[conftest.py](../tests/conftest.py). [בדיקות ההזדהות](../tests/mcp_server/test_auth.py) משתמשות בחיבור מדומה. [בדיקת הכניסה והיתרה](../tests/mcp_server/test_demo_login.py) מעבירה אסימון שהונפק לשרת ובודקת קריאת MCP בזיכרון. את השאילתות מול PostgreSQL בודקים בנפרד.
+התוצאה הצפויה היא `27 passed, 4 skipped`. הדגל `--confcutdir` מבודד את הבדיקות מהאתחול האוטומטי של מסדי הבדיקה ב־[conftest.py](../tests/conftest.py). [בדיקות ההזדהות](../tests/mcp_server/test_auth.py) משתמשות בחיבור מדומה. [בדיקת הכניסה והיתרה](../tests/mcp_server/test_demo_login.py) מעבירה אסימון שהונפק לשרת ובודקת קריאת MCP בזיכרון.
+
+### בדיקת התחברות מול PostgreSQL
+
+ארבע [בדיקות האינטגרציה](../tests/mcp_server/test_postgres.py) דורשות מנוע Docker מקומי פעיל ופקודת `docker` זמינה בטרמינל. בהרצה הראשונה Docker עשוי להוריד את `postgres:17.7`. מריצים ב־PowerShell משורש הפרויקט:
+
+</div>
+
+~~~powershell
+$env:BIT_TEST_POSTGRES = "1"
+try {
+    uv run --project mcp_server --locked python -m pytest --confcutdir=tests/mcp_server tests/mcp_server -q
+} finally {
+    Remove-Item Env:BIT_TEST_POSTGRES
+}
+~~~
+
+<div dir="rtl">
+
+התוצאה הצפויה היא `31 passed`. הבדיקה מפעילה מכולה זמנית בפורט מקומי פנוי וטוענת את נתוני הקורס. היא מריצה את הלקוח והשרת בעותק זמני עם הגדרות נפרדות. אין צורך לשנות את `.env` של הפרויקט או לאפס את מסד הפיתוח. בסיום הבדיקה מוחקת את קובץ ההגדרות הזמני ועוצרת את המכולה שמוגדרת להסרה אוטומטית.
+
+| משתמש | התוצאה הנבדקת |
+|---|---|
+| `U-C001` ו־`U-C002` | לכל לקוח מוצגת היתרה הזמינה שלו לפי שאילתה עצמאית מול `wallet_balances` |
+| `U-ADMIN-1` | הכניסה מותרת, אך קריאת הארנק נדחית בגלל התפקיד |
+| `U-C003` | המשתמש קיים בנתוני התרגיל, אך אינו ברשימת ההדגמה ולכן הכניסה נדחית |
 
 הבדיקה `test_mcp_session` מפעילה תהליך שרת אחד ומחזיקה אותו פתוח לאורך השיחה. הלקוח מבצע `initialize`, מגלה את הכלים, קורא יתרה, מגלה משאבים וקורא את הקטלוג. לבסוף הוא מוודא שקריאה ל־`confirm_transfer`, שאינו רשום, נכשלת.
 
