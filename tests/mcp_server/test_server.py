@@ -11,11 +11,15 @@ from mcp_server.server import create_server
 
 
 def test_mcp_session():
-    asyncio.run(check_session())
+    asyncio.run(check_session(["--demo"]))
 
 
-async def check_session():
-    params = StdioServerParameters(command=sys.executable, args=["-m", "mcp_server.server"])
+def test_direct_call_without_session():
+    asyncio.run(check_session([]))
+
+
+async def check_session(flags):
+    params = StdioServerParameters(command=sys.executable, args=["-m", "mcp_server.server", *flags])
     async with stdio_client(params) as streams, ClientSession(*streams) as client:
         await client.initialize()
         tools = (await client.list_tools()).tools
@@ -25,8 +29,14 @@ async def check_session():
         response = await client.call_tool("get_balance", {})
         assert not response.isError
         result = BalanceResult.model_validate(response.structuredContent)
-        assert result.status == "SUCCESS"
-        assert result.data.available_agorot == 85_000
+        if flags:
+            assert result.source == "MOCK"
+            assert result.data.available_agorot == 85_000
+        else:
+            assert result.error.code == "UNAUTHENTICATED"
+            assert result.data is None
+        for key in ("user_id", "customer_id", "role", "wallet_id"):
+            assert (await client.call_tool("get_balance", {key: "forged"})).isError
 
         resource, = (await client.list_resources()).resources
         assert str(resource.uri) == "bit://catalog/products"
@@ -35,11 +45,15 @@ async def check_session():
         assert (await client.call_tool("confirm_transfer", {})).isError
 
 
-def test_timeout_returns_safe_error():
-    def unavailable():
+def test_timeout_returns_safe_error(monkeypatch):
+    from auth.session import Session
+
+    def unavailable(session):
         raise TimeoutError("private details")
 
-    _, payload = asyncio.run(create_server(unavailable).call_tool("get_balance", {}))
+    monkeypatch.setattr("mcp_server.server.read_wallet", unavailable)
+    server = create_server(session=Session("", ""))
+    _, payload = asyncio.run(server.call_tool("get_balance", {}))
     result = BalanceResult.model_validate(payload)
     assert result.error.code == "SERVICE_UNAVAILABLE"
     assert result.data is None
