@@ -119,3 +119,23 @@ def test_future_interest_needs_room_under_the_cap(conn):
         open_one(conn)
     conn.execute("UPDATE activity_limit_versions SET max_total_funds_agorot = %s", (START + 300,))
     assert deposits.open_deposit(conn, OWNER, "OF1", 1)["status"] == "OPEN"
+
+
+def test_matured_deposit_can_fund_a_transfer(conn):
+    deposit = open_one(conn, principal=500_000, interest=1_500)
+    pass_days(conn, 30)
+    request = withdrawals.prepare_withdrawal(conn, OWNER, amount_agorot=400_000, idempotency_key="w")
+    withdrawals.confirm_withdrawal(conn, OWNER, request["withdrawal_request_id"], amount_agorot=400_000, withdrawal_version=1)
+
+    def send():
+        return transfers.create_transfer(conn, StubRiskService(conn, "ALLOW"), OWNER, receiver_customer_id="C002",
+                                         amount_agorot=100_000, idempotency_key="t")
+
+    with pytest.raises(InsufficientFunds):  # the matured deposit is offered, but never used automatically
+        send()
+    assert funding.get_funding_sources(conn, OWNER, 100_000)["funding_gap_agorot"] == 36_300
+    deposits.redeem_deposit(conn, OWNER, deposit["deposit_position_id"])
+    transfer = send()
+    assert transfer["status"] == "PENDING_RECIPIENT"  # funding does not replace the recipient's approval
+    transfers.cancel_transfer(conn, OWNER, transfer["transfer_request_id"])
+    assert balance(conn, "C001") == (START + 1_500, 400_000, START + 1_500 - 400_000)  # the money stays in the wallet

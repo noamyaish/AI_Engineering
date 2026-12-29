@@ -433,3 +433,19 @@ def test_clock_is_for_administrators_and_never_goes_back(conn):
         set_clock(conn, SENDER, business_now(conn) + timedelta(days=1))
     with pytest.raises(InvalidInput):
         set_clock(conn, "U-ADMIN-1", business_now(conn) - timedelta(days=1))
+
+
+def test_day_and_month_change_at_midnight_in_israel(conn):
+    open_first_window(conn, "C001")
+    set_clock(conn, "U-ADMIN-1", datetime(2026, 12, 27, 21, 59, tzinfo=timezone.utc))  # 23:59 in Israel
+    approve(conn, create(conn, 700_000, "a"))
+    with pytest.raises(LimitExceeded) as error:
+        create(conn, 1, "b")
+    assert error.value.details["limit"] == "DAILY_SEND"
+    set_clock(conn, "U-ADMIN-1", datetime(2026, 12, 27, 22, 0, tzinfo=timezone.utc))
+    approve(conn, create(conn, 130_000, "c"))  # a new day, but still the same month
+    with pytest.raises(LimitExceeded) as error:
+        create(conn, 1, "d")
+    assert error.value.details["limit"] == "MONTHLY_SEND"
+    set_clock(conn, "U-ADMIN-1", datetime(2026, 12, 31, 22, 0, tzinfo=timezone.utc))
+    assert create(conn, 130_001, "e")["status"] == "PENDING_RECIPIENT"
