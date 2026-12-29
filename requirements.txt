@@ -1,0 +1,7 @@
+# Shared dependencies (Python 3.13)
+# Financial core
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0,<2
+tzdata>=2025.2
+# Tests
+pytest>=8,<10

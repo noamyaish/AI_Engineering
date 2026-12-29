@@ -1,0 +1,25 @@
+# Shared stack. Each owner adds their services here.
+name: bit-ai-project
+
+services:
+  # Operational source of truth (owner: Michal)
+  postgres:
+    image: postgres:17.7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bit_wallet}
+      POSTGRES_USER: ${POSTGRES_USER:-bit_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
