@@ -63,6 +63,7 @@ python -m database.migrate --reset   # deletes all local data
 
 | פעולה | פונקציה |
 |---|---|
+| יתרה והיסטוריה | `balances.get_balance`, `balances.get_transactions` |
 | הצגת תנאים לשולח | `transfers.quote_transfer` |
 | אישור שולח ויצירת העברה | `transfers.create_transfer` |
 | העברות שמחכות למקבל | `transfers.get_pending_incoming_transfers` |
