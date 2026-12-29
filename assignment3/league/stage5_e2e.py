@@ -25,9 +25,6 @@ from __future__ import annotations
 
 import json
 import os
-import socket
-import subprocess
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -38,6 +35,7 @@ import requests
 
 from league import config
 from league.config import load_settings
+from league.app_api import start_server
 from league.cube_client import Cube, CubeError, issue_token
 from league.identity import demo_password, directory, session_key
 
@@ -84,20 +82,8 @@ def short_error(body: dict) -> str:
 
 # ------------------------------------------------------------------ API server
 
-def start_api() -> subprocess.Popen:
-    with socket.socket() as s:
-        if s.connect_ex(("127.0.0.1", PORT)) == 0:
-            raise RuntimeError(f"port {PORT} is busy; stop the other process or set A3_APP_PORT")
-    proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "league.app_api:app", "--host", "127.0.0.1",
-                             "--port", str(PORT), "--log-level", "warning"], cwd=config.ROOT)
-    for _ in range(60):
-        try:
-            if requests.get(API + "/me", timeout=1).status_code == 401:
-                return proc
-        except requests.ConnectionError:
-            time.sleep(0.5)
-    proc.terminate()
-    raise RuntimeError("the API did not start")
+def start_api():
+    return start_server(PORT)
 
 
 def api_login(settings, user_id: str) -> dict:

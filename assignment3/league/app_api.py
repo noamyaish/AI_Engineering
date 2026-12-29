@@ -21,10 +21,14 @@ Run: uv run uvicorn league.app_api:app --host 127.0.0.1 --port 28090
 """
 from __future__ import annotations
 
+import socket
+import subprocess
+import sys
 import time
 from typing import Any, Callable
 
 import jwt
+import requests
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -110,9 +114,28 @@ def create_app(settings: Settings | None = None, publisher: Callable[..., list[d
         return user.public()
 
     @app.get("/cube/views")
-    def views(user: User = Depends(current_user)) -> dict:
+    def views(detail: bool = False, user: User = Depends(current_user)) -> dict:
+        cubes = sorted(cube_for(user).meta().get("cubes", []), key=lambda c: c["name"])
+        if detail:
+            return {"identity": user.public(),
+                    "views": [{"name": c["name"], "title": c.get("title"), "description": c.get("description")}
+                              for c in cubes]}
+        return {"identity": user.public(), "views": [c["name"] for c in cubes]}
+
+    @app.get("/cube/views/{view}")
+    def describe(view: str, user: User = Depends(current_user)) -> dict:
+        """Members of one view, as the user's own Cube meta shows them (no other view leaks)."""
         meta = cube_for(user).meta()
-        return {"identity": user.public(), "views": sorted(c["name"] for c in meta.get("cubes", []))}
+        found = next((c for c in meta.get("cubes", []) if c["name"] == view), None)
+        if found is None:
+            raise refuse(404, "VIEW_NOT_AVAILABLE", view)
+
+        def members(kind: str) -> list[dict]:
+            return [{"name": m["name"], "title": m.get("title") or m.get("shortTitle"), "type": m.get("type"),
+                     "description": m.get("description")} for m in found.get(kind, [])]
+        return {"identity": user.public(), "view": view, "title": found.get("title"),
+                "description": found.get("description"), "measures": members("measures"),
+                "dimensions": members("dimensions")}
 
     @app.post("/cube/load")
     def load(body: CubeQuery, user: User = Depends(current_user)) -> dict:
@@ -173,3 +196,20 @@ def create_app(settings: Settings | None = None, publisher: Callable[..., list[d
 
 
 app = create_app()
+
+
+def start_server(port: int) -> subprocess.Popen:
+    """Run this API with uvicorn on 127.0.0.1:port in a child process; return it once it answers."""
+    with socket.socket() as s:
+        if s.connect_ex(("127.0.0.1", port)) == 0:
+            raise RuntimeError(f"port {port} is busy; stop the other process or set A3_APP_PORT")
+    proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "league.app_api:app", "--host", "127.0.0.1",
+                             "--port", str(port), "--log-level", "warning"], cwd=config.ROOT)
+    for _ in range(60):
+        try:
+            if requests.get(f"http://127.0.0.1:{port}/me", timeout=1).status_code == 401:
+                return proc
+        except requests.ConnectionError:
+            time.sleep(0.5)
+    proc.terminate()
+    raise RuntimeError("the API did not start")

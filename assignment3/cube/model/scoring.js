@@ -106,7 +106,11 @@ FROM (
     (SELECT COUNT(*) FROM ${NS}.dim_cases) AS cases_total,
     COALESCE(SUM(sc.final_case_score), 0) AS points,
     COUNT(sc.final_case_score) AS approved_cases,
-    COALESCE(SUM(sc.q_score), 0) AS q_total
+    COALESCE(SUM(sc.q_score), 0) AS q_total,
+    COALESCE(SUM(CASE WHEN sc.case_round = 1 THEN sc.final_case_score END), 0) AS points_round_1,
+    COALESCE(SUM(CASE WHEN sc.case_round = 2 THEN sc.final_case_score END), 0) AS points_round_2,
+    COUNT(CASE WHEN sc.case_round = 1 THEN sc.final_case_score END) AS approved_round_1,
+    COUNT(CASE WHEN sc.case_round = 2 THEN sc.final_case_score END) AS approved_round_2
   FROM (
     SELECT t.team_id, t.team_name, k.case_id
     FROM ${NS}.dim_teams t CROSS JOIN ${NS}.dim_cases k
@@ -204,6 +208,13 @@ cube('team_league', {
     q_total: { type: 'sum', sql: 'q_total', title: 'סך איכות Q (שובר שוויון)' },
     avg_completed_score: { type: 'number', sql: `SUM(${CUBE}.points) / NULLIF(SUM(${CUBE}.approved_cases), 0)`,
       title: 'ממוצע במקרים שהושלמו', description: 'מדד נוסף בלבד; אינו ציון הליגה' },
+    // By round of the case pack (10 + 10 cases): what changed after round 2.
+    points_round_1: { type: 'sum', sql: 'points_round_1', title: 'נקודות מסבב 1' },
+    points_round_2: { type: 'sum', sql: 'points_round_2', title: 'נקודות מסבב 2' },
+    approved_round_1: { type: 'sum', sql: 'approved_round_1', title: 'מקרים מאושרים בסבב 1' },
+    approved_round_2: { type: 'sum', sql: 'approved_round_2', title: 'מקרים מאושרים בסבב 2' },
+    league_score_round_1_only: { type: 'number', sql: `SUM(${CUBE}.points_round_1) / SUM(${CUBE}.cases_total)`,
+      title: 'ציון ליגה אחרי סבב 1 בלבד', description: 'נקודות סבב 1 חלקי 20; ההפרש מציון הליגה הוא תרומת סבב 2' },
   },
   dimensions: {
     team_id: { sql: 'team_id', type: 'string', primary_key: true, public: true, title: 'מזהה קבוצה' },
@@ -276,6 +287,7 @@ view('TeamLeague', {
   access_policy: leagueReaders(),
   cubes: [{ join_path: team_league, includes: [
     'teams', 'league_score', 'completion_rate', 'approved_cases', 'total_points', 'q_total', 'avg_completed_score',
+    'points_round_1', 'points_round_2', 'approved_round_1', 'approved_round_2', 'league_score_round_1_only',
     'team_id', 'team_name', 'league_rank', 'cases_total'] }],
 });
 

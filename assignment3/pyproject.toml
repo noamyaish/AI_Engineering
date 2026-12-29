@@ -6,7 +6,10 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "confluent-kafka>=2.12,<3",
     "fastapi>=0.115,<1",
+    "gradio>=5.30,<7",
     "jsonschema>=4.23,<5",
+    "mcp>=1.10,<2",
+    "openai>=1.80,<3",
     "psycopg[binary]>=3.2,<4",
     "pyjwt>=2.10,<3",
     "pymysql>=1.1,<2",
