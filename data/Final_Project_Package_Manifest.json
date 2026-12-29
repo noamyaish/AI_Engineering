@@ -1,0 +1,335 @@
+{
+  "package_version": "2026.12.26.3",
+  "synthetic": true,
+  "purpose": "Student payment-system final project: MCP server, chosen agent framework, one Fraud model with phone contacts count, wallet withdrawals, synthetic card funding, deposit redemption, versioned recipient fees, monthly fee collection and activity limits.",
+  "document_pages": 29,
+  "acceptance_test_families": 32,
+  "milestones": 5,
+  "counts": {
+    "customers": 10,
+    "service_purchases": 500,
+    "service_products": 3,
+    "wallet_openings": 10,
+    "posted_transfer_history": 90,
+    "deposit_products": 3,
+    "fraud_training_examples": 2400,
+    "device_contact_snapshots": 10,
+    "synthetic_cards": 10,
+    "fee_policy_versions": 2,
+    "activity_limit_versions": 1
+  },
+  "note": "Frozen historical records use LEGACY_SERVICE_LAB and are not repriced. New BIT_P2P operations start on 2026-12-26 with separate zero-initialized fee and activity counters. New sender fees are zero; recipient fees accrue only on the taxable portion of successfully posted incoming principal and are collected monthly. CSV/JSON alternatives must not both be imported as new records.",
+  "data_note": "Fraud training and contacts counts are synthetic. A low count is a candidate feature, not proof of fraud. Missing contact data is not zero. There is one Fraud model and no churn model. Current 0.8% and reported 1.1% future recipient rates have separate provenance and validity periods. Lab activity limits are explicit configuration; source inconsistencies and lab-only capacity rules are documented.",
+  "files": [
+    {
+      "path": "Final_Project_Bit_AI_System_HE.docx",
+      "bytes": 331074,
+      "sha256": "0500cf28bb796ccfdaf79a971e5c51019045d33b2cfd0891cc1a0e01995bf51e"
+    },
+    {
+      "path": "Final_Project_Bit_AI_System_HE.pdf",
+      "bytes": 784304,
+      "sha256": "4dbf1d9415e0352acd57e3f3aa85200a2b59d67d0d9db6c55d104514c9e8a6cb"
+    },
+    {
+      "path": "Final_Project_Bit_Architecture_HE.png",
+      "bytes": 164961,
+      "sha256": "1bdd7138fb5949f82a5a6fb993cc3494be82a79bf7b0b8fef23f34344b2198c0"
+    },
+    {
+      "path": "Final_Project_Payment_Approval_Flow_HE.png",
+      "bytes": 112597,
+      "sha256": "13e63a4614a814d8643e40e691c2ae67cc20425574686197eec3fad4e2dfbdf9"
+    },
+    {
+      "path": "Final_Project_START_HERE_HE.md",
+      "bytes": 16948,
+      "sha256": "720b7fb8f69f5c05d2abc1185c4b0b4d06b42646d8ec44f2af798e6d665ee381"
+    },
+    {
+      "path": "base_data/README_HE.md",
+      "bytes": 16084,
+      "sha256": "72ca6cf3069e8d1342d794dd1f3ebd7111e17e4a56c58f6aaccec0ed8ebf476e"
+    },
+    {
+      "path": "base_data/billing_history.csv",
+      "bytes": 15796,
+      "sha256": "9555e8af0c482099632ff60f7575880e98049ae4ea2167b89ea4c4323992ff06"
+    },
+    {
+      "path": "base_data/branches.csv",
+      "bytes": 230,
+      "sha256": "4c8e4161f2d370338968ee3341e66600fa45568fb0cb4862e5db01451f097aec"
+    },
+    {
+      "path": "base_data/customer_products.csv",
+      "bytes": 3428,
+      "sha256": "610d0d903b28cbe134b5839fec98531af562208be03deff8b382687a497668b1"
+    },
+    {
+      "path": "base_data/customers.csv",
+      "bytes": 2306,
+      "sha256": "504d2b199b1613a76a5dbe3e8f926d26317e40c4786a5f6a0408de2807666062"
+    },
+    {
+      "path": "base_data/customers_with_purchases.json",
+      "bytes": 595272,
+      "sha256": "eb3b099eae9231d4f38b57abc1bac7617d7240eee9038436c191edb22ee74770"
+    },
+    {
+      "path": "base_data/data_dictionary.csv",
+      "bytes": 28407,
+      "sha256": "66647dd7fef26fbbfcabaf465cb5bfef67e59576bb7f0ffdebaa767bc5b3c6bc"
+    },
+    {
+      "path": "base_data/dataset.json",
+      "bytes": 599592,
+      "sha256": "e8fb3c81cb895f1dc67b73a02568fc84a7c399fcc942933c737b9ffeb39a1135"
+    },
+    {
+      "path": "base_data/human_decisions.csv",
+      "bytes": 141,
+      "sha256": "01881807896f369079f2f56296123d335ef5cd2c6aaa9636556e78e42e118e20"
+    },
+    {
+      "path": "base_data/offers.csv",
+      "bytes": 318,
+      "sha256": "21e5fa5fdfb1d5179ca11d78b3b64f4fa5245ea3910977a1ee48824af1039f92"
+    },
+    {
+      "path": "base_data/plan_change_orders.csv",
+      "bytes": 300,
+      "sha256": "2f60e257a148e28a9dd35a7b7ca52a36b2c86f7cab9bb6b14eccdd310cf006bb"
+    },
+    {
+      "path": "base_data/pricing_plans.csv",
+      "bytes": 1272,
+      "sha256": "868704fedb39016334d03c7e489a4efceb421deb23d31494f33f6e64331bc938"
+    },
+    {
+      "path": "base_data/products.csv",
+      "bytes": 511,
+      "sha256": "3ee36296c1a1582237dd1deae0403a3dcd2dbf3065333654cea51fc4ab1b2adb"
+    },
+    {
+      "path": "base_data/purchases.csv",
+      "bytes": 120140,
+      "sha256": "79d174d1e58031915208115d6720b746628af1d26bdf46d6ba1795e01b869750"
+    },
+    {
+      "path": "base_data/rag_products/archive/P01_digital_transfer_2026_01_ARCHIVED.md",
+      "bytes": 1307,
+      "sha256": "54e9c8ad0a40be668fd68577952c1235bfeff7b967bd5cbee45df5bed5387d3b"
+    },
+    {
+      "path": "base_data/rag_products/current/P01_digital_transfer.md",
+      "bytes": 4547,
+      "sha256": "acb6fd7d16cdeba82a35a9ebeab0b3f1515ee998f029efbf4944cb8227a219ea"
+    },
+    {
+      "path": "base_data/rag_products/current/P02_digital_certificate.md",
+      "bytes": 2909,
+      "sha256": "f45add88fe2fbe392b652e951ce86dce24e6e6db01fa15d60fa520ad1a3562d0"
+    },
+    {
+      "path": "base_data/rag_products/current/P03_representative_service.md",
+      "bytes": 2982,
+      "sha256": "61897aeed9ee16fb398f2417a5052ae82d9f5a6a651e5dc61700251f5fd506d1"
+    },
+    {
+      "path": "base_data/rag_products/current/POLICY_consent_and_service.md",
+      "bytes": 5698,
+      "sha256": "1779e0dc18a8f14f5871dde42822976c7cc34aa68af9e0dabf3beb9cd1c97a9f"
+    },
+    {
+      "path": "base_data/rag_products/current/POLICY_p2p_fees_and_limits.md",
+      "bytes": 12535,
+      "sha256": "f638843bfd07a2bf79f671a2ea676e471bdcd40b3c114a57b7d77bf57ab0cf3d"
+    },
+    {
+      "path": "base_data/rag_products/manifest.json",
+      "bytes": 7553,
+      "sha256": "b4c0b61e87e0b3bb35e6fa960c1dd6f588e3f6fac1397c33b573ffddbe9e149b"
+    },
+    {
+      "path": "base_data/retention_cases.csv",
+      "bytes": 253,
+      "sha256": "9c859222c3cb51147859eedeb6c1ca0cfc62a0f1d826f70b8925ec79d315706d"
+    },
+    {
+      "path": "base_data/retention_representatives.csv",
+      "bytes": 118,
+      "sha256": "4bfc02dd90769a4d5a012e510dc0ec432f0ec444d35b58bd043498dd16d97fd3"
+    },
+    {
+      "path": "base_data/service_cases.csv",
+      "bytes": 489,
+      "sha256": "f05420535ea0d9e42ac71e22c263ea56a70cafddf0da74b5cb8418bc83130a39"
+    },
+    {
+      "path": "base_data/service_representatives.csv",
+      "bytes": 340,
+      "sha256": "3715daa31dd6262332e7c08245daa1e28116453b017bceaa70de4e6ad56d9ad7"
+    },
+    {
+      "path": "data_extension/README_HE.md",
+      "bytes": 43042,
+      "sha256": "9c91494d95c77f851a4652f5bba7865d9e1bde38510afc85643942b8a1f6b432"
+    },
+    {
+      "path": "data_extension/activity_limit_versions.csv",
+      "bytes": 1122,
+      "sha256": "d156c7f2e84f9600e5518ece98417e4c9a78547a9c040ad0debf8c3d3c1377d7"
+    },
+    {
+      "path": "data_extension/bit_extension.json",
+      "bytes": 154293,
+      "sha256": "e9f50d87f291b2523f75a90ff9d483c0a51114d7186fb0c77ddd8be3db44edf2"
+    },
+    {
+      "path": "data_extension/card_funding_requests.csv",
+      "bytes": 464,
+      "sha256": "6d6c08a8f1dd101d820a9b9db2e7c50a8d4d9645436486bf918aa3ab828fe4dc"
+    },
+    {
+      "path": "data_extension/customer_interactions.csv",
+      "bytes": 142,
+      "sha256": "37e2b428fd96eee6ac538d94d7abf73aae0f5d11a91dffeb48f08f6b8dd2dd9b"
+    },
+    {
+      "path": "data_extension/data_dictionary.csv",
+      "bytes": 56650,
+      "sha256": "bd4f0786b362e9fef2ac01ee25d25ab1c5cda2f6d9ec74b0fe07f9ff330eed49"
+    },
+    {
+      "path": "data_extension/deposit_positions.csv",
+      "bytes": 477,
+      "sha256": "45565adad14280dbc9514e72a64c36fbda93d014ec9e71631d1b9c67929b68c0"
+    },
+    {
+      "path": "data_extension/deposit_products.csv",
+      "bytes": 827,
+      "sha256": "6bc9d03dbc570517e31fc08036293f1b9c620889866b9fd0dd2675439fc16ef2"
+    },
+    {
+      "path": "data_extension/device_contact_snapshots.csv",
+      "bytes": 1392,
+      "sha256": "10bcb93ef889650b19148206620875371ccd546322f64b4187a949c17ed1d6b3"
+    },
+    {
+      "path": "data_extension/fee_accruals.csv",
+      "bytes": 478,
+      "sha256": "9453a8022e02eed1446d46a2f19b105a4af3c1d00fb34d1aa52604af7fc652b6"
+    },
+    {
+      "path": "data_extension/fee_invoices.csv",
+      "bytes": 652,
+      "sha256": "1873cd43244bf3a63a587eeb494a22336b2f85694e8caf23d3e1ff6699eed116"
+    },
+    {
+      "path": "data_extension/fee_policy_versions.csv",
+      "bytes": 1466,
+      "sha256": "68c6ac4a6a274871619e76040b7fa74ee71adc741399c6ea5b573e32b5329a69"
+    },
+    {
+      "path": "data_extension/follow_up_tasks.csv",
+      "bytes": 138,
+      "sha256": "afeb68f4d0361541386ac2e6aee01f4711d95ca8897f39ba4d78ab1c2da0f86a"
+    },
+    {
+      "path": "data_extension/liquidity_preferences.csv",
+      "bytes": 2703,
+      "sha256": "a8962bb617ab39ea1be1de977b68934f8329526e67229509c67d0285ddfc9bbf"
+    },
+    {
+      "path": "data_extension/payment_history.csv",
+      "bytes": 33587,
+      "sha256": "05e6f9f3964af6164cac465bfb34252e328ec76ac2389ed3b5f9ddf3d67a9d5d"
+    },
+    {
+      "path": "data_extension/rag_deposits/DP007_product.md",
+      "bytes": 2243,
+      "sha256": "a9391cac74f9c9dd42f3bea4a713626a985537b9338686377aa405fe22226071"
+    },
+    {
+      "path": "data_extension/rag_deposits/DP030_product.md",
+      "bytes": 2252,
+      "sha256": "2253ba7c1d374d5b284bd0e942d8ed9a81688d6c77f377075df8f0cf48565528"
+    },
+    {
+      "path": "data_extension/rag_deposits/DP090_product.md",
+      "bytes": 2250,
+      "sha256": "7366fa77916157f0c2235813fdcaaf73d6e8d91d35f1161052f3c5b7dc2aabad"
+    },
+    {
+      "path": "data_extension/rag_deposits/POLICY_deposit_liquidity.md",
+      "bytes": 4154,
+      "sha256": "c8eb3413bd7119ddd5661a6bfdb60cfb405a559fc3c42586c94db4e80575ff71"
+    },
+    {
+      "path": "data_extension/rag_deposits/manifest.json",
+      "bytes": 2039,
+      "sha256": "68ee13d3d7dcaa910be923592e0915f2f5d91b9ab82d7590dd57249f45dec48e"
+    },
+    {
+      "path": "data_extension/synthetic_cards.csv",
+      "bytes": 1240,
+      "sha256": "f154e04f53b4377ed16ff7c94780927ec0905a9cf9a5ef5d991801767d4bd96a"
+    },
+    {
+      "path": "data_extension/transfer_requests.csv",
+      "bytes": 853,
+      "sha256": "4b8e18f0725b9d0ac7e43c6af290dc3e39199bf74f4f0c815510d9c5c2308c5e"
+    },
+    {
+      "path": "data_extension/wallet_holds.csv",
+      "bytes": 300,
+      "sha256": "c31f364f698a6a9a00763ac926afded9c9a897dbe866dcc8efe68f4d77e2deab"
+    },
+    {
+      "path": "data_extension/wallet_opening_balances.csv",
+      "bytes": 1136,
+      "sha256": "b5b7e3849b3ddffe9218e046bb496d45774ea09257a3bcf9b4200f52284b2302"
+    },
+    {
+      "path": "data_extension/withdrawal_requests.csv",
+      "bytes": 477,
+      "sha256": "7a13e4d3f2ebc911c4e5e24b471282b62f6100f41b0f7705293a67221dc4c70c"
+    },
+    {
+      "path": "fraud_data/README_FRAUD_HE.md",
+      "bytes": 14767,
+      "sha256": "3c46d9e52fb13329f1c6014fd0e928e7bf130a89d3e71a9a91f5adf60ed85af0"
+    },
+    {
+      "path": "fraud_data/fraud_dataset_manifest.json",
+      "bytes": 6840,
+      "sha256": "dea507700a452c542fb9a000922359a13ea50703392d9167ad264090aefff037"
+    },
+    {
+      "path": "fraud_data/fraud_feature_dictionary.csv",
+      "bytes": 7559,
+      "sha256": "c141002c04a697126ca49b7adedc93c7c4e9fe02b21a70aeda123656ab3058ba"
+    },
+    {
+      "path": "fraud_data/fraud_reviews.csv",
+      "bytes": 215,
+      "sha256": "95d0d8843cf894e01ec7116d1e098fd437387520fe4379dd6317cd1a4c5b6f01"
+    },
+    {
+      "path": "fraud_data/fraud_risk_assessments.csv",
+      "bytes": 303,
+      "sha256": "4d28c96aeea12c4b793164465ac329aa183176feb6cae7ee4bd55d223378998b"
+    },
+    {
+      "path": "fraud_data/fraud_training.csv",
+      "bytes": 717345,
+      "sha256": "de53b41c65dba32ed960799d06d1dbd812b60bade6425739e96f420e79819733"
+    },
+    {
+      "path": "fraud_data/fraud_workflow_scenarios.json",
+      "bytes": 6520,
+      "sha256": "6ee728e25dd42e6fcf6fb37e5ffeaf24889b5175b0cc42224f82a9a754dd2c6a"
+    }
+  ]
+}

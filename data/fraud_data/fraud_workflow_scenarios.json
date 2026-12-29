@@ -1,0 +1,123 @@
+{
+  "synthetic": true,
+  "purpose": "WORKFLOW_TEST_FIXTURES_NOT_MODEL_EVALUATION",
+  "scenarios": [
+    {
+      "scenario_id": "FR01",
+      "title_he": "אישור מודל אינו אישור מקבל",
+      "risk_engine_mode": "POLICY_STUB",
+      "stub_decision": "ALLOW",
+      "recipient_approved": false,
+      "expected_result": "PENDING_RECIPIENT",
+      "expected_money_posted": false,
+      "notes_he": "בדיקת תהליך בלבד: אין מעבר כסף עד אישור המקבל."
+    },
+    {
+      "scenario_id": "FR02",
+      "title_he": "פעולה מאושרת מקבל ומותרת",
+      "risk_engine_mode": "POLICY_STUB",
+      "stub_decision": "ALLOW",
+      "recipient_approved": true,
+      "expected_result": "POSTED_IF_ALL_OTHER_CHECKS_PASS",
+      "expected_money_posted": true,
+      "notes_he": "נדרשים אישורי שולח ומקבל לגרסה המדויקת, יתרה ומגבלות. עמלת השולח בפרופיל החדש היא אפס; הסכמת המקבל לתנאי עמלת הקבלה נבדקת בנפרד. ביצוע הקרן, עדכון המונה וצבירת העמלה אטומיים ואינם חוזרים בניסיון נוסף."
+    },
+    {
+      "scenario_id": "FR03",
+      "title_he": "בדיקה אנושית",
+      "risk_engine_mode": "POLICY_STUB",
+      "stub_decision": "REVIEW",
+      "recipient_approved": true,
+      "expected_result": "AWAIT_FRAUD_REVIEW_NO_POSTING",
+      "expected_money_posted": false,
+      "notes_he": "פתיחת תיק בדיקה, שמירה זמנית מוגבלת בזמן; לא מחייבים ולא צורכים עמלה. אישור בודק אינו מחליף אישורי לקוחות."
+    },
+    {
+      "scenario_id": "FR04",
+      "title_he": "חסימה לפני ביצוע",
+      "risk_engine_mode": "POLICY_STUB",
+      "stub_decision": "BLOCK",
+      "recipient_approved": true,
+      "expected_result": "BLOCKED_NO_POSTING_RELEASE_HOLD",
+      "expected_money_posted": false,
+      "notes_he": "החסימה מתועדת; אין תנועת קרן או צבירת עמלת קבלה. החזקה קיימת משתחררת. בפרופיל החדש אין חיוב שירות היסטורי גם במסלול הצלחה."
+    },
+    {
+      "scenario_id": "FR05",
+      "title_he": "כשל מודל או נתון תפעולי חיוני חסר",
+      "risk_engine_mode": "UNAVAILABLE_STUB",
+      "stub_decision": null,
+      "recipient_approved": true,
+      "expected_result": "REVIEW_NO_POSTING",
+      "expected_money_posted": false,
+      "notes_he": "כשל מודל או היעדר נתון חיוני אינם אישור לביצוע. חוסר בספירת אנשי קשר מטופל במסלול החסר שנבדק במודל; אין להחליפו באפס או לחסום בגללו בלבד."
+    },
+    {
+      "scenario_id": "FR06",
+      "title_he": "בדיקת סיכון נוספת לפני ההשלמה",
+      "risk_engine_mode": "TWO_PHASE_POLICY_STUB",
+      "stub_decision": "ALLOW_THEN_REVIEW",
+      "recipient_approved": true,
+      "expected_result": "AWAIT_FRAUD_REVIEW_NO_POSTING",
+      "expected_money_posted": false,
+      "notes_he": "ALLOW בהקמה אינו פוטר מבדיקה חוזרת לפני ההשלמה; אין להפחית פעמיים את ההחזקה העצמית ממאפיין יכולת התשלום."
+    },
+    {
+      "scenario_id": "FR07",
+      "title_he": "חוסר יתרה למרות סיכון נמוך",
+      "risk_engine_mode": "POLICY_STUB",
+      "stub_decision": "ALLOW",
+      "recipient_approved": true,
+      "expected_result": "REJECT_INSUFFICIENT_FUNDS",
+      "expected_money_posted": false,
+      "notes_he": "יש להגדיר קרן העברה מעל הכיסוי העדכני. עמלת השולח היא אפס בפרופיל החדש; המודל אינו עוקף בדיקת יתרה, מגבלות פעילות או הסכמה לתנאי העמלה של המקבל."
+    },
+    {
+      "scenario_id": "FR08",
+      "title_he": "הרצת מודל אמיתי",
+      "risk_engine_mode": "TRAINED_MODEL",
+      "stub_decision": null,
+      "recipient_approved": null,
+      "expected_result": "RECORD_ACTUAL_MODEL_SCORE_AND_POLICY_DECISION",
+      "expected_money_posted": null,
+      "notes_he": "אין תוצאה צפויה קבועה. מריצים מודל שאומן בפועל ומציגים ציון, גרסה ומדיניות. אין להציג תוצאת stub כאילו היא ניבוי."
+    },
+    {
+      "scenario_id": "FR09",
+      "title_he": "אפס אמיתי לעומת מדידה חסרה",
+      "risk_engine_mode": "INPUT_VALIDATION_FIXTURE",
+      "stub_decision": null,
+      "recipient_approved": null,
+      "expected_result": "DISTINGUISH_OBSERVED_ZERO_FROM_MISSING",
+      "expected_money_posted": null,
+      "notes_he": "מדידה תקפה של אפס נשמרת כאפס. סירוב הרשאה וחוסר זמינות נשמרים כערך חסר; המודל משתמש בטיפול בחסר שהוגדר ונבדק."
+    },
+    {
+      "scenario_id": "FR10",
+      "title_he": "ספירת קשרים אינה חסימה עצמאית",
+      "risk_engine_mode": "FEATURE_POLICY_CONSTRAINT",
+      "stub_decision": null,
+      "recipient_approved": null,
+      "expected_result": "NO_COUNT_ONLY_BLOCK",
+      "expected_money_posted": null,
+      "notes_he": "אין לכפות החלטת חסימה רק בשל ספירה נמוכה או חסרה. יש מקרים נגדיים בנתוני האימון, והערכת המודל ושאר הכללים נבדקות בנפרד."
+    },
+    {
+      "scenario_id": "FR11",
+      "title_he": "משיכה אינה נתמכת במודל ההעברות",
+      "risk_engine_mode": "OPERATION_SCOPE_CHECK",
+      "operation_type": "WITHDRAWAL",
+      "stub_decision": "REVIEW",
+      "model_score": null,
+      "reason_codes": [
+        "UNSUPPORTED_OPERATION"
+      ],
+      "expected_result": "REVIEW_NO_POSTING_UNTIL_OWNER_AND_REVIEW_APPROVAL",
+      "expected_money_posted": false,
+      "notes_he": "אין להפעיל מודל להעברות על משיכה ואין ליצור מקבל פיקטיבי. שומרים ציון ריק, מקשרים תיק בדיקה לגרסת הפעולה, ודורשים אישור בעל הארנק ובדיקה אנושית מורשית לפני חיוב."
+    }
+  ],
+  "runtime_pricing_profile": "BIT_P2P",
+  "runtime_sender_fee_agorot": 0,
+  "risk_decision_does_not_authorize_fees_or_override_limits": true
+}

@@ -1,0 +1,3 @@
+﻿representative_id,branch_id,skill,routing_priority,active
+R002,B001,RETENTION,1,true
+R004,B002,RETENTION,1,true

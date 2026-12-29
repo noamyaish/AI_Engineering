@@ -1,0 +1,5 @@
+﻿representative_id,representative_name,email,branch_id,manager_id,active
+R001,נציג בדיקה 01,rep01@example.invalid,B001,M001,true
+R002,נציג בדיקה 02,rep02@example.invalid,B001,M001,true
+R003,נציג בדיקה 03,rep03@example.invalid,B002,M002,true
+R004,נציג בדיקה 04,rep04@example.invalid,B002,M002,true

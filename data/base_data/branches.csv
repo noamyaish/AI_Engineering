@@ -1,0 +1,3 @@
+﻿branch_id,branch_name,manager_id,manager_name,manager_email
+B001,סניף בדיקה 01,M001,מנהל בדיקה 01,manager01@example.invalid
+B002,סניף בדיקה 02,M002,מנהל בדיקה 02,manager02@example.invalid

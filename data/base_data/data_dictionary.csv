@@ -1,0 +1,202 @@
+﻿table_name,field_name,data_type,required,description_he,allowed_values_or_rule,reference,example
+products,product_id,string,כן,מזהה אחד משלושת מוצרי השירות.,P01 | P02 | P03,,P01
+products,product_name,string,כן,שם השירות הבדיוני בעברית.,,,העברה דיגיטלית
+products,product_type,string,כן,סוג המוצר; חבילות תמחור אינן מוצרים נוספים.,SERVICE,,SERVICE
+products,unit_name,string,כן,תיאור יחידת השירות הנרכשת.,,,פעולת העברה אחת
+products,unit_price_ils,"decimal(10,2)",כן,מחיר PAYG ליחידת שירות אחת בשקלים.,P01=8; P02=5; P03=12,,8.0
+products,currency,string,כן,מטבע המחירים והחיובים.,ILS,,ILS
+products,catalog_version,string,כן,גרסת קטלוג המתאימה למסמכי המוצר התקפים.,2026.09.1,rag_products/manifest.json,2026.09.1
+products,terms_version,string,כן,גרסת התנאים המתאימה למסמכי המוצר התקפים.,2026.09.1,rag_products/manifest.json,2026.09.1
+products,valid_from,date,כן,תאריך תחילת תוקף כולל.,2026-09-01,,2026-09-01
+products,valid_to,date,כן,תאריך סוף תוקף כולל.,2027-08-31,,2027-08-31
+products,active,boolean,כן,רשומה פעילה במועד החיתוך.,true,,true
+pricing_plans,plan_id,string,כן,"מזהה חלופת תמחור, נפרד ממזהה מוצר.",PAYG | TRANSFER8 | TRANSFER20 | DOC10 | ASSIST4,,PAYG
+pricing_plans,plan_name,string,כן,שם חלופת התמחור.,,,תשלום לפי שימוש
+pricing_plans,pricing_mode,string,כן,תשלום ליחידה או חבילה חודשית.,PAY_PER_USE | MONTHLY_PACKAGE,,PAY_PER_USE
+pricing_plans,covered_product_id,string,מותנה,"השירות המכוסה בחבילה. ריק ב־PAYG, שחל על כל השירותים.",נדרש לחבילה; NULL ל־PAYG,products.product_id,
+pricing_plans,monthly_fee_ils,"decimal(10,2)",כן,עלות החבילה לחודש קלנדרי מלא; אפס ב־PAYG.,PAYG=0; TRANSFER8=35; TRANSFER20=65; DOC10=30; ASSIST4=36,,0.0
+pricing_plans,included_quantity,integer,כן,מספר יחידות השירות הכלולות בחודש; אפס ב־PAYG.,PAYG=0; TRANSFER8=8; TRANSFER20=20; DOC10=10; ASSIST4=4,,0
+pricing_plans,overage_unit_price_ils,"decimal(10,2)",מותנה,מחיר יחידה נוספת מעבר למכסה; ב־PAYG משתמשים במחיר המוצר.,NULL ל־PAYG; נדרש לחבילה,,
+pricing_plans,billing_period,string,כן,יחידת החיוב של חלופת התמחור.,PER_USE | CALENDAR_MONTH,,PER_USE
+pricing_plans,cancellation_policy,string,כן,ביטול חבילה בתום חודש החיוב ללא קנס וללא התחייבות נוספת.,NOT_APPLICABLE | END_OF_BILLING_MONTH,,NOT_APPLICABLE
+pricing_plans,commitment_months,integer,כן,משך ההתחייבות המרבי בחודשים: חודש החיוב בלבד לחבילות.,0 ל־PAYG; 1 לחבילה,,0
+pricing_plans,eligibility_rule,string,כן,תנאי זכאות מסחרי בדיוני.,ACTIVE_CUSTOMER,,ACTIVE_CUSTOMER
+pricing_plans,exclusivity_rule,string,כן,לכל לקוח מותרת חבילה פעילה אחת לכל שירות; שירותים אחרים נפרדים.,NOT_APPLICABLE | ONE_PACKAGE_PER_SERVICE,,NOT_APPLICABLE
+pricing_plans,negotiable_price,boolean,כן,האם סוכן רשאי לשנות מחיר אישי. תמיד לא בחבילה זו.,false,,false
+pricing_plans,currency,string,כן,מטבע המחירים והחיובים.,ILS,,ILS
+pricing_plans,catalog_version,string,כן,גרסת קטלוג המתאימה למסמכי המוצר התקפים.,2026.09.1,rag_products/manifest.json,2026.09.1
+pricing_plans,terms_version,string,כן,גרסת התנאים המתאימה למסמכי המוצר התקפים.,2026.09.1,rag_products/manifest.json,2026.09.1
+pricing_plans,valid_from,date,כן,תאריך תחילת תוקף כולל.,2026-09-01,,2026-09-01
+pricing_plans,valid_to,date,כן,תאריך סוף תוקף כולל.,2027-08-31,,2027-08-31
+pricing_plans,active,boolean,כן,רשומה פעילה במועד החיתוך.,true,,true
+customers,customer_id,string,כן,מזהה לקוח בדיקה סינתטי.,C001–C010,,C001
+customers,customer_name,string,כן,שם בדיקה דמיוני.,,,לקוח בדיקה 01
+customers,email,string,כן,כתובת דמה שאינה מיועדת לשליחה.,סיומת example.invalid,,customer01@example.invalid
+customers,branch_id,string,כן,הסניף שאליו משויך הלקוח.,B001 | B002,branches.branch_id,B001
+customers,assigned_representative_id,string,כן,נציג השירות האחראי ללקוח באותו סניף.,,service_representatives.representative_id,R001
+customers,account_status,string,כן,סטטוס החשבון הסינתטי.,ACTIVE,,ACTIVE
+customers,marketing_consent,boolean,כן,הסכמה לפנייה שיווקית יזומה; אינה הסכמה לרכישה ואינה חוסמת מתן שירות.,true | false,,true
+customers,marketing_consent_recorded_at,timestamp UTC,כן,זמן תיעוד החלטת ההסכמה הסינתטית.,,,2026-08-31T09:00:00Z
+customers,marketing_consent_scope,string,כן,תחום ההסכמה שבשדה marketing_consent.,PROACTIVE_MARKETING,,PROACTIVE_MARKETING
+customers,preferred_channel,string,כן,ערוץ קשר מוצהר לתרגיל; אין לבצע פנייה חיצונית.,PORTAL,,PORTAL
+customers,commitment_preference,string,כן,"העדפת התחייבות מוצהרת, ללא הסקה מההיסטוריה.",NOT_STATED | NO_COMMITMENT_BEYOND_BILLING_MONTH,,NOT_STATED
+customers,expected_monthly_transfers,integer,לא,כמות העברות עתידית שהלקוח הצהיר עליה; לא ממוצע היסטורי.,מספר שלם לא שלילי או NULL,,8
+customers,declared_preference_text,string,לא,אמירה מפורשת של לקוח הבדיקה; ריק כאשר לא נאמרה העדפה.,,,אני מעריך שאבצע שמונה העברות דיגיטליות בחודש הקרוב.
+customers,preference_recorded_at,timestamp UTC,מותנה,זמן תיעוד הצהרת ההעדפה.,נדרש כאשר קיימת הצהרה; אחרת NULL,,2026-11-30T16:00:00Z
+customers,baseline_pricing_plan_id,string,כן,תיאור מצב הבסיס המקורי בלבד. מקור האמת לשיוך ותמחור הוא customer_products לפי חלון התוקף.,PAYG,pricing_plans.plan_id,PAYG
+purchases,purchase_id,string,כן,מפתח ייחודי של רשומת רכישה.,,,PUR-C001-001
+purchases,event_id,string,כן,מזהה אירוע ייחודי לטעינה ולעקיבות.,,,EVT-PUR-C001-001
+purchases,event_type,string,כן,סוג האירוע. כל ההיסטוריה מייצגת רכישת יחידת שירות.,SERVICE_PURCHASE_RECORDED בהיסטוריה,,SERVICE_PURCHASE_RECORDED
+purchases,purchase_kind,string,כן,סוג האירוע ההיסטורי: יחידת שירות. שינוי חבילה נשמר ב־plan_change_orders ואינו יוצר חיוב רכישה מיידי.,SERVICE_UNIT,,SERVICE_UNIT
+purchases,customer_id,string,כן,הלקוח שאליו משויכת הרכישה.,,customers.customer_id,C001
+purchases,product_id,string,כן,מזהה השירות שבוצע; נפרד מתוכנית התמחור.,P01 | P02 | P03,products.product_id,P01
+purchases,plan_id,string,כן,תוכנית התמחור שצוינה בהיסטוריה; לחיובים עתידיים בוחרים לפי customer_products ותאריך הפעולה.,PAYG in supplied history,pricing_plans.plan_id,PAYG
+purchases,branch_id,string,כן,סניף הלקוח בעת הרכישה.,,branches.branch_id,B001
+purchases,representative_id,string,כן,הנציג המשויך ללקוח לצורכי אחריות; אינו הוכחת ביצוע ידני או הזדהות.,,service_representatives.representative_id,R001
+purchases,purchased_at,timestamp UTC,כן,מועד רכישת יחידת השירות.,2026-09-01 עד 2026-11-30 בהיסטוריה,,2026-09-01T09:07:00Z
+purchases,billing_period,string YYYY-MM,כן,חודש הרכישה ההיסטורית.,2026-09 | 2026-10 | 2026-11 בהיסטוריה,,2026-09
+purchases,quantity,integer,כן,מספר יחידות השירות שבוצעו. שינוי תוכנית אינו יחידת שירות נוספת.,1 in supplied history,,1
+purchases,unit_price_ils,"decimal(10,2)",כן,מחיר PAYG ליחידת שירות בהיסטוריה המצורפת. מנוע החיוב העתידי משתמש בתוכנית התקפה ובמכסה.,P01=8; P02=5; P03=12 in supplied history,,8.0
+purchases,total_amount_ils,"decimal(10,2)",כן,"סכום חיוב הפעולה בהיסטוריית PAYG. אחרי מעבר לחבילה, billing_history הוא מקור החיוב החודשי ואין לחייב שוב סכום PAYG עבור יחידה כלולה.",quantity * unit_price_ils in supplied history,,8.0
+purchases,currency,string,כן,מטבע המחירים והחיובים.,ILS,,ILS
+purchases,status,string,כן,סטטוס רשומת הרכישה ההיסטורית.,COMPLETED,,COMPLETED
+purchases,source,string,כן,מקור הנתונים; כל ההיסטוריה הומצאה לתרגיל.,SYNTHETIC_HISTORY,,SYNTHETIC_HISTORY
+purchases,offer_id,string,לא,שדה תאימות שנשמר ריק ברשומות ההיסטוריה. הצעת שינוי תוכנית נשמרת בטבלאות offers ו־plan_change_orders.,NULL in supplied history,,
+purchases,offer_version,integer,לא,שדה תאימות שנשמר ריק. גרסת הצעת שינוי נשמרת בבקשת שינוי התוכנית.,NULL in supplied history,,
+purchases,actor_rep_id,string,לא,שדה תאימות שנשמר ריק בהיסטוריה. הנציג המאומת שאישר את ההצעה נשמר ב־plan_change_orders מתוך האישור המקורי.,NULL in supplied history,service_representatives.representative_id,
+purchases,customer_acceptance_reference,string,לא,שדה תאימות ריק בהיסטוריה. הסכמה לשינוי תוכנית מתועדת ב־human_decisions וב־plan_change_orders.,NULL in supplied history,,
+purchases,accepted_at,timestamp UTC,לא,שדה תאימות ריק בהיסטוריה. זמן החלטת הלקוח לשינוי מתועד ב־human_decisions.decided_at.,NULL in supplied history,,
+purchases,recorded_at,timestamp UTC,כן,מועד רישום האירוע. בהיסטוריה הומצא כשנייה אחרי הרכישה.,,,2026-09-01T09:07:01Z
+purchases,idempotency_key,string,כן,מפתח פעולה למניעת רישום כפול; בהיסטוריה מפתח סינתטי.,ייחודי לכל פעולה; ניסיון חוזר באותה פעולה ישתמש באותו מפתח,,synthetic-history:PUR-C001-001
+purchases,operation_id,string,כן,מזהה פעולה למעקב ולאימות קשר בין אישור לרישום.,ייחודי בהיסטוריה; אין בו הוכחה לאישור אנושי,,OP-HIST-C001-001
+service_representatives,representative_id,string,כן,מזהה נציג שירות בדוי.,R001–R004,,R001
+service_representatives,representative_name,string,כן,שם בדיקה של נציג.,,,נציג בדיקה 01
+service_representatives,email,string,כן,כתובת דמה שאינה מיועדת לשליחה.,סיומת example.invalid,,rep01@example.invalid
+service_representatives,branch_id,string,כן,סניף הנציג.,,branches.branch_id,B001
+service_representatives,manager_id,string,כן,מנהל הסניף של הנציג.,,branches.manager_id,M001
+service_representatives,active,boolean,כן,רשומה פעילה במועד החיתוך.,true,,true
+branches,branch_id,string,כן,מזהה סניף בדיקה.,B001 | B002,,B001
+branches,branch_name,string,כן,שם סניף בדיוני.,,,סניף בדיקה 01
+branches,manager_id,string,כן,מזהה מנהל אחד לכל סניף.,M001 | M002,,M001
+branches,manager_name,string,כן,שם בדיקה של מנהל הסניף.,,,מנהל בדיקה 01
+branches,manager_email,string,כן,כתובת דמה שאינה מיועדת לשליחה.,סיומת example.invalid,,manager01@example.invalid
+service_cases,service_case_id,string,כן,מזהה פניית שירות.,,,SC0001
+service_cases,customer_id,string,כן,לקוח שפנה לשירות.,,customers.customer_id,C005
+service_cases,branch_id,string,כן,סניף המטפל בפנייה.,,branches.branch_id,B001
+service_cases,assigned_representative_id,string,כן,נציג אחראי לטיפול.,,service_representatives.representative_id,R002
+service_cases,related_purchase_id,string,כן,רכישה היסטורית שאותה מבקשים לברר.,,purchases.purchase_id,PUR-C005-049
+service_cases,case_type,string,כן,סוג הפנייה.,BILLING_INQUIRY,,BILLING_INQUIRY
+service_cases,status,string,כן,מצב הפנייה נכון למועד החיתוך.,OPEN בנתוני הבסיס,,OPEN
+service_cases,priority,string,כן,קדימות טיפול.,NORMAL,,NORMAL
+service_cases,subject,string,כן,נושא פניית השירות.,,,בקשה לבירור חיוב שירות
+service_cases,description,string,כן,"תיאור עובדתי של הפנייה, בלי מסקנה שהחיוב שגוי.",,,לקוח בדיקה 05 ביקש הסבר על חיוב לטיפול באמצעות נציג. הבירור טרם הושלם; לא נקבע שהחיוב שגוי.
+service_cases,opened_at,timestamp UTC,כן,מועד פתיחת הפנייה לאחר הרכישה המקושרת.,,,2026-11-30T15:30:00Z
+service_cases,resolved_at,timestamp UTC,לא,מועד פתרון פנייה; NULL כל עוד פתוחה.,NULL בנתוני הבסיס,,
+service_cases,requires_resolution_before_marketing,boolean,כן,המדיניות הבדיונית מחייבת פתרון הפנייה לפני הצעה שיווקית יזומה.,true,,true
+customer_products,assignment_id,string,כן,מזהה גרסת שיוך לקוח–מוצר–תוכנית.,unique,,CP-C001-P01-001
+customer_products,customer_id,string,כן,מזהה לקוח ההדגמה.,,customers.customer_id,C001
+customer_products,product_id,string,כן,מזהה שירות; נפרד מתוכנית התמחור.,,products.product_id,P01
+customer_products,plan_id,string,כן,מזהה תוכנית התמחור.,,pricing_plans.plan_id,PAYG
+customer_products,effective_from,timestamp UTC,כן,תחילת תוקף כלולה של השיוך.,inclusive,,2026-09-01T00:00:00Z
+customer_products,effective_to,timestamp UTC nullable,לא,סוף תוקף שאינו כלול; null מציין שאין סוף ידוע.,exclusive; no overlap per customer/product,,
+customer_products,status,string,כן,מצב השיוך.,ACTIVE | SCHEDULED | ENDED,,ACTIVE
+customer_products,row_version,integer,כן,גרסה לבדיקת התנגשות בעדכון.,optimistic concurrency,,1
+customer_products,catalog_version,string,כן,גרסת קטלוג התמחור להצעה או לחיוב.,,,2026.09.1
+customer_products,terms_version,string,כן,גרסת תנאי המוצר.,,,2026.09.1
+customer_products,source_offer_id,string nullable,לא,הצעה שיצרה שינוי עתידי; חסר בשיוך הבסיס.,,offers.offer_id,
+customer_products,source_offer_version,integer nullable,לא,גרסת הצעת המקור; חובה בשינוי עתידי.,,,
+customer_products,customer_acceptance_reference,string nullable,לא,אסמכתת הסכמת הלקוח לשינוי; חסרה בבסיס הסינתטי.,,human_decisions.evidence_reference,
+customer_products,actor_rep_id,string,לא,הנציג המאומת שאישר את גרסת ההצעה; מזוהה מתוך אישורו המקורי בצד השרת.,,service_representatives.representative_id,
+customer_products,recorded_at,timestamp UTC,כן,מועד תיעוד הרשומה.,,,2026-08-31T12:00:00Z
+billing_history,billing_id,string,כן,מזהה שורת חיוב חודשית ללקוח ולמוצר.,unique,,BILL-C001-P01-2026-09
+billing_history,customer_id,string,כן,מזהה לקוח ההדגמה.,,customers.customer_id,C001
+billing_history,product_id,string,כן,מזהה שירות; נפרד מתוכנית התמחור.,,products.product_id,P01
+billing_history,assignment_id,string,כן,שיוך התמחור שהיה תקף בתקופה.,,customer_products.assignment_id,CP-C001-P01-001
+billing_history,plan_id,string,כן,מזהה תוכנית התמחור.,,pricing_plans.plan_id,PAYG
+billing_history,billing_period,string,כן,חודש קלנדרי UTC.,YYYY-MM,,2026-09
+billing_history,period_start,timestamp UTC,כן,"תחילת חודש החיוב, כלולה.",,,2026-09-01T00:00:00Z
+billing_history,period_end,timestamp UTC,כן,"תחילת החודש הבא, אינה כלולה.",,,2026-10-01T00:00:00Z
+billing_history,quantity,integer,כן,מספר יחידות השירות בפועל בתקופה.,>=0,,8
+billing_history,monthly_fee_ils,"decimal(10,2)",כן,"דמי חבילה חודשיים, פעם אחת לתקופה.",PAYG=0,,0
+billing_history,included_quantity,integer,כן,מכסת שירות כלולה בתוכנית.,PAYG=0,,0
+billing_history,billable_quantity,integer,כן,יחידות החורגות מהמכסה; PAYG מחייב על כל היחידות.,"max(0, quantity-included_quantity)",,8
+billing_history,overage_unit_price_ils,"decimal(10,2)",כן,תעריף היחידה המחויבת; PAYG משתמש במחיר השירות.,,,8
+billing_history,usage_charge_ils,"decimal(10,2)",כן,חיוב יחידות מעבר למכסה.,billable_quantity * overage_unit_price_ils,,64
+billing_history,total_charge_ils,"decimal(10,2)",כן,סכום החיוב החודשי הכולל.,monthly_fee_ils + usage_charge_ils,,64
+billing_history,currency,string,כן,מטבע החיוב.,ILS,,ILS
+billing_history,catalog_version,string,כן,גרסת קטלוג התמחור להצעה או לחיוב.,,,2026.09.1
+billing_history,terms_version,string,כן,גרסת תנאי המוצר.,,,2026.09.1
+billing_history,calculated_at,timestamp UTC,כן,מועד שבו החיוב החודשי זמין.,<=as_of when used as feature,,2026-10-01T00:00:00Z
+retention_representatives,representative_id,string,כן,נציג שירות קיים בעל מיומנות שימור.,,service_representatives.representative_id,R002
+retention_representatives,branch_id,string,כן,סניף שבו הנציג מורשה לטפל בפניות שימור שהוקצו לו.,,branches.branch_id,B001
+retention_representatives,skill,string,כן,מיומנות לצורך ניתוב.,RETENTION,,RETENTION
+retention_representatives,routing_priority,integer,כן,קדימות ניתוב בתוך הסניף; המספר הנמוך קודם.,>=1,,1
+retention_representatives,active,boolean,כן,נציג זמין לניתוב במסגרת התרגיל.,true | false,,true
+offers,offer_id,string,כן,מזהה ההצעה המדויקת.,,offers.offer_id,
+offers,offer_version,integer,כן,גרסת ההצעה; כל שינוי בתנאים מחייב גרסה ואישורים חדשים.,>=1,,
+offers,customer_id,string,כן,מזהה לקוח ההדגמה.,,customers.customer_id,C001
+offers,product_id,string,כן,מזהה שירות להצעה. בפרופיל `BIT_P2P` אין להציע את `P01` או חבילות העברה בתשלום; שירותי `P02` ו־`P03` הם שירותי מעבדה נלווים שאפשר להשוות בנפרד.,,products.product_id,P01
+offers,current_assignment_id,string,כן,השיוך שממנו חושבה ההצעה.,,customer_products.assignment_id,
+offers,expected_assignment_version,integer,כן,גרסת השיוך שנלכדה בעת יצירת ההצעה ונבדקת לפני ביצוע השינוי.,must equal customer_products.row_version at commit,,1
+offers,current_plan_id,string,כן,תוכנית התמחור הקיימת.,,pricing_plans.plan_id,
+offers,proposed_plan_id,string,כן,תוכנית מוצעת לשירות המכוסה והזכאי. `TRANSFER8` ו־`TRANSFER20` אינם חלופות להעברות החינמיות בפרופיל `BIT_P2P`.,,pricing_plans.plan_id,
+offers,catalog_version,string,כן,גרסת קטלוג התמחור להצעה או לחיוב.,,,2026.09.1
+offers,terms_version,string,כן,גרסת תנאי המוצר.,,,2026.09.1
+offers,policy_version,string,כן,גרסת מדיניות ההסכמה והשימור.,,,2026.12.1
+offers,created_at,timestamp UTC,כן,זמן יצירת גרסת ההצעה.,,,
+offers,forecast_quantity,integer,כן,כמות לתרחיש השוואת עלות; נגזרת מכלל דטרמיניסטי על שימוש היסטורי מלא או מהצהרת לקוח מתועדת.,>=0,,
+offers,forecast_basis,string,כן,"מקור הנתונים, חלון הזמן וכלל החישוב הדטרמיניסטי או הצהרת הלקוח שעליהם מבוסס תרחיש השימוש.",,,
+offers,current_cost_ils,"decimal(10,2)",כן,עלות מחושבת לאותו תרחיש שימוש לפי התוכנית הנוכחית.,,,
+offers,proposed_cost_ils,"decimal(10,2)",כן,עלות מחושבת לאותו תרחיש שימוש לפי התוכנית המוצעת.,,,
+offers,estimated_monthly_savings_ils,"decimal(10,2)",כן,הפרש העלויות באותו תרחיש שימוש; יכול להיות שלילי.,current_cost_ils - proposed_cost_ils,,
+offers,effective_at,timestamp UTC,כן,"תחילת החודש הקלנדרי הבא, מועד תחולה מוצע.",,,2027-01-01T00:00:00Z
+offers,status,string,כן,מצב ההצעה; אישור נציג נפרד מתשובת לקוח.,DRAFT | PENDING_REP_REVIEW | REP_REJECTED | APPROVED_FOR_CUSTOMER | AWAITING_CUSTOMER | CUSTOMER_ACCEPTED | CUSTOMER_DECLINED | NO_RESPONSE | EXPIRED | CHANGE_SCHEDULED,,
+offers,expires_at,timestamp UTC,כן,מועד פקיעת ההצעה והאישורים המתייחסים אליה.,,,
+human_decisions,decision_id,string,כן,מזהה החלטה אנושית או אירוע פקיעת המתנה מתועד.,unique,,
+human_decisions,offer_id,string,כן,מזהה ההצעה המדויקת.,,offers.offer_id,
+human_decisions,offer_version,integer,כן,גרסת ההצעה; כל שינוי בתנאים מחייב גרסה ואישורים חדשים.,>=1,,
+human_decisions,actor_type,string,כן,סוג המשתתף; SYSTEM רק לאירוע NO_RESPONSE.,REP | CUSTOMER | SYSTEM,,
+human_decisions,actor_id,string,כן,זהות מאומתת או מזהה לקוח ההדגמה; לא מתוך פלט מודל.,,,
+human_decisions,decision,string,כן,החלטה המתייחסת לגרסת הצעה.,REP_APPROVED | REP_REJECTED | CUSTOMER_ACCEPTED | CUSTOMER_DECLINED | NO_RESPONSE,,
+human_decisions,reason,string nullable,לא,"נימוק מפורש שנמסר, בלי לייחס ללקוח נימוק מומצא.",,,
+human_decisions,decided_at,timestamp UTC,כן,"זמן ההחלטה, או זמן תיעוד סיום ההמתנה ב־NO_RESPONSE.",,,
+human_decisions,evidence_reference,string,כן,אסמכתה להחלטה במערכת ההדגמה.,,,
+human_decisions,follow_up_permission,string,כן,רשות מפורשת לשיחת המשך; סירוב להצעה לבדו אינו רשות.,UNKNOWN | ALLOWED | DENIED,,UNKNOWN
+human_decisions,do_not_contact,boolean nullable,לא,בקשת הלקוח שלא לפנות אליו; true חוסם המשך פנייה.,,,
+retention_cases,retention_case_id,string,כן,מזהה פניית שימור.,unique,,
+retention_cases,customer_id,string,כן,מזהה לקוח ההדגמה.,,customers.customer_id,C001
+retention_cases,branch_id,string,כן,סניף הלקוח לצורך ניתוב והרשאה.,,branches.branch_id,
+retention_cases,assigned_retention_rep_id,string nullable,לא,נציג פעיל בעל מיומנות RETENTION בסניף.,,retention_representatives.representative_id,
+retention_cases,offer_id,string,כן,מזהה ההצעה המדויקת.,,offers.offer_id,
+retention_cases,offer_version,integer,כן,גרסת ההצעה; כל שינוי בתנאים מחייב גרסה ואישורים חדשים.,>=1,,
+retention_cases,reason_code,string,כן,סיבת הפנייה; דחיית הלקוח נפרדת מדחיית נציג.,CUSTOMER_DECLINED,,
+retention_cases,decline_reason,string nullable,לא,הסיבה כפי שנמסרה; null אם לא נמסרה.,,,
+retention_cases,case_status,string,כן,מצב הטיפול וההיתר לפנות.,OPEN | WAITING_CONTACT_PERMISSION | CONTACT_BLOCKED | IN_PROGRESS | CLOSED,,
+retention_cases,follow_up_permission,string,כן,רשות לשיחת המשך.,UNKNOWN | ALLOWED | DENIED,,
+retention_cases,do_not_contact,boolean,כן,בקשה שלא ליצור קשר גוברת על המשך השיחה.,,,
+retention_cases,preferred_channel,string,כן,ערוץ בהתאם להעדפה ולהרשאה.,,,
+retention_cases,requested_callback_at,timestamp UTC nullable,לא,"מועד שהלקוח ביקש לשיחה, אם ביקש.",,,
+retention_cases,due_at,timestamp UTC nullable,לא,מועד טיפול/שיחה; אין לתזמן פנייה חסומה.,,,
+retention_cases,created_at,timestamp UTC,כן,זמן פתיחת הפנייה.,,,
+retention_cases,updated_at,timestamp UTC,כן,זמן העדכון האחרון.,,,
+retention_cases,service_summary,string,כן,"סיכום השיחה, ההצעה, נתוני השימוש והעלות ופניות השירות הרלוונטיות, עם מקורות להמשך טיפול.",,,
+plan_change_orders,change_order_id,string,כן,מזהה בקשת שינוי השיוך.,unique,,
+plan_change_orders,operation_id,string,כן,מזהה פעולה יציב לאירוע התפעולי.,unique,,
+plan_change_orders,customer_id,string,כן,מזהה לקוח ההדגמה.,,customers.customer_id,C001
+plan_change_orders,product_id,string,כן,מזהה שירות; נפרד מתוכנית התמחור.,,products.product_id,P01
+plan_change_orders,old_assignment_id,string,כן,השיוך הישן; אין לשנות את היסטוריית החיובים שלו.,,customer_products.assignment_id,
+plan_change_orders,new_assignment_id,string,כן,מזהה שמור לשיוך החדש המתוזמן; אינו פעיל לפני effective_at.,,customer_products.assignment_id,
+plan_change_orders,old_plan_id,string,כן,התוכנית שממנה עוברים.,,pricing_plans.plan_id,
+plan_change_orders,new_plan_id,string,כן,התוכנית שאליה עוברים.,,pricing_plans.plan_id,
+plan_change_orders,offer_id,string,כן,מזהה ההצעה המדויקת.,,offers.offer_id,
+plan_change_orders,offer_version,integer,כן,גרסת ההצעה; כל שינוי בתנאים מחייב גרסה ואישורים חדשים.,>=1,,
+plan_change_orders,customer_acceptance_reference,string,כן,אסמכתת הסכמת הלקוח לגרסת ההצעה.,,human_decisions.evidence_reference,
+plan_change_orders,actor_rep_id,string,כן,הנציג המאומת שאישר את גרסת ההצעה; מזוהה מתוך אישורו המקורי בצד השרת.,,service_representatives.representative_id,
+plan_change_orders,effective_at,timestamp UTC,כן,תחילת החודש הבא. גבול משותף לסוף השיוך הישן ולתחילת החדש.,,,2027-01-01T00:00:00Z
+plan_change_orders,status,string,כן,מצב בקשת השינוי; אין חיוב מיידי בעת SCHEDULED.,SCHEDULED | APPLIED | CANCELLED | FAILED,,
+plan_change_orders,requested_at,timestamp UTC,כן,מועד קבלת ההוראה המאושרת.,,,
+plan_change_orders,applied_at,timestamp UTC nullable,לא,מועד החלת השינוי בפועל; ריק לפני ההחלה.,,,
+plan_change_orders,idempotency_key,string,כן,מפתח ניסיון חוזר; פעולה זהה אינה יוצרת שינוי נוסף.,unique,,
+plan_change_orders,catalog_version,string,כן,גרסת קטלוג התמחור להצעה או לחיוב.,,,2026.09.1
+plan_change_orders,terms_version,string,כן,גרסת תנאי המוצר.,,,2026.09.1
+plan_change_orders,expected_assignment_version,integer,כן,גרסת השיוך הישן שנבדקת אטומית לפני השינוי.,optimistic concurrency,,1

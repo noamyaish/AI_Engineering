@@ -1,0 +1,350 @@
+﻿table_name,field_name,data_type,description_he
+wallet_opening_balances,opening_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+wallet_opening_balances,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+wallet_opening_balances,wallet_id,string,מזהה ארנק הדגמה של הלקוח.
+wallet_opening_balances,currency,string,מטבע התרגיל: ILS בלבד.
+wallet_opening_balances,opening_balance_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+wallet_opening_balances,opened_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+wallet_opening_balances,counterparty_system_account,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+wallet_opening_balances,source,string,מקור סינתטי לצורכי לימוד; אינו אישור או פעולה אמיתיים.
+payment_history,transaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,event_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,transaction_type,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+payment_history,transfer_version,integer,גרסת בקשת ההעברה; שני האישורים חלים על הסכום והנמען של גרסה זו.
+payment_history,sender_customer_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,sender_wallet_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,receiver_customer_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,receiver_wallet_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+payment_history,amount_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+payment_history,currency,string,מטבע התרגיל: ILS בלבד.
+payment_history,initiated_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+payment_history,sender_approved_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+payment_history,recipient_approved_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+payment_history,posted_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+payment_history,status,string,מצב הרשומה; הערכים המותרים מתועדים ב־README.
+payment_history,sender_approval_reference,string,אסמכתה להחלטה על הרשומה והגרסה; בהיסטוריית ההדגמה סינתטית בלבד.
+payment_history,recipient_approval_reference,string,אסמכתה להחלטה על הרשומה והגרסה; בהיסטוריית ההדגמה סינתטית בלבד.
+payment_history,approved_amount_agorot,integer,סכום הקרן שהמקבל אישר; זהה ל־amount_agorot באותה גרסת העברה.
+payment_history,sender_approved_total_agorot,integer,סכום הקרן והעמלה שאושר בידי השולח; בהיסטוריה זו זו אסמכתה סינתטית בלבד.
+payment_history,service_purchase_id,string,purchase_id של אירוע P01 קיים בנתוני הבסיס המצורפים לפרויקט. אין ליצור אותו מחדש בעת הייבוא.
+payment_history,service_event_id,string,event_id של אירוע השירות המקושר; שומרים מזהה זה לצורך מניעת כפילות.
+payment_history,historical_fee_agorot,integer,עמלת השירות המקושרת בלבד; אין להפחית אותה שוב מעבר לייבוא אירוע P01.
+payment_history,initiated_by_customer_id,string,מזהה השולח בנתוני ההדגמה; בזמן ריצה זהות המבצע נקבעת בשרת.
+payment_history,idempotency_key,string,מפתח יציב לפעולה; ניסיון חוזר אינו יוצר רישום נוסף.
+payment_history,source,string,מקור סינתטי לצורכי לימוד; אינו אישור או פעולה אמיתיים.
+payment_history,fee_import_policy,string,USE_LINKED_SERVICE_EVENT_ONCE: ייבוא קרן ההעברה לצד חיוב השירות המקורי פעם אחת.
+deposit_products,deposit_product_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_products,product_name,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,product_version,string,גרסת תנאי הפיקדון הנעולה בעת פתיחתו.
+deposit_products,currency,string,מטבע התרגיל: ILS בלבד.
+deposit_products,term_days,integer,משך הנעילה ביממות UTC; מועד פירעון הוא מועד פתיחה ועוד משך זה.
+deposit_products,annual_rate_bps,integer,ריבית שנתית בנקודות בסיס; 365 נקודות בסיס פירושן 3.65% בתרגיל.
+deposit_products,min_principal_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+deposit_products,max_principal_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+deposit_products,interest_method,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,rounding_mode,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,early_withdrawal_allowed,boolean,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,auto_renewal,boolean,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,simulated_tax_rate_bps,integer,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,rate_fixed_at_open,boolean,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,eligible_account_status,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,valid_from,date inclusive,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,valid_to,date inclusive,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_products,active,boolean,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+liquidity_preferences,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+liquidity_preferences,preference_version,integer,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+liquidity_preferences,recorded_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+liquidity_preferences,minimum_liquid_balance_agorot,integer,"רצפת נזילות שהלקוח הצהיר עליה, מעבר להתחייבויות הידועות הנפרדות."
+liquidity_preferences,allow_locked_deposit,boolean,האם הלקוח הסכים לבחון נעילת כסף; null פירושו לא נשאל/לא ידוע.
+liquidity_preferences,max_lock_days,integer,משך נעילה מרבי שהלקוח הצהיר עליו; אפס עם allow=false פירושו ללא נעילה.
+liquidity_preferences,known_upcoming_obligation_agorot,integer,"הוצאה עתידית ידועה ומוצהרת; null לא ידוע, ואפס הצהרה מפורשת שאין הוצאה כזו."
+liquidity_preferences,known_obligation_due_at,timestamp UTC,"מועד ההוצאה המוצהרת, לא תאריך משוער שהמודל המציא."
+liquidity_preferences,liquidity_floor_excludes_known_obligations,boolean,"true מציין שהרצפה וההוצאה המוצהרת נפרדות, כדי למנוע פרשנות כפולה."
+liquidity_preferences,source,string,מקור סינתטי לצורכי לימוד; אינו אישור או פעולה אמיתיים.
+liquidity_preferences,statement_he,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_positions,deposit_position_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+deposit_positions,wallet_id,string,מזהה ארנק הדגמה של הלקוח.
+deposit_positions,deposit_product_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,product_version,string,גרסת תנאי הפיקדון הנעולה בעת פתיחתו.
+deposit_positions,principal_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+deposit_positions,annual_rate_bps,integer,ריבית שנתית בנקודות בסיס; 365 נקודות בסיס פירושן 3.65% בתרגיל.
+deposit_positions,term_days,integer,משך הנעילה ביממות UTC; מועד פירעון הוא מועד פתיחה ועוד משך זה.
+deposit_positions,currency,string,מטבע התרגיל: ILS בלבד.
+deposit_positions,opened_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+deposit_positions,matures_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+deposit_positions,status,string,OPEN לאחר פתיחה מוצלחת; MATURED לאחר פירעון מוצלח פעם אחת.
+deposit_positions,maturity_interest_agorot,integer,"ריבית חוזית שנקבעת וננעלת בפתיחה, באגורות ובעיגול `HALF_UP`. לפני הפירעון היא אינה נזילה, אך נשמר עבורה מקום בתקרת הכספים לפי כלל מעבדה שמרני; בפירעון משחררים את המקום ומזכים אותה אטומית."
+deposit_positions,closed_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+deposit_positions,source_offer_id,string,מזהה ההצעה המדויקת שאליה שייכים האישורים.
+deposit_positions,source_offer_version,integer,גרסת ההצעה שאושרה; שינוי תנאים מחייב אישור לגרסה החדשה.
+deposit_positions,representative_approval_reference,string,אסמכתה לאישור נציג מורשה של גרסת ההצעה.
+deposit_positions,customer_acceptance_reference,string,אסמכתה להסכמת הלקוח; אינה נלמדת מהסכמה שיווקית כללית.
+deposit_positions,actor_rep_id,string,הנציג מתוך האישור המאומת; אינו נקבע באמצעות טקסט הסוכן.
+deposit_positions,created_by_actor_id,string,"מזהה המבצע המזוהה במערכת, לצורכי ביקורת."
+deposit_positions,liquidity_preference_version,integer,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+deposit_positions,opening_transaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,maturity_transaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,opening_operation_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,maturity_operation_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+deposit_positions,idempotency_key,string,מפתח יציב לפעולה; ניסיון חוזר אינו יוצר רישום נוסף.
+deposit_positions,row_version,integer,גרסה לצורך בדיקת שינוי מקביל; השרת בודק מול הגרסה הצפויה.
+transfer_requests,transfer_request_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,transfer_version,integer,גרסת בקשת ההעברה; שני האישורים חלים על הסכום והנמען של גרסה זו.
+transfer_requests,sender_customer_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,sender_wallet_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,receiver_customer_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,receiver_wallet_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,amount_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+transfer_requests,quoted_fee_agorot,integer,"עמלת השולח בפרופיל `BIT_P2P`: אפס. עמלת מקבל, אם קיימת, מתועדת בשדות נפרדים ונצברת לחיוב חודשי."
+transfer_requests,reserved_total_agorot,integer,"קרן ההעברה בלבד בפרופיל `BIT_P2P`, מפני שעמלת השולח אפס. אין לכלול בהחזקת השולח עמלת מקבל."
+transfer_requests,currency,string,מטבע התרגיל: ILS בלבד.
+transfer_requests,status,string,"PENDING_RECIPIENT, REVIEW_REQUIRED, POSTED, REJECTED, CANCELLED, EXPIRED, BLOCKED. בזמן REVIEW_REQUIRED אין תנועת כסף; החזקה קיימת נשארת ACTIVE עד הכרעה או TTL. BLOCKED משחרר החזקה קיימת."
+transfer_requests,created_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+transfer_requests,expires_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+transfer_requests,sender_approved_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+transfer_requests,sender_approval_reference,string,אסמכתה להחלטה על הרשומה והגרסה; בהיסטוריית ההדגמה סינתטית בלבד.
+transfer_requests,recipient_decided_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+transfer_requests,recipient_decision,string,נתון מוגדר בחוזה הטבלה ובמסמכי המוצר; אינו מחושב באמצעות ניחוש של מודל שפה.
+transfer_requests,recipient_approval_reference,string,אסמכתה להחלטה על הרשומה והגרסה; בהיסטוריית ההדגמה סינתטית בלבד.
+transfer_requests,recipient_approved_amount_agorot,integer,סכום הקרן שאושר מפורשות בידי המקבל עבור אותה גרסה.
+transfer_requests,hold_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,posted_transaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,idempotency_key,string,מפתח יציב לפעולה; ניסיון חוזר אינו יוצר רישום נוסף.
+transfer_requests,operation_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+transfer_requests,row_version,integer,גרסה לצורך בדיקת שינוי מקביל; השרת בודק מול הגרסה הצפויה.
+wallet_holds,hold_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+wallet_holds,transfer_request_id,string nullable,"מזהה בקשת העברה; נדרש רק כאשר `operation_type=TRANSFER`, וריק במשיכה. בדיוק אחד מקישורי ההעברה והמשיכה חייב להיות מלא."
+wallet_holds,transfer_version,integer nullable,"גרסת ההעברה שאושרה; נדרשת רק כאשר `operation_type=TRANSFER`, וריקה במשיכה."
+wallet_holds,wallet_id,string,מזהה ארנק הדגמה של הלקוח.
+wallet_holds,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+wallet_holds,principal_agorot,integer,סכום באגורות שלמות; אין להשתמש ב־float לחישוב כסף.
+wallet_holds,fee_agorot,integer,בפעולות ההעברה החדשות בפרופיל `BIT_P2P` ובמשיכת הבסיס העמלה בהחזקה היא אפס. חיובי היסטוריה נשמרים בפרופיל נפרד.
+wallet_holds,held_amount_agorot,integer,קרן ועוד עמלה שאושרו לגרסת הפעולה. החזקה פעילה מקטינה יתרה זמינה בלבד ונצרכת או משתחררת פעם אחת.
+wallet_holds,currency,string,מטבע התרגיל: ILS בלבד.
+wallet_holds,status,string,"ACTIVE, CONSUMED, RELEASED; החזקה אינה מפחיתה יתרה רשומה."
+wallet_holds,held_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+wallet_holds,expires_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+wallet_holds,released_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+wallet_holds,release_reason,string,"סיבת שחרור כגון REJECTED, CANCELLED, EXPIRED, BLOCKED; POSTED צורך את ההחזקה."
+wallet_holds,posting_transaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+wallet_holds,idempotency_key,string,מפתח יציב לפעולה; ניסיון חוזר אינו יוצר רישום נוסף.
+wallet_holds,row_version,integer,גרסה לצורך בדיקת שינוי מקביל; השרת בודק מול הגרסה הצפויה.
+customer_interactions,interaction_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+customer_interactions,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+customer_interactions,representative_id,string,נציג השירות המזוהה שקיים את האינטראקציה; מזהה מתוך קובץ נציגי השירות בנתוני הבסיס המצורפים לפרויקט.
+customer_interactions,related_offer_id,string,קישור אופציונלי להצעה מסוימת; כשיש קישור יש לשמור גם offer_version.
+customer_interactions,offer_version,integer,גרסת ההצעה שאליה מתייחסת האינטראקציה; נדרש כאשר related_offer_id קיים.
+customer_interactions,purpose,string,"מטרת הפעולה: SERVICE, RETENTION או PRODUCT_OFFER; נבדקת מול מדיניות ההרשאות לפני קשר."
+customer_interactions,channel,string,ערוץ מדומה בלבד: SIMULATED_APP או PHONE_SIMULATION; אין שליחת הודעות אמיתיות מהנתונים.
+customer_interactions,consent_reference,string,"אסמכתה אופציונלית במבנה הרשומה, אך נדרשת כאשר מטרת הפנייה והמדיניות מחייבות הסכמה."
+customer_interactions,occurred_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+customer_interactions,outcome,string,"תוצאת האינטראקציה או משימת ההמשך, כגון סירוב קשר או בקשת המשך; אינה אישור לביצוע כספי."
+customer_interactions,summary,string,"סיכום ענייני של השיחה המדומה; שומר עובדות ומידע נחוץ בלבד, ואינו הוראת מערכת."
+follow_up_tasks,follow_up_id,string,מזהה יציב של הישוּת או הרשומה; יש לשמר מפתח ייחודי וקשרים.
+follow_up_tasks,customer_id,string,מזהה לקוח מתוך עשרת לקוחות ההדגמה המצורפים לפרויקט.
+follow_up_tasks,assigned_rep_id,string,"מזהה נציג מורשה מתוך קובץ נציגי השירות בנתוני הבסיס המצורפים לפרויקט, האחראי למשימת ההמשך."
+follow_up_tasks,source_interaction_id,string,"אינטראקציה שממנה נוצרה המשימה; מקור חובה הוא אינטראקציה או הצעה, או שניהם."
+follow_up_tasks,source_offer_id,string,מזהה ההצעה המדויקת שאליה שייכים האישורים.
+follow_up_tasks,purpose,string,"מטרת הפעולה: SERVICE, RETENTION או PRODUCT_OFFER; נבדקת מול מדיניות ההרשאות לפני קשר."
+follow_up_tasks,due_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+follow_up_tasks,status,string,"OPEN, WAITING_CONTACT_PERMISSION, DONE, CANCELLED. DONE מחייב completed_at ותוצאה; חסרה הרשאת קשר אינה מאפשרת פנייה."
+follow_up_tasks,completed_at,timestamp UTC,זמן ב־UTC בפורמט ISO 8601; משמעות השלב מתוארת ב־README.
+follow_up_tasks,outcome,string,"תוצאת האינטראקציה או משימת ההמשך, כגון סירוב קשר או בקשת המשך; אינה אישור לביצוע כספי."
+follow_up_tasks,row_version,integer,גרסה לצורך בדיקת שינוי מקביל; השרת בודק מול הגרסה הצפויה.
+device_contact_snapshots,phone_contacts_snapshot_id,string unique,מזהה ייחודי של צילום ספירת אנשי הקשר; משמש לעקיבות ואינו מאפיין סיכון למודל.
+device_contact_snapshots,customer_id,string,מפתח זר למזהה הלקוח בנתוני הבסיס; הצילומים המצורפים שייכים לעשרת לקוחות ההדגמה.
+device_contact_snapshots,phone_contacts_count,integer nullable,ספירת אנשי קשר סינתטית. מספר שלם שאינו שלילי כאשר המצב הוא `OBSERVED`; אפס הוא תצפית תקפה. במצבים `PERMISSION_DENIED` ו־`UNAVAILABLE` הערך חייב להיות `null`. אין להחליף חסר באפס.
+device_contact_snapshots,phone_contacts_status,enum,מצב זמינות המידע: `OBSERVED` או `PERMISSION_DENIED` או `UNAVAILABLE`. מטא־נתון לפירוש חסרים; אינו מאפיין סיכון ואינו עילת חסימה אוטומטית.
+device_contact_snapshots,phone_contacts_source,string,"מקור קבוע: `SYNTHETIC_DEVICE_CONTACTS_SNAPSHOT`. ספירה סינתטית בלבד, בלי שמות, מספרי טלפון או רשימת קשרים; מטא־נתון לעקיבות."
+device_contact_snapshots,phone_contacts_observed_at,timestamp UTC,זמן התצפית או תיעוד אי־הזמינות. חייב להיות קטן או שווה לזמן זמינות הצילום; מטא־נתון לעקיבות שאינו מאפיין סיכון.
+device_contact_snapshots,phone_contacts_available_at,timestamp UTC,זמן זמינות הצילום במערכת. שימוש במועד חיתוך מותר רק אם `phone_contacts_observed_at <= phone_contacts_available_at <= feature_cutoff_at`; מטא־נתון שאינו מאפיין סיכון.
+withdrawal_requests,withdrawal_request_id,string unique,מזהה ייחודי של הוראת משיכה מדומה.
+withdrawal_requests,operation_id,string unique,"מזהה הפעולה היציב לקישור לבדיקת סיכון, החזקה, יומן חשבונאי ואירועים."
+withdrawal_requests,operation_type,enum,ערך קבוע `WITHDRAWAL`; בדיקות הסיכון מקושרות לאותו מזהה ולאותה גרסה.
+withdrawal_requests,withdrawal_version,integer,"גרסה חיובית של הבקשה. שינוי סכום, מקור מימון או תנאים מחייב גרסה ואישור חדשים; `operation_version` בבדיקת הסיכון חייב להתאים לגרסה זו."
+withdrawal_requests,customer_id,string,מזהה בעל הארנק; מפתח זר ללקוחות המצורפים.
+withdrawal_requests,wallet_id,string,הארנק שממנו נמשכים הכספים; חייב להיות בבעלות הלקוח המאומת.
+withdrawal_requests,amount_agorot,integer,סכום משיכה חיובי באגורות שלמות שאינו עולה על היתרה הזמינה בעת יצירת ההחזקה. בעת הרישום בודקים שההחזקה התקפה מכסה אותו ושיתרת הארנק מכסה אותה ואת יתר ההחזקות; אין להפחית את ההחזקה העצמית פעמיים.
+withdrawal_requests,quoted_fee_agorot,integer,עמלת המשיכה היא אפס במסלול הבסיס המדומה.
+withdrawal_requests,reserved_total_agorot,integer,הסכום שאושר ומוחזק: סכום המשיכה ועוד העמלה; במסלול הבסיס שווה לסכום המשיכה.
+withdrawal_requests,currency,enum,מטבע קבוע `ILS`.
+withdrawal_requests,destination_system_account,enum,חשבון יעד מדומה קבוע `SYS-WITHDRAWAL-EXTERNAL`; אין פרטי בנק או שילוב עם מערכת חיצונית אמיתית.
+withdrawal_requests,funding_source_type,enum,מקור המימון שנבחר לגרסת הבקשה: `WALLET` או `CARD` או `DEPOSIT`. ההוצאה מתבצעת תמיד מהיתרה הזמינה בארנק לאחר השלמת המימון הדרוש.
+withdrawal_requests,funding_source_id,string,"מזהה הארנק, הכרטיס הסינתטי או הפיקדון בהתאם לסוג המקור; המערכת מאמתת בעלות והתאמה ללקוח."
+withdrawal_requests,funding_operation_id,string nullable,מזהה פעולת מימון מאושרת מכרטיס או פעולת הפירעון היחידה של פיקדון; ריק כאשר המקור הוא יתרת הארנק. אין לספור מקור שכבר זיכה את הארנק פעם נוספת.
+withdrawal_requests,status,enum,"מצבי הבקשה: `AWAITING_CONFIRMATION`, `REVIEW_REQUIRED`, `POSTED`, `REJECTED`, `CANCELLED`, `EXPIRED`."
+withdrawal_requests,created_at,timestamp UTC,זמן יצירת גרסת הבקשה.
+withdrawal_requests,expires_at,timestamp UTC,גבול התוקף של הבקשה וההחזקה; בדיקה אנושית אינה מאריכה אותו אוטומטית.
+withdrawal_requests,owner_approved_at,timestamp UTC nullable,זמן אישור מפורש של בעל הארנק לגרסה ולסכום המדויקים; נדרש לפני יצירת החזקה.
+withdrawal_requests,owner_approval_reference,string nullable,אסמכתת אישור מזוהה של בעל הארנק. טקסט של הסוכן אינו הרשאה.
+withdrawal_requests,owner_approved_amount_agorot,integer nullable,סכום המשיכה המדויק שאושר בגרסה זו; חייב להתאים לסכום הבקשה.
+withdrawal_requests,owner_approved_total_agorot,integer nullable,סך המשיכה והעמלה שאושר; חייב להתאים לסכום ההחזקה.
+withdrawal_requests,fraud_assessment_id,string nullable,"קישור אל `fraud_risk_assessments.assessment_id` באותו `operation_id` ובאותה גרסה. משיכה מקבלת `REVIEW`, ציון חסר וסיבה `UNSUPPORTED_OPERATION`."
+withdrawal_requests,fraud_review_id,string nullable,קישור אל `fraud_reviews.review_id`. רישום משיכה מחייב בדיקה מורשית שהסתיימה בהחלטת `ALLOW` לגרסה המדויקת.
+withdrawal_requests,hold_id,string nullable,"קישור להחזקה הפעילה שנוצרה לאחר אישור הבעלים; נצרכת פעם אחת עם הרישום ומשתחררת בדחייה, בביטול או בפקיעה."
+withdrawal_requests,posted_transaction_id,string nullable,מזהה טרנזקציה מאוזנת ביומן החשבונאי בזמן ריצה; נדרש לאחר רישום מוצלח ומוגן מכפל.
+withdrawal_requests,posted_at,timestamp UTC nullable,זמן רישום מוצלח; נדרש רק כאשר המצב הוא `POSTED`.
+withdrawal_requests,idempotency_key,string unique,"מפתח פעולה יציב; ניסיון חוזר לא יוצר משיכה, החזקה או רישום נוסף."
+withdrawal_requests,row_version,integer,גרסת רשומה חיובית לבקרה על עדכונים מקבילים.
+synthetic_cards,card_id,string unique,"מזהה כרטיס סינתטי, אחד לכל לקוח הדגמה; אינו מספר כרטיס אמיתי."
+synthetic_cards,customer_id,string,מזהה הבעלים מתוך עשרת לקוחות ההדגמה; מקור המימון זמין רק לבעלים המאומת.
+synthetic_cards,card_token,string unique,"מזהה אטום סינתטי לשער המדומה. אין מספר כרטיס, קוד אבטחה, תוקף או פרטי כרטיס אמיתיים."
+synthetic_cards,status,enum,מצב הכרטיס: `ACTIVE` או `INACTIVE`; כל עשרת כרטיסי הבסיס פעילים.
+synthetic_cards,currency,enum,מטבע קבוע `ILS`.
+synthetic_cards,credit_limit_agorot,integer,מסגרת סינתטית שאינה שלילית. בכל רשומת בסיס המסגרת היא 500000 אגורות.
+synthetic_cards,used_credit_agorot,integer,ניצול מסגרת שאושר בשער המדומה; אפס בתחילת ההדגמה. אישור חיוב מעביר סכום מהחזקה לניצול פעם אחת.
+synthetic_cards,held_credit_agorot,integer,מסגרת השמורה לבקשות מימון שנשלחו או ממתינות לתוצאה; אפס בתחילת ההדגמה. נבדקת אטומית כדי למנוע חריגה בבקשות מקבילות.
+synthetic_cards,row_version,integer,גרסת הרשומה לבקרה על שינויים מקבילים; גרסת הבסיס היא 1.
+synthetic_cards,recorded_at,timestamp UTC,זמן יצירת רשומת הכרטיס הסינתטי.
+synthetic_cards,source,enum,ערך קבוע `SYNTHETIC_CARD_FIXTURE`; יצירת הרשומה אינה מזכה את הארנק.
+card_funding_requests,card_funding_request_id,string unique,מזהה בקשת מימון הארנק באמצעות כרטיס סינתטי.
+card_funding_requests,operation_id,string unique,"מזהה פעולת המימון לקישור לבקשת ההוצאה, לאישור השער ולרישום החשבונאי."
+card_funding_requests,operation_type,enum,ערך קבוע `CARD_FUNDING`. זו פעולת מימון תפעולית בשער מדומה; מודל ההונאות של העברות אינו מוחל עליה.
+card_funding_requests,funding_version,integer,גרסה חיובית של בקשת המימון. שינוי כרטיס או סכום מחייב אישור בעלים לגרסה החדשה.
+card_funding_requests,customer_id,string,מזהה הבעלים המאומת של הכרטיס ושל ארנק היעד.
+card_funding_requests,wallet_id,string,ארנק הלקוח שיזוכה רק לאחר אישור חיוב מפורש מן השער המדומה.
+card_funding_requests,card_id,string,מפתח זר לכרטיס סינתטי פעיל בבעלות הלקוח.
+card_funding_requests,expected_card_version,integer,גרסת הכרטיס שנבדקת אטומית בעת שמירת המסגרת; גרסה שהשתנתה מחייבת קריאה חוזרת ובדיקה.
+card_funding_requests,amount_agorot,integer,סכום מימון חיובי באגורות שלמות שאינו עולה על המסגרת הזמינה בעת שמירתה.
+card_funding_requests,currency,enum,מטבע קבוע `ILS`; חייב להתאים לכרטיס ולארנק.
+card_funding_requests,status,enum,"מצבים: `AWAITING_CONFIRMATION`, `PENDING_GATEWAY`, `RECONCILIATION_REQUIRED`, `GATEWAY_CONFIRMED`, `POSTED`, `DECLINED`, `CANCELLED`, `EXPIRED`."
+card_funding_requests,created_at,timestamp UTC,זמן יצירת גרסת הבקשה.
+card_funding_requests,expires_at,timestamp UTC,סוף הזמן לקבלת אישור ולשליחת חיוב חדש. פקיעה אינה מבטלת חיוב שכבר אושר ואינה מתירה שחרור מסגרת כאשר תוצאתו עדיין לא ידועה.
+card_funding_requests,owner_approved_at,timestamp UTC nullable,זמן אישור מפורש של בעל הכרטיס לסכום ולגרסה; נדרש לפני שליחה לשער המדומה.
+card_funding_requests,owner_approval_reference,string nullable,אסמכתת אישור בעל הכרטיס בסביבת ההדגמה; אינה הרשאת חיוב בעולם האמיתי.
+card_funding_requests,owner_approved_amount_agorot,integer nullable,הסכום שאושר בגרסה זו; חייב להיות זהה לסכום המימון.
+card_funding_requests,reserved_credit_agorot,integer,"סכום המסגרת ששמור לבקשה; שווה לסכום המימון בזמן ההמתנה לתוצאה, ולא יוצר זיכוי ארנק."
+card_funding_requests,gateway_idempotency_key,string unique,מפתח יציב לגרסה המדויקת הנשלח בכל ניסיון חוזר לשער; מונע חיובים חוזרים.
+card_funding_requests,gateway_reference,string unique nullable,אסמכתת השער המדומה. אותה הצלחה ניתנת לרישום בארנק פעם אחת בלבד.
+card_funding_requests,gateway_status,enum,"תוצאת שער: `NOT_REQUESTED`, `PENDING`, `CONFIRMED`, `DECLINED`, `UNKNOWN`. תוצאה לא ידועה מחייבת בירור לפי אותו מפתח פעולה."
+card_funding_requests,gateway_confirmed_at,timestamp UTC nullable,זמן אישור חיוב מפורש של השער; נדרש לפני רישום זיכוי הארנק.
+card_funding_requests,gateway_decline_reason,string nullable,סיבת דחייה כפי שהוחזרה מהשער המדומה; אין להמציא תוצאה במקרה של חוסר מענה.
+card_funding_requests,posted_transaction_id,string unique nullable,"טרנזקציית הזיכוי המאוזנת ביומן בזמן ריצה, מול `SYS-CARD-FUNDING`; אותה אסמכתת חיוב לא תזכה פעמיים."
+card_funding_requests,posted_at,timestamp UTC nullable,זמן זיכוי הארנק; נדרש רק במצב `POSTED`.
+card_funding_requests,idempotency_key,string unique,מפתח יציב בשירות התפעולי; ניסיון חוזר או הודעה חוזרת מן השער אינם יוצרים פעולה נוספת.
+card_funding_requests,row_version,integer,גרסת רשומה חיובית לבקרה על עדכונים מקבילים.
+wallet_holds,operation_id,string,"מזהה בקשת ההעברה או המשיכה שההחזקה משרתת; קישור לפעולה ולגרסתה, לצורך מניעת שימוש כפול."
+wallet_holds,operation_type,enum,סוג הפעולה: `TRANSFER` או `WITHDRAWAL`. מחייב זוג מזהה וגרסה מתאים לפי הסוג.
+wallet_holds,withdrawal_request_id,string nullable,"מזהה הוראת המשיכה; נדרש רק כאשר סוג הפעולה הוא `WITHDRAWAL`, וריק בהעברה."
+wallet_holds,withdrawal_version,integer nullable,גרסת המשיכה שאישר הבעלים; נדרשת רק במשיכה. אינה ניתנת להחלפה בגרסה אחרת ללא אישור והחזקה חדשים.
+transfer_requests,funding_source_type,enum,מקור המימון שנבחר לגרסת הבקשה: `WALLET` או `CARD` או `DEPOSIT`. ההוצאה מתבצעת תמיד מהיתרה הזמינה בארנק לאחר השלמת המימון הדרוש.
+transfer_requests,funding_source_id,string,"מזהה הארנק, הכרטיס הסינתטי או הפיקדון בהתאם לסוג המקור; המערכת מאמתת בעלות והתאמה ללקוח."
+transfer_requests,funding_operation_id,string nullable,מזהה פעולת מימון מאושרת מכרטיס או פעולת הפירעון היחידה של פיקדון; ריק כאשר המקור הוא יתרת הארנק. אין לספור מקור שכבר זיכה את הארנק פעם נוספת.
+fee_policy_versions,fee_policy_version,string unique,מזהה גרסת מדיניות עמלה; נשמר בכל צבירה ומאפשר שחזור גם לאחר שינוי שיעור.
+fee_policy_versions,pricing_profile,enum,פרופיל קבוע `BIT_P2P`; אינו חל על ייבוא ההיסטוריה בפרופיל `LEGACY_SERVICE_LAB`.
+fee_policy_versions,effective_from,timestamp UTC,"תחילת התוקף, כלולה; תואמת לחצות בתאריך העסקי לפי שעון ישראל."
+fee_policy_versions,effective_to,timestamp UTC nullable,"סוף התוקף, אינו כלול; ערך חסר מציין סוף פתוח."
+fee_policy_versions,effective_from_business_date,date,תאריך תחילת התוקף המקומי; מועד האימוץ במעבדה בגרסה הראשונה.
+fee_policy_versions,effective_to_business_date,date nullable,תאריך סוף התוקף המקומי שאינו כלול.
+fee_policy_versions,business_timezone,string,"אזור הזמן העסקי: `Asia/Jerusalem`; חישוב גבולות יום, חודש ושנה נעשה בו."
+fee_policy_versions,sender_fee_agorot,integer,עמלת השולח להעברה חדשה היא אפס.
+fee_policy_versions,recipient_annual_free_threshold_agorot,integer,סף קבלות שנתי פטור: 2500000 אגורות; רק העודף החדש בכל העברה חייב.
+fee_policy_versions,recipient_fee_rate,decimal string,שיעור מדויק כערך עשרוני: `0.008` או `0.011`. יש לפרש באמצעות חשבון עשרוני מדויק.
+fee_policy_versions,rounding_mode,enum,כלל המעבדה: `ROUND_HALF_UP_TO_AGORA` על כל סכום עמלה שנצבר בעת רישום העברה.
+fee_policy_versions,collection_day_of_month,integer,יום הגבייה בחודש העוקב הוא 5 בחוזה המעבדה; במקור הרשמי המועד מתואר ככלל.
+fee_policy_versions,collection_local_time,time,שעת הגבייה במעבדה היא `09:00:00` בשעון העסקי; זו בחירת תרגיל.
+fee_policy_versions,default_collection_method,enum,ברירת מחדל `CARD`; ניתן לבחור `WALLET` לפי הרשאה תקפה ויתרה זמינה.
+fee_policy_versions,source_url,url,כתובת המקור לשיעור המצוין; יש לפרש יחד עם סוג המקור ומצב האימות.
+fee_policy_versions,official_reference_url,url,עמוד השאלות הרשמי להשוואה; הפניה אליו אינה מאמתת את שיעור השינוי המדווח לשנת 2027.
+fee_policy_versions,source_kind,enum,סוג מקור: `OFFICIAL_FAQ` או `NEWS_REPORT_OF_BANK_MESSAGE`.
+fee_policy_versions,verification_status,enum,מצב אימות: `OFFICIAL_CURRENT_RATE` או `REPORTED_NOT_OFFICIALLY_VERIFIED`.
+fee_policy_versions,source_checked_at,timestamp UTC,מועד בדיקת המקורות עבור חומרי הפרויקט.
+fee_policy_versions,lab_adopted,boolean,הגרסה אומצה במפורש לתרחיש המעבדה; אינה עדכון אוטומטי של שירות אמיתי.
+fee_policy_versions,source_note_he,string,"הסבר בעברית למקור, לתוקף ולמגבלות האימות."
+activity_limit_versions,activity_limit_version,string unique,מזהה גרסת מגבלות פעילות שנבחרת לפי זמן הרישום ונשמרת עם הבקשה.
+activity_limit_versions,pricing_profile,enum,פרופיל קבוע `BIT_P2P`; מוני הפעילות אינם כוללים רשומות מהפרופיל ההיסטורי.
+activity_limit_versions,effective_from,timestamp UTC,"תחילת תוקף גרסת המגבלות, כלולה."
+activity_limit_versions,effective_to,timestamp UTC nullable,סוף תוקף שאינו כלול; ריק כאשר אין מועד סיום.
+activity_limit_versions,business_timezone,string,"אזור הזמן העסקי לחיתוך יום, חודש ושנה: `Asia/Jerusalem`."
+activity_limit_versions,daily_send_limit_agorot,integer,מגבלת קרן העברות מוצלחות ביום עסקי מקומי: 700000 אגורות.
+activity_limit_versions,monthly_send_limit_agorot,integer,מגבלת קרן העברות מוצלחות בחודש עסקי מקומי: 830000 אגורות.
+activity_limit_versions,first_posted_window_hours,integer,חלון של 24 שעות שעון מאז ההעברה המוצלחת הראשונה בפרופיל המעבדה; כולל אותה העברה. קיימת סתירה מול 48 שעות בחלק אחר של המקור.
+activity_limit_versions,first_posted_window_limit_agorot,integer,תקרת קרן מצטברת לחלון ההתחלתי: 100000 אגורות; נבדקת גם לפני ביצוע ההעברה הראשונה.
+activity_limit_versions,first_window_anchor,enum,עוגן קבוע `FIRST_SUCCESSFUL_POSTED_BIT_P2P`; ייבוא היסטורי ובקשה שנכשלה אינם מתחילים את החלון.
+activity_limit_versions,annual_receive_limit_agorot,integer,מגבלת קבלות מוצלחות ברוטו לשנה מקומית: 10000000 אגורות.
+activity_limit_versions,max_total_funds_agorot,integer,"תקרת מעבדה של 5000000 אגורות ליתרה הזמינה, לכסף מוחזק ולקרן פיקדונות פתוחים יחד; אין לספור החזקה פעמיים."
+activity_limit_versions,reserve_open_deposit_interest_capacity,boolean,"כלל מעבדה שמרני: שומרים מקום גם לריבית החוזית של פיקדונות פתוחים, כדי שפירעון יוכל לזכות אותה. זו קיבולת בלבד, לא כסף נזיל."
+activity_limit_versions,reserve_pending_card_funding_capacity,boolean,"שומרים קיבולת לא־כספית למימון מכרטיס שנשלח לשער וטרם נרשם, כדי שהצלחה מאוחרת לא תחרוג מהתקרה."
+activity_limit_versions,counter_scope,enum,"ערך קבוע `POSTED_BIT_P2P_ONLY`: רק קרן של העברות מוצלחות; עמלות, מימון, משיכה ופירעון אינם קבלות בין אנשים."
+activity_limit_versions,opening_counter_policy,enum,"ערך קבוע `ZERO_AT_RUNTIME_START_EXCLUDE_LEGACY`; הנחת תרחיש לימודי מפורשת, לא שחזור של שנה קלנדרית אמיתית מלאה."
+activity_limit_versions,limit_boundary_rule,enum,"ערך קבוע `ALLOW_EQUAL_BLOCK_GREATER`: סכום השווה לתקרה מותר, חריגה נחסמת."
+activity_limit_versions,source_url,url,עמוד השאלות הרשמי ששימש בסיס לפרמטרים.
+activity_limit_versions,source_checked_at,timestamp UTC,מועד בדיקת המקור.
+activity_limit_versions,verification_status,enum,ערך `LAB_ADOPTED_CONFIG_WITH_SOURCE_CONFLICTS`: הכרעה מפורשת של המעבדה בסתירות מקור.
+activity_limit_versions,source_note_he,string,תיעוד הסתירות וההנחות שנבחרו במפורש לתרחיש.
+fee_accruals,fee_accrual_id,string unique,"מזהה חישוב וצבירת עמלת מקבל, ייחודי להעברה מוצלחת ולגרסתה."
+fee_accruals,pricing_profile,enum,ערך קבוע `BIT_P2P`; לא נוצרת צבירה מייבוא ההיסטוריה.
+fee_accruals,recipient_customer_id,string,"מזהה המקבל החייב בעמלה על העודף החדש, אם קיים."
+fee_accruals,recipient_wallet_id,string,ארנק המקבל שזוכה במלוא קרן ההעברה; הצבירה אינה חיוב מזומן מיידי.
+fee_accruals,source_operation_id,string,פעולת ההעברה המקורית שכבר נרשמה בהצלחה.
+fee_accruals,source_operation_version,integer,גרסת ההעברה שהתקבלה ונרשמה; המפתח הייחודי מונע צבירה חוזרת.
+fee_accruals,source_transfer_request_id,string,קישור לבקשת ההעברה המקורית.
+fee_accruals,source_ledger_transaction_id,string,טרנזקציית הקרן המקורית; אינה טרנזקציה חדשה בגין הצבירה.
+fee_accruals,fee_policy_version,string,גרסת השיעור שנבחרה לפי מועד רישום ההעברה; נשמרת ללא חישוב מחדש בזמן גבייה.
+fee_accruals,business_timezone,string,אזור הזמן של שנת וחודש הצבירה: `Asia/Jerusalem`.
+fee_accruals,business_year,integer,שנת קבלת הכסף לפי השעון העסקי; המונה מתאפס בחצות המקומית של 1 בינואר.
+fee_accruals,business_month,year-month,חודש קבלת הכסף המקומי בתבנית `YYYY-MM`; קובע את חודש החשבונית.
+fee_accruals,received_amount_agorot,integer,"קרן ההעברה שהתקבלה בפועל, ברוטו ולפני עמלה."
+fee_accruals,annual_received_before_agorot,integer,"סך הקבלות המוצלחות בפרופיל ובשנה לפני ההעברה, תחת נעילה תפעולית."
+fee_accruals,annual_received_after_agorot,integer,הסכום המצטבר לאחר הוספת קרן ההעברה בדיוק פעם אחת.
+fee_accruals,free_threshold_agorot,integer,הסף הפטור שננעל מהמדיניות שנבחרה.
+fee_accruals,taxable_increment_agorot,integer,"רק התוספת החדשה מעל הסף: `max(0,C+A-T) - max(0,C-T)`."
+fee_accruals,applied_fee_rate,decimal string,השיעור העשרוני המקורי שננעל בעת הרישום; אין להחליפו בשיעור יום הגבייה.
+fee_accruals,fee_amount_agorot,integer,"העודף החדש כפול השיעור, מעוגל פעם אחת לאגורה לפי כלל המדיניות; יכול להיות אפס."
+fee_accruals,accrued_at,timestamp UTC,"זמן הרישום האטומי של ההעברה, המונה והצבירה."
+fee_accruals,status,enum,"מצבים: `NO_FEE` לסכום אפס, `ACCRUED`, `INVOICED`, `SETTLED`. צבירה אינה מצב ששולם."
+fee_accruals,fee_invoice_id,string nullable,קישור לחשבונית החודשית; כל צבירה חיובית נכללת לכל היותר בחשבונית אחת.
+fee_accruals,event_id,string unique,מזהה אירוע `FEE_ACCRUED` שאינו תנועת מזומן; נשמר באותה עסקה עם ההעברה.
+fee_accruals,idempotency_key,string unique,מפתח למניעת צבירה כפולה באותה העברה וגרסה.
+fee_accruals,row_version,integer,גרסה לבקרת שיוך לחשבונית וסגירת החוב; אין לשכתב את החישוב המקורי.
+fee_invoices,fee_invoice_id,string unique,"מזהה חשבונית עמלה; ייחודי למקבל, לפרופיל ולחודש העסקי."
+fee_invoices,pricing_profile,enum,פרופיל קבוע `BIT_P2P`.
+fee_invoices,customer_id,string,מזהה המקבל שהעמלות נצברו לחובתו.
+fee_invoices,wallet_id,string,"ארנק הלקוח, אם נבחר לשלם ממנו; אינו מזוכה בעקבות גביית עמלה מכרטיס."
+fee_invoices,business_month,year-month,חודש הצבירות המקומי בתבנית `YYYY-MM`.
+fee_invoices,business_timezone,string,אזור הזמן העסקי: `Asia/Jerusalem`.
+fee_invoices,period_start,timestamp UTC,"תחילת חודש הצבירה המקומי, כלולה."
+fee_invoices,period_end,timestamp UTC,"תחילת החודש הבא המקומי, אינה כלולה."
+fee_invoices,due_at,timestamp UTC,המועד שנקבע במעבדה: יום 5 בחודש הבא בשעה 09:00 לפי השעון העסקי.
+fee_invoices,invoice_version,integer,גרסה חיובית של סכום החשבונית ורשימת המקורות שננעלו.
+fee_invoices,source_accrual_ids_json,JSON array,רשימה קבועה של צבירות חיוביות מהחודש; בלי כפילויות ובלי צבירה שכבר שויכה לחשבונית אחרת.
+fee_invoices,invoice_total_agorot,integer,סכום סכומי הצבירות המקוריים; אין להכפיל מחדש בשיעור נוכחי.
+fee_invoices,paid_amount_agorot,integer,אפס עד גבייה מוצלחת; במסלול המעבדה נגבית החשבונית במלואה פעם אחת.
+fee_invoices,outstanding_amount_agorot,integer,סכום החשבונית פחות הסכום ששולם; נשאר חיובי לאחר כשל גבייה.
+fee_invoices,status,enum,"מצבים: `DUE`, `COLLECTING`, `RECONCILIATION_REQUIRED`, `OUTSTANDING`, `PAID`."
+fee_invoices,collection_method,enum,שיטת גבייה מאושרת: `CARD` או `WALLET`; אין מימוש פיקדון אוטומטי לגבייה.
+fee_invoices,collection_authorization_reference,string nullable,אישור בעלים תקף לגרסת החשבונית או הרשאת גבייה מתועדת בהיקף מתאים; אינו נגזר מהסכמה לשיווק.
+fee_invoices,collection_operation_id,string unique,"מזהה יציב לפעולת `FEE_COLLECTION`, המשמש לרישום יחיד של גביית החשבונית."
+fee_invoices,collection_operation_version,integer,גרסת הוראת הגבייה וההרשאה; מקושרת לגרסת החשבונית.
+fee_invoices,collection_attempt_id,string nullable,מזהה ניסיון גבייה; תוצאות הניסיונות הקודמים נשמרות ביומן אירועים בלתי משתנה.
+fee_invoices,collection_attempt_count,integer,מספר ניסיונות הגבייה שנוצרו; חזרה טכנית על אותו ניסיון אינה מגדילה אותו.
+fee_invoices,last_attempted_at,timestamp UTC nullable,מועד ניסיון הגבייה האחרון.
+fee_invoices,card_id,string nullable,כרטיס סינתטי בבעלות הלקוח כאשר נבחרה גבייה מכרטיס; ריק בגבייה מארנק.
+fee_invoices,expected_card_version,integer nullable,גרסת הכרטיס לבדיקה אטומית של מסגרת בגבייה מכרטיס.
+fee_invoices,reserved_credit_agorot,integer,מסגרת שנשמרה לניסיון גבייה מכרטיס; אינה מימון ארנק ואינה יתרת מזומן.
+fee_invoices,gateway_idempotency_key,string nullable,מפתח קבוע לניסיון החיוב המדויק; תוצאה לא ידועה נבדקת שוב באותו מפתח לפני ניסיון חדש.
+fee_invoices,gateway_reference,string unique nullable,אסמכתת אישור של השער המדומה; אותה הצלחה אינה משלמת את החשבונית שוב.
+fee_invoices,gateway_status,enum nullable,"תוצאה: `NOT_REQUESTED`, `PENDING`, `CONFIRMED`, `DECLINED`, `UNKNOWN`; ריק כאשר משלמים מהארנק."
+fee_invoices,gateway_confirmed_at,timestamp UTC nullable,"זמן אישור חיוב מפורש, נדרש לפני סימון גבייה מכרטיס כמוצלחת."
+fee_invoices,gateway_decline_reason,string nullable,סיבת דחייה כפי שהוחזרה מן השער המדומה.
+fee_invoices,ledger_transaction_id,string unique nullable,טרנזקציית גבייה מוצלחת מול `SYS-P2P-FEE-REVENUE`; ריקה כל עוד החוב לא שולם.
+fee_invoices,collection_event_id,string unique nullable,אירוע כספי של גבייה שהושלמה; מופרד מאירוע הצבירה שאינו מזומן.
+fee_invoices,paid_at,timestamp UTC nullable,מועד גבייה מוצלחת; נדרש רק במצב `PAID`.
+fee_invoices,failure_reason,string nullable,סיבת אי־גבייה; כשל אינו יוצר יתרת ארנק שלילית ואינו מסמן תשלום שבוצע.
+fee_invoices,idempotency_key,string unique,מפתח יציב לסגירת החשבונית ולרישום הגבייה פעם אחת.
+fee_invoices,row_version,integer,"גרסת רשומה לבקרה על איסוף מקביל, מעבר שיטה וניסיונות חוזרים."
+transfer_requests,pricing_profile,enum,פרופיל קבוע `BIT_P2P` לבקשות חדשות; שולח ללא עמלת שירות או צריכת מכסת חבילה.
+transfer_requests,fee_policy_version,string,גרסת העמלה שממנה נלקחה הצעת עמלת המקבל; נבדקת שוב לפי זמן הרישום.
+transfer_requests,activity_limit_version,string,גרסת מגבלות פעילות שנבדקה; נבדקת שוב אטומית לפני רישום מוצלח.
+transfer_requests,recipient_fee_quote_version,integer,גרסה חיובית של הצגת עמלת המקבל; שינוי חישוב או מדיניות מחייב הצגה ואישור מעודכנים.
+transfer_requests,recipient_fee_quoted_at,timestamp UTC,זמן חישוב הצעת העמלה מתוך המונה הידוע.
+transfer_requests,recipient_fee_quote_business_year,integer,שנת המונה המקומית שעליה מבוססת הצעת העמלה.
+transfer_requests,recipient_annual_received_before_quote_agorot,integer,"סך הקבלות המוצלחות ברוטו לפני ההעברה, כפי שנצפה לצורך הצעת העמלה."
+transfer_requests,recipient_taxable_increment_quote_agorot,integer,העודף החדש המשוער מעל הסף עבור העברה זו בלבד.
+transfer_requests,recipient_fee_quote_agorot,integer,עמלת המקבל שתיצבר בחוב החודשי אם ההעברה תירשם לפי התנאים שאושרו.
+transfer_requests,recipient_approved_fee_quote_version,integer nullable,גרסת הצעת העמלה שהמקבל אישר; חייבת להתאים להצעה התקפה בעת הרישום.
+transfer_requests,recipient_approved_fee_agorot,integer nullable,העמלה שהוצגה ואושרה במפורש בידי המקבל; אין להעלותה בלי אישור מעודכן.
+transfer_requests,fee_accrual_id,string nullable,קישור לחישוב עמלת המקבל שנשמר באותה עסקה עם רישום ההעברה והמונה.
+transfer_requests,limit_evaluation_reference,string nullable,"אסמכתת בדיקת המגבלות הסופית, התקופה והמונים תחת נעילה תפעולית."
+card_funding_requests,wallet_capacity_reserved_agorot,integer,"קיבולת לא־כספית בארנק שנשמרת אטומית לפני שליחה לשער, יחד עם בדיקת התקרה והריבית העתידית. בעת זיכוי מוצלח היא נצרכת ומוחלפת בכסף בפועל בלי ספירה כפולה; בתוצאה לא ידועה היא נשארת שמורה. דחייה מפורשת או ביטול לפני שליחה לשער משחררים את הקיבולת; פקיעה אינה משחררת אותה כשעדיין קיימת תוצאת חיוב לא ידועה."

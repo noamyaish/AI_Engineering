@@ -1,0 +1,4 @@
+﻿deposit_product_id,product_name,product_version,currency,term_days,annual_rate_bps,min_principal_agorot,max_principal_agorot,interest_method,rounding_mode,early_withdrawal_allowed,auto_renewal,simulated_tax_rate_bps,rate_fixed_at_open,eligible_account_status,valid_from,valid_to,active
+DP007,פיקדון הדגמה לשבעה ימים,2026.12.1,ILS,7,200,10000,2000000,SIMPLE_ACT_365,ROUND_HALF_UP_TO_AGORA,false,false,0,true,ACTIVE,2026-12-01,2027-12-31,true
+DP030,פיקדון הדגמה לשלושים ימים,2026.12.1,ILS,30,365,50000,3000000,SIMPLE_ACT_365,ROUND_HALF_UP_TO_AGORA,false,false,0,true,ACTIVE,2026-12-01,2027-12-31,true
+DP090,פיקדון הדגמה לתשעים ימים,2026.12.1,ILS,90,400,100000,5000000,SIMPLE_ACT_365,ROUND_HALF_UP_TO_AGORA,false,false,0,true,ACTIVE,2026-12-01,2027-12-31,true
