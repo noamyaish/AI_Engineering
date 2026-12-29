@@ -64,6 +64,9 @@ python -m database.migrate --reset   # deletes all local data
 | ביטול ומצב העברה | `transfers.cancel_transfer`, `transfers.get_transfer` |
 | בקשת תשלום | `requests.request_payment`, `requests.approve_payment_request`, `requests.reject_payment_request` |
 | משיכה: הכנה, אישור, ביטול ומצב | `withdrawals.prepare_withdrawal`, `confirm_withdrawal`, `cancel_withdrawal`, `get_withdrawal_status` |
+| מקורות מימון | `funding.get_funding_sources` |
+| טעינה מכרטיס | `funding.prepare_card_funding`, `confirm_card_funding`, `cancel_card_funding`, `get_card_funding` |
+| בירור חיוב לא ידוע | `funding.reconcile_card_funding` |
 | קידום שעון (מנהל בלבד) | `clock.set_clock` |
 
 - כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.
