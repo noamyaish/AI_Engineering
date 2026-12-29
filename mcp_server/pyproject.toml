@@ -1,0 +1,9 @@
+[project]
+name = "bit-mcp-server"
+version = "0.1.0"
+requires-python = ">=3.13,<3.15"
+dependencies = ["mcp>=1.12,<2", "pydantic>=2.11,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
