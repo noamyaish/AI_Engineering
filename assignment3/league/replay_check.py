@@ -79,10 +79,8 @@ def business_totals(settings: Settings, job: str = "events") -> dict:
         (SELECT COUNT(*) FROM {NS}.service_events_rejected) AS rejected""")[0]
 
 
-def main(argv: list[str]) -> int:
-    job = argv[0] if argv else "events"
-    queries, evidence_name = TARGETS[job]
-    settings = load_settings()
+def replay(settings: Settings, job: str, timeout: float = 240) -> dict:
+    queries = TARGETS[job][0]
     report: dict = {"step": f"replay_{job}", "started_at": datetime.now(timezone.utc).isoformat()}
     report["before"] = {"fingerprint": fingerprint(settings, queries), "totals": business_totals(settings, job)}
     report["reset"] = reset_job(settings, job)
@@ -90,7 +88,7 @@ def main(argv: list[str]) -> int:
 
     start = time.monotonic()
     after = None
-    while time.monotonic() - start < 240:
+    while time.monotonic() - start < timeout:
         time.sleep(5)
         after = fingerprint(settings, queries)
         if after == report["before"]["fingerprint"]:
@@ -104,7 +102,13 @@ def main(argv: list[str]) -> int:
     }
     report["all_ok"] = all(report["checks"].values())
     report["finished_at"] = datetime.now(timezone.utc).isoformat()
-    out = config.EVIDENCE_DIR / evidence_name
+    return report
+
+
+def main(argv: list[str]) -> int:
+    job = argv[0] if argv else "events"
+    report = replay(load_settings(), job)
+    out = config.EVIDENCE_DIR / TARGETS[job][1]
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("before", "after", "checks", "seconds_until_identical")},
                      indent=2, default=str))

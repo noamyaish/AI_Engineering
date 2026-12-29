@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
 ENV_EXAMPLE = ROOT / ".env.example"
 COMPOSE_FILE = ROOT / "docker-compose.yml"
-COMPOSE_PROJECT = "a3-bank-league"
+# A second copy of the stack (the central league) sets COMPOSE_PROJECT_NAME, as Compose itself does.
+COMPOSE_PROJECT = os.environ.get("COMPOSE_PROJECT_NAME") or "a3-bank-league"
 EVIDENCE_DIR = ROOT / "evidence"
 CASES_FILE = ROOT / "assignment_03_bank_service_cases.json"
 

@@ -1,0 +1,642 @@
+{
+  "step": "stage7_rounds",
+  "started_at": "2026-12-29T17:13:57.911626+00:00",
+  "compose_project": "a3-bank-league",
+  "B1_after_round_1": {
+    "at": "2026-12-29T17:14:05.706750+00:00",
+    "league": [
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "1",
+        "league_score": "47.5000000",
+        "completion_rate": "0.5",
+        "approved_cases": "10",
+        "total_points": "950.000",
+        "q_total": "1000.0"
+      },
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "2",
+        "league_score": "47.5000000",
+        "completion_rate": "0.5",
+        "approved_cases": "10",
+        "total_points": "950.000",
+        "q_total": "875.0"
+      }
+    ],
+    "sum_of_points": "1900.000",
+    "snapshots": {
+      "service_events": {
+        "snapshot_id": 3671485480716603616,
+        "committed_at": "2026-12-29 17:13:49.079000+00:00",
+        "rows": 85
+      },
+      "service_current": {
+        "snapshot_id": 4618234513089894026,
+        "committed_at": "2026-12-29 17:13:49.079000+00:00",
+        "rows": 21
+      },
+      "evaluation_current": {
+        "snapshot_id": 7280213239508437385,
+        "committed_at": "2026-12-29 17:13:41.272000+00:00",
+        "rows": 21
+      }
+    },
+    "jobs": {
+      "raw": {
+        "job_id": "de4e3d95e48abeb8aa14249a84ada77d",
+        "name": "a3-raw-service-events",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1255,
+          "in_progress": 0,
+          "completed": 1255,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1255,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/de4e3d95e48abeb8aa14249a84ada77d/chk-1255"
+      },
+      "events": {
+        "job_id": "02535304dd68b24ed5b34bb8af4b2f07",
+        "name": "a3-curated-service-events",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1254,
+          "in_progress": 0,
+          "completed": 1254,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1254,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/02535304dd68b24ed5b34bb8af4b2f07/chk-1254"
+      },
+      "evaluations": {
+        "job_id": "470e8613e50e707a9a7de4c394b527db",
+        "name": "a3-curated-evaluations",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1253,
+          "in_progress": 0,
+          "completed": 1253,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1253,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/470e8613e50e707a9a7de4c394b527db/chk-1253"
+      }
+    }
+  },
+  "B2_round_2": {
+    "published": {
+      "round": 2,
+      "plan": [
+        {
+          "team_id": "T01",
+          "case_id": "CASE-11",
+          "service_id": "T01-S0011",
+          "profile": "late_reply_90"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-12",
+          "service_id": "T01-S0012",
+          "profile": "late_reply_90"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-13",
+          "service_id": "T01-S0013",
+          "profile": "late_reply_90"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-14",
+          "service_id": "T01-S0014",
+          "profile": "late_reply_90"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-15",
+          "service_id": "T01-S0015",
+          "profile": "late_reply_90"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-16",
+          "service_id": "T01-S0016",
+          "profile": "one_partial_95"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-17",
+          "service_id": "T01-S0017",
+          "profile": "one_partial_95"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-18",
+          "service_id": "T01-S0018",
+          "profile": "one_partial_95"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-19",
+          "service_id": "T01-S0019",
+          "profile": "one_partial_95"
+        },
+        {
+          "team_id": "T01",
+          "case_id": "CASE-20",
+          "service_id": "T01-S0020",
+          "profile": "weak_60"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-11",
+          "service_id": "T02-S0011",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-12",
+          "service_id": "T02-S0012",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-13",
+          "service_id": "T02-S0013",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-14",
+          "service_id": "T02-S0014",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-15",
+          "service_id": "T02-S0015",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-16",
+          "service_id": "T02-S0016",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-17",
+          "service_id": "T02-S0017",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-18",
+          "service_id": "T02-S0018",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-19",
+          "service_id": "T02-S0019",
+          "profile": "perfect_100"
+        },
+        {
+          "team_id": "T02",
+          "case_id": "CASE-20",
+          "service_id": "T02-S0020",
+          "profile": "in_progress"
+        }
+      ],
+      "events_published": 78,
+      "evaluations_published": 38,
+      "kafka_offsets": {
+        "events": [
+          [
+            1,
+            117
+          ],
+          [
+            1,
+            118
+          ],
+          [
+            1,
+            119
+          ],
+          "..."
+        ],
+        "evaluations": [
+          [
+            1,
+            64
+          ],
+          [
+            1,
+            65
+          ],
+          [
+            1,
+            66
+          ],
+          "..."
+        ]
+      }
+    },
+    "at": "2026-12-29T17:14:15.075130+00:00",
+    "league": [
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "1",
+        "league_score": "92.5000000",
+        "completion_rate": "0.95",
+        "approved_cases": "19",
+        "total_points": "1850.000",
+        "q_total": "1775.0"
+      },
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "2",
+        "league_score": "92.0000000",
+        "completion_rate": "1",
+        "approved_cases": "20",
+        "total_points": "1840.000",
+        "q_total": "1900.0"
+      }
+    ],
+    "sum_of_points": "3690.000",
+    "snapshots": {
+      "service_events": {
+        "snapshot_id": 405563114264330404,
+        "committed_at": "2026-12-29 17:14:09.166000+00:00",
+        "rows": 163
+      },
+      "service_current": {
+        "snapshot_id": 3821347037132880378,
+        "committed_at": "2026-12-29 17:14:09.166000+00:00",
+        "rows": 41
+      },
+      "evaluation_current": {
+        "snapshot_id": 871164743069731648,
+        "committed_at": "2026-12-29 17:14:11.313000+00:00",
+        "rows": 40
+      }
+    },
+    "jobs": {
+      "raw": {
+        "job_id": "de4e3d95e48abeb8aa14249a84ada77d",
+        "name": "a3-raw-service-events",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1256,
+          "in_progress": 0,
+          "completed": 1256,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1256,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/de4e3d95e48abeb8aa14249a84ada77d/chk-1256"
+      },
+      "events": {
+        "job_id": "02535304dd68b24ed5b34bb8af4b2f07",
+        "name": "a3-curated-service-events",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1255,
+          "in_progress": 0,
+          "completed": 1255,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1255,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/02535304dd68b24ed5b34bb8af4b2f07/chk-1255"
+      },
+      "evaluations": {
+        "job_id": "470e8613e50e707a9a7de4c394b527db",
+        "name": "a3-curated-evaluations",
+        "state": "RUNNING",
+        "checkpoints": {
+          "restored": 0,
+          "total": 1254,
+          "in_progress": 0,
+          "completed": 1254,
+          "failed": 0
+        },
+        "latest_checkpoint_id": 1254,
+        "latest_checkpoint_path": "file:/opt/flink/var/checkpoints/470e8613e50e707a9a7de4c394b527db/chk-1254"
+      }
+    },
+    "seconds_after_publish": {
+      "iceberg_commit_of_the_current_snapshot": 4.9,
+      "visible_in_doris": 5.4,
+      "visible_in_cube": 7.5,
+      "visible_in_superset_chart_data": 9.2,
+      "note": "polled in this order, so each number includes the wait for the previous one"
+    }
+  },
+  "B3_earlier_snapshots": {
+    "service_events": {
+      "snapshot_id": 3671485480716603616,
+      "rows_then": 85,
+      "rows_read_now": 85,
+      "rows_in_current_snapshot": 163
+    },
+    "service_current": {
+      "snapshot_id": 4618234513089894026,
+      "rows_then": 21,
+      "rows_read_now": 21,
+      "rows_in_current_snapshot": 41
+    },
+    "evaluation_current": {
+      "snapshot_id": 7280213239508437385,
+      "rows_then": 21,
+      "rows_read_now": 21,
+      "rows_in_current_snapshot": 40
+    }
+  },
+  "B4_correction": {
+    "service_before": {
+      "service_id": "T02-S0012",
+      "team_id": "T02",
+      "case_id": "CASE-12",
+      "status": "closed",
+      "case_service_rank": "1",
+      "closure_event_id": "T02-E1204",
+      "closure_version": "4",
+      "evaluation_id": "T02-V0012",
+      "evaluation_version": "1",
+      "approval_state": "approved",
+      "q_score": "100.0",
+      "c_score": "100.0",
+      "s_score": "100",
+      "d_score": "100.0",
+      "service_score": "100.000",
+      "final_case_score": "100.000",
+      "score_status": "COUNTED",
+      "response_minutes": "15.0000",
+      "target_minutes": "30"
+    },
+    "draft_sent": [
+      {
+        "event_id": "T02-EV1203",
+        "error": null,
+        "topic": "bank.service.evaluations",
+        "partition": 2,
+        "offset": 76,
+        "key": "T02:T02-S0012"
+      }
+    ],
+    "approval_sent": [
+      {
+        "event_id": "T02-EV1204",
+        "error": null,
+        "topic": "bank.service.evaluations",
+        "partition": 2,
+        "offset": 77,
+        "key": "T02:T02-S0012"
+      }
+    ],
+    "league_with_draft": [
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "1",
+        "league_score": "92.5000000",
+        "completion_rate": "0.95",
+        "approved_cases": "19",
+        "total_points": "1850.000",
+        "q_total": "1775.0"
+      },
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "2",
+        "league_score": "92.0000000",
+        "completion_rate": "1",
+        "approved_cases": "20",
+        "total_points": "1840.000",
+        "q_total": "1900.0"
+      }
+    ],
+    "league_after": [
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "1",
+        "league_score": "92.0000000",
+        "completion_rate": "1",
+        "approved_cases": "20",
+        "total_points": "1840.000",
+        "q_total": "1900.0"
+      },
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "2",
+        "league_score": "90.5000000",
+        "completion_rate": "0.95",
+        "approved_cases": "19",
+        "total_points": "1810.000",
+        "q_total": "1725.0"
+      }
+    ],
+    "seconds_to_cube": 12.1,
+    "service_after": {
+      "service_id": "T02-S0012",
+      "team_id": "T02",
+      "case_id": "CASE-12",
+      "status": "closed",
+      "case_service_rank": "1",
+      "closure_event_id": "T02-E1204",
+      "closure_version": "4",
+      "evaluation_id": "T02-V0012",
+      "evaluation_version": "2",
+      "approval_state": "approved",
+      "q_score": "50.0",
+      "c_score": "50.0",
+      "s_score": "100",
+      "d_score": "50.0",
+      "service_score": "60.000",
+      "final_case_score": "60.000",
+      "score_status": "COUNTED",
+      "response_minutes": "15.0000",
+      "target_minutes": "30"
+    },
+    "versions_kept": [
+      {
+        "evaluation_version": 1,
+        "customer_rating": 5,
+        "rationale": "Demo round evaluation (perfect_100)"
+      },
+      {
+        "evaluation_version": 2,
+        "customer_rating": 3,
+        "rationale": "Correction: the solution was only partly right and the follow-up was not documented"
+      }
+    ]
+  },
+  "B5_duplicate": {
+    "sent": [
+      {
+        "event_id": "T02-E1104",
+        "error": null,
+        "topic": "bank.service.events",
+        "partition": 1,
+        "offset": 139,
+        "key": "T02:T02-S0011"
+      },
+      {
+        "event_id": "T02-EV1102",
+        "error": null,
+        "topic": "bank.service.evaluations",
+        "partition": 1,
+        "offset": 74,
+        "key": "T02:T02-S0011"
+      }
+    ],
+    "seen_twice": [
+      {
+        "event_id": "T02-E1104",
+        "copies": 2,
+        "distinct_contents": 1,
+        "first_seen_at": "2026-12-29 17:14:06.487000+00:00",
+        "last_seen_at": "2026-12-29 17:14:48.436000+00:00"
+      },
+      {
+        "message_id": "T02-EV1102",
+        "copies": 2,
+        "distinct_contents": 1,
+        "first_seen_at": "2026-12-29 17:14:07.022000+00:00",
+        "last_seen_at": "2026-12-29 17:14:48.957000+00:00"
+      }
+    ],
+    "league_after": [
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "1",
+        "league_score": "92.0000000",
+        "completion_rate": "1",
+        "approved_cases": "20",
+        "total_points": "1840.000",
+        "q_total": "1900.0"
+      },
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "2",
+        "league_score": "90.5000000",
+        "completion_rate": "0.95",
+        "approved_cases": "19",
+        "total_points": "1810.000",
+        "q_total": "1725.0"
+      }
+    ]
+  },
+  "oracle": {
+    "services_compared": 50,
+    "service_mismatches": [],
+    "league_oracle": [
+      {
+        "team_id": "T01",
+        "points": "1840.000",
+        "approved_cases": "20",
+        "q_total": "1900.0",
+        "league_score": "92.000",
+        "completion_rate": "1",
+        "league_rank": "1"
+      },
+      {
+        "team_id": "T02",
+        "points": "1810.000",
+        "approved_cases": "19",
+        "q_total": "1725.0",
+        "league_score": "90.500",
+        "completion_rate": "0.95",
+        "league_rank": "2"
+      }
+    ],
+    "league_mismatches": []
+  },
+  "exports": {
+    "T01": {
+      "file": "exports/T01/team_service_results.jsonl",
+      "lines": 20,
+      "submission_commit": "1c665141ca32fe81f84767d8d3b9dcd8f23ada2f",
+      "with_service": 20,
+      "approved": 20
+    },
+    "T02": {
+      "file": "exports/T02/team_service_results.jsonl",
+      "lines": 20,
+      "submission_commit": "1c665141ca32fe81f84767d8d3b9dcd8f23ada2f",
+      "with_service": 20,
+      "approved": 19
+    }
+  },
+  "final": {
+    "at": "2026-12-29T17:15:05.816493+00:00",
+    "league": [
+      {
+        "team_id": "T01",
+        "team_name": "קבוצת הדגמה 1",
+        "league_rank": "1",
+        "league_score": "92.0000000",
+        "completion_rate": "1",
+        "approved_cases": "20",
+        "total_points": "1840.000",
+        "q_total": "1900.0"
+      },
+      {
+        "team_id": "T02",
+        "team_name": "קבוצת הדגמה 2",
+        "league_rank": "2",
+        "league_score": "90.5000000",
+        "completion_rate": "0.95",
+        "approved_cases": "19",
+        "total_points": "1810.000",
+        "q_total": "1725.0"
+      }
+    ],
+    "sum_of_points": "3650.000",
+    "snapshots": {
+      "service_events": {
+        "snapshot_id": 405563114264330404,
+        "committed_at": "2026-12-29 17:14:09.166000+00:00",
+        "rows": 163
+      },
+      "service_current": {
+        "snapshot_id": 3821347037132880378,
+        "committed_at": "2026-12-29 17:14:09.166000+00:00",
+        "rows": 41
+      },
+      "evaluation_current": {
+        "snapshot_id": 3466216647774034406,
+        "committed_at": "2026-12-29 17:14:51.309000+00:00",
+        "rows": 40
+      }
+    }
+  },
+  "checks": {
+    "test15_league_changed_as_planned": true,
+    "test15_leader_changed": true,
+    "test15_same_jobs_after_a_checkpoint": true,
+    "test15_earlier_snapshot_still_readable": true,
+    "correction_draft_changes_nothing": true,
+    "correction_changes_the_league": true,
+    "correction_keeps_version_1": true,
+    "duplicate_changes_nothing": true,
+    "cube_matches_oracle": true,
+    "export_20_lines_per_team": true
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-29T17:15:06.250366+00:00"
+}

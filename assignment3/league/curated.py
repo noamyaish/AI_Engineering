@@ -64,9 +64,9 @@ def render_sql(job: str = "events", h: dict | None = None, cases: dict | None = 
     return text
 
 
-def start_job(settings: Settings, job: str) -> dict:
+def start_job(settings: Settings, job: str, restore_path: str | None = None) -> dict:
     spec = JOBS[job]
-    result = start_streaming_job(settings, spec.name, sql_statements(text=render_sql(job)))
+    result = start_streaming_job(settings, spec.name, sql_statements(text=render_sql(job)), restore_path)
     result.update({"tables": [f"{config.POLARIS_CATALOG}.{config.LAKE_NAMESPACE}.{t}" for t in spec.tables],
                    "source_topic": spec.source_topic, "reject_topic": config.TOPIC_REJECTED,
                    "consumer_group": spec.name})

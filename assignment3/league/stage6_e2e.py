@@ -193,6 +193,8 @@ def evaluate(r: dict) -> dict[str, bool]:
                   for x in m["league_via_mcp"]["data"]}
     c["mcp_league_matches_cube_and_superset"] = mcp_league == cube
 
+    # The leader's score as the chart shows it (47.5 after round 1; round 2 moves it).
+    top = f"{float(max(x['league_score'] for x in s1['chart_data']['table'] if int(x['league_rank']) == 1)):.1f}"
     ch = r["C1_chat"]
     req = ch["required_as_M101"]
     c["chat_required_questions_answered_with_tools"] = all(
@@ -203,13 +205,13 @@ def evaluate(r: dict) -> dict[str, bool]:
     c["chat_league_numbers_from_tool_match_cube"] = bool(league_rows) and all(
         dec(x["TeamLeague.league_score"]) == cube[x["TeamLeague.team_id"]][0]
         for x in league_rows if "TeamLeague.league_score" in x and "TeamLeague.team_id" in x)
-    c["chat_league_answer_states_47_5"] = "47.5" in (ch["league_question_as_league_viewer"]["answer"] or "")
+    c["chat_league_answer_states_leader_score"] = top in (ch["league_question_as_league_viewer"]["answer"] or "")
     # The text itself, not only the tool rows: chat = chart = Cube, and no false tie.
     first = [x["team_name"] for x in s1["chart_data"]["table"] if int(x["league_rank"]) == 1]
     for key, e in (("M101", req[3]), ("league_viewer", ch["league_question_as_league_viewer"])):
         text = e["answer"] or ""
         c[f"chat_leader_answer_matches_chart_{key}"] = (
-            all(t in text for t in first) and "47.5" in text and "50" in text
+            all(t in text for t in first) and top in text
             and (len(first) > 1 or not any(w in text for w in SHARED_WORDS)))
     quality = query_rows(req[2], "ServiceQuality")
     parts = [f"ServiceQuality.{p}" for p in ("q_score", "c_score", "s_score", "d_score", "final_case_score")]
@@ -231,7 +233,7 @@ def evaluate(r: dict) -> dict[str, bool]:
                                     and "102-" not in (e["answer"] or "") and "201-" not in (e["answer"] or ""))
     f = ch["failing_tool"]
     c["chat_failing_tool_no_invented_number"] = (all(t["ok"] is False for t in f["tool_calls"])
-                                                 and "47.5" not in (f["answer"] or ""))
+                                                 and top not in (f["answer"] or ""))
     return c
 
 
