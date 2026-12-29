@@ -48,7 +48,7 @@ python -m database.migrate --reset   # deletes all local data
 - משיכה: תמיד `REVIEW`, ציון ריק וסיבה `UNSUPPORTED_OPERATION`.
 - אישור הבודק אינו מחליף את אישורי הלקוחות.
 - הממשק בקוד: `RiskService.assess(request)` ב־`financial_core/risk.py`. נועם שומר שורה ב־`fraud_risk_assessments` עם `evaluated_at = business_now()` ומחזיר `assessment_id`.
-- אחרי החלטת בודק ב־`fraud_reviews` קוראים ל־`transfers.continue_after_review`.
+- אחרי החלטת בודק ב־`fraud_reviews` קוראים ל־`transfers.continue_after_review` או ל־`withdrawals.continue_after_review`.
 - עד שהמודל מוכן משתמשים ב־`StubRiskService`. ההחלטות שלו מסומנות `POLICY_STUB` ואינן תוצאת מודל.
 
 ## שירותים פיננסיים: מה עדי חושפת ככלים
@@ -63,9 +63,11 @@ python -m database.migrate --reset   # deletes all local data
 | אישור או דחייה של המקבל | `transfers.approve_incoming_transfer`, `transfers.reject_incoming_transfer` |
 | ביטול ומצב העברה | `transfers.cancel_transfer`, `transfers.get_transfer` |
 | בקשת תשלום | `requests.request_payment`, `requests.approve_payment_request`, `requests.reject_payment_request` |
+| משיכה: הכנה, אישור, ביטול ומצב | `withdrawals.prepare_withdrawal`, `confirm_withdrawal`, `cancel_withdrawal`, `get_withdrawal_status` |
 | קידום שעון (מנהל בלבד) | `clock.set_clock` |
 
 - כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.
+- פעולות שפג תוקפן נסגרות על ידי `transfers.expire_due_transfers`, `requests.expire_due_requests` ו־`withdrawals.expire_due_withdrawals`. מריצים אותן באופן מחזורי.
 - סירוב מגיע כ־`FinancialError` עם `code` קבוע ו־`details`.
 - אם העמלה השתנתה, האישור מחזיר `PENDING_RECIPIENT` עם `status_reason = FEE_CHANGED`. מציגים למקבל את ההצעה החדשה ומבקשים אישור נוסף.
 
