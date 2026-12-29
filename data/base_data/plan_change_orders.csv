@@ -1,0 +1,1 @@
+﻿change_order_id,operation_id,customer_id,product_id,old_assignment_id,new_assignment_id,old_plan_id,new_plan_id,offer_id,offer_version,customer_acceptance_reference,actor_rep_id,effective_at,status,requested_at,applied_at,idempotency_key,catalog_version,terms_version,expected_assignment_version

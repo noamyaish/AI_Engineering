@@ -1,0 +1,194 @@
+{
+  "manifest_version": "2.0.0",
+  "synthetic": true,
+  "as_of": "2026-12-25T22:00:00Z",
+  "current_catalog_version": "2026.09.1",
+  "current_terms_version": "2026.09.1",
+  "validity_dates_are_inclusive": true,
+  "default_index_rule": "Index only documents marked current and include_in_current_index=true, within the requested document validity (null valid_to is open-ended). Filter by operation and pricing scope before retrieval. Historical P01 documents are excluded from current offers and BIT_P2P cost comparisons even when their legacy catalog dates match.",
+  "structured_sources": [
+    "../products.csv",
+    "../pricing_plans.csv",
+    "../../data_extension/fee_policy_versions.csv",
+    "../../data_extension/activity_limit_versions.csv"
+  ],
+  "documents": [
+    {
+      "document_id": "CAT-P01-2026.09.1",
+      "path": "current/P01_digital_transfer.md",
+      "document_type": "PRODUCT",
+      "product_id": "P01",
+      "plan_ids": [
+        "PAYG",
+        "TRANSFER8",
+        "TRANSFER20"
+      ],
+      "catalog_version": "2026.09.1",
+      "terms_version": "2026.09.1",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-08-31",
+      "status": "legacy_reference",
+      "include_in_current_index": false,
+      "sha256": "acb6fd7d16cdeba82a35a9ebeab0b3f1515ee998f029efbf4944cb8227a219ea",
+      "pricing_profile": "LEGACY_SERVICE_LAB",
+      "eligible_for_bit_p2p": false,
+      "eligible_for_new_offers": false
+    },
+    {
+      "document_id": "CAT-P02-2026.09.1",
+      "path": "current/P02_digital_certificate.md",
+      "document_type": "PRODUCT",
+      "product_id": "P02",
+      "plan_ids": [
+        "PAYG",
+        "DOC10"
+      ],
+      "catalog_version": "2026.09.1",
+      "terms_version": "2026.09.1",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-08-31",
+      "status": "current",
+      "include_in_current_index": true,
+      "sha256": "f45add88fe2fbe392b652e951ce86dce24e6e6db01fa15d60fa520ad1a3562d0",
+      "operation_scope": [
+        "SERVICE_UNIT"
+      ],
+      "eligible_as_bit_p2p_price_or_quota": false,
+      "eligible_as_additional_service_offer": true
+    },
+    {
+      "document_id": "CAT-P03-2026.09.1",
+      "path": "current/P03_representative_service.md",
+      "document_type": "PRODUCT",
+      "product_id": "P03",
+      "plan_ids": [
+        "PAYG",
+        "ASSIST4"
+      ],
+      "catalog_version": "2026.09.1",
+      "terms_version": "2026.09.1",
+      "valid_from": "2026-09-01",
+      "valid_to": "2027-08-31",
+      "status": "current",
+      "include_in_current_index": true,
+      "sha256": "61897aeed9ee16fb398f2417a5052ae82d9f5a6a651e5dc61700251f5fd506d1",
+      "operation_scope": [
+        "SERVICE_UNIT"
+      ],
+      "eligible_as_bit_p2p_price_or_quota": false,
+      "eligible_as_additional_service_offer": true
+    },
+    {
+      "document_id": "POLICY-RETENTION-2026.12.1",
+      "path": "current/POLICY_consent_and_service.md",
+      "document_type": "POLICY",
+      "product_id": null,
+      "plan_ids": [
+        "PAYG",
+        "TRANSFER8",
+        "TRANSFER20",
+        "DOC10",
+        "ASSIST4"
+      ],
+      "catalog_version": "2026.09.1",
+      "terms_version": "2026.09.1",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-08-31",
+      "status": "current",
+      "include_in_current_index": true,
+      "sha256": "1779e0dc18a8f14f5871dde42822976c7cc34aa68af9e0dabf3beb9cd1c97a9f",
+      "policy_version": "2026.12.1",
+      "scope": "CONSENT_AND_SERVICE",
+      "pricing_precedence_rule": "Does not supply BIT_P2P price or eligibility. Apply the BIT_P2P policy for transfer fees/limits; apply service pricing only to the matching eligible service."
+    },
+    {
+      "document_id": "CAT-P01-2026.01.1",
+      "path": "archive/P01_digital_transfer_2026_01_ARCHIVED.md",
+      "document_type": "PRODUCT",
+      "product_id": "P01",
+      "plan_ids": [
+        "PAYG",
+        "TRANSFER8"
+      ],
+      "catalog_version": "2026.01.1",
+      "terms_version": "2026.01.1",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-08-31",
+      "status": "archived",
+      "include_in_current_index": false,
+      "sha256": "54e9c8ad0a40be668fd68577952c1235bfeff7b967bd5cbee45df5bed5387d3b",
+      "pricing_profile": "LEGACY_SERVICE_LAB",
+      "eligible_for_bit_p2p": false,
+      "eligible_for_new_offers": false
+    },
+    {
+      "document_id": "POLICY-BIT-P2P-2026.12.26",
+      "path": "current/POLICY_p2p_fees_and_limits.md",
+      "document_type": "POLICY",
+      "product_id": null,
+      "plan_ids": [],
+      "document_version": "2026.12.26.1",
+      "policy_version": "2026.12.26.1",
+      "pricing_profile": "BIT_P2P",
+      "operation_scope": [
+        "TRANSFER"
+      ],
+      "valid_from": "2026-12-26",
+      "valid_to": null,
+      "status": "current",
+      "include_in_current_index": true,
+      "sha256": "f638843bfd07a2bf79f671a2ea676e471bdcd40b3c114a57b7d77bf57ab0cf3d",
+      "source_checked_on": "2026-12-26",
+      "source_urls": [
+        "https://www.bitpay.co.il/he/private-faq",
+        "https://www.bitpay.co.il/he",
+        "https://www.ynet.co.il/economy/article/byyvufde7e"
+      ],
+      "fee_policy_versions": [
+        {
+          "fee_policy_version": "BIT-P2P-FEE-2026-12-26-v1",
+          "effective_from": "2026-12-25T22:00:00Z",
+          "effective_to": "2026-12-31T22:00:00Z",
+          "recipient_fee_rate": "0.008",
+          "source_status": "OFFICIAL_CURRENT_RATE_ADOPTED_FOR_LAB"
+        },
+        {
+          "fee_policy_version": "BIT-P2P-FEE-2027-01-01-v1",
+          "effective_from": "2026-12-31T22:00:00Z",
+          "effective_to": null,
+          "recipient_fee_rate": "0.011",
+          "source_status": "REPORTED_SCHEDULED_RATE_ADOPTED_FOR_LAB"
+        }
+      ],
+      "activity_limit_version": "BIT-P2P-LIMITS-2026-12-26-v1",
+      "explicit_lab_choices": [
+        "new_profile_counters_start_at_zero",
+        "first_window_24_hours_from_first_POSTED_despite_conflicting_FAQ",
+        "capacity_50000_ILS_with_reserved_expected_deposit_interest_and_pending_card_funding",
+        "no_real_bank_overflow_routing",
+        "round_each_accrual_half_up_to_agora"
+      ]
+    }
+  ],
+  "project_revision": "bit-final-2026.12.26-p2p-fees-and-limits",
+  "project_adaptation_note": "Historical P01 and all historical financial rows retain their numeric terms under LEGACY_SERVICE_LAB. New BIT_P2P transfers have sender fee zero and separate versioned recipient-fee accrual. P01 usage/quotas and paid TRANSFER plans cannot price or claim savings on new BIT_P2P transfers. P02/P03 service rules remain unchanged.",
+  "data_snapshot_as_of": "2026-12-01T00:00:00Z",
+  "business_timezone": "Asia/Jerusalem",
+  "policy_interval_rule": "Effective policy timestamps are half-open [effective_from, effective_to), with null end meaning open-ended. Select by POSTED event time, not invoice or collection time.",
+  "current_policy_versions_by_scope": {
+    "CONSENT_AND_SERVICE": "2026.12.1",
+    "BIT_P2P": "2026.12.26.1"
+  },
+  "current_service_consent_policy_version": "2026.12.1",
+  "bit_p2p_offer_exclusions": {
+    "product_ids": [
+      "P01"
+    ],
+    "plan_ids": [
+      "TRANSFER8",
+      "TRANSFER20"
+    ],
+    "reason": "Legacy paid transfer-unit plans are not an eligible cost baseline or offer for a free-sender BIT_P2P transfer."
+  },
+  "history_index_rule": "Legacy documents may be retrieved only for explicit historical explanation/replay with scope LEGACY_SERVICE_LAB. Importing history never accrues new BIT_P2P fees or initializes BIT_P2P counters from legacy rows."
+}

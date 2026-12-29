@@ -1,0 +1,1 @@
+﻿hold_id,transfer_request_id,transfer_version,wallet_id,customer_id,principal_agorot,fee_agorot,held_amount_agorot,currency,status,held_at,expires_at,released_at,release_reason,posting_transaction_id,idempotency_key,row_version,operation_id,operation_type,withdrawal_request_id,withdrawal_version

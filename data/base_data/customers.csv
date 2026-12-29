@@ -1,0 +1,11 @@
+﻿customer_id,customer_name,email,branch_id,assigned_representative_id,account_status,marketing_consent,marketing_consent_recorded_at,marketing_consent_scope,preferred_channel,commitment_preference,expected_monthly_transfers,declared_preference_text,preference_recorded_at,baseline_pricing_plan_id
+C001,לקוח בדיקה 01,customer01@example.invalid,B001,R001,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,8,אני מעריך שאבצע שמונה העברות דיגיטליות בחודש הקרוב.,2026-11-30T16:00:00Z,PAYG
+C002,לקוח בדיקה 02,customer02@example.invalid,B001,R001,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,4,אני מעריך שאבצע ארבע העברות דיגיטליות בחודש הקרוב.,2026-11-30T16:00:00Z,PAYG
+C003,לקוח בדיקה 03,customer03@example.invalid,B001,R001,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG
+C004,לקוח בדיקה 04,customer04@example.invalid,B001,R002,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,2,"בחודש הקרוב אצטרך רק שתי העברות דיגיטליות בחודש, גם אם בעבר השתמשתי יותר.",2026-11-30T16:00:00Z,PAYG
+C005,לקוח בדיקה 05,customer05@example.invalid,B001,R002,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG
+C006,לקוח בדיקה 06,customer06@example.invalid,B002,R003,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NO_COMMITMENT_BEYOND_BILLING_MONTH,,"חשוב לי שירות ללא התחייבות מעבר לחודש החיוב, ושאוכל לבטל בתום כל חודש.",2026-11-30T16:00:00Z,PAYG
+C007,לקוח בדיקה 07,customer07@example.invalid,B002,R003,ACTIVE,false,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG
+C008,לקוח בדיקה 08,customer08@example.invalid,B002,R003,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG
+C009,לקוח בדיקה 09,customer09@example.invalid,B002,R004,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG
+C010,לקוח בדיקה 10,customer10@example.invalid,B002,R004,ACTIVE,true,2026-08-31T09:00:00Z,PROACTIVE_MARKETING,PORTAL,NOT_STATED,,,,PAYG

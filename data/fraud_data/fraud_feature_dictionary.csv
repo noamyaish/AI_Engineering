@@ -1,0 +1,29 @@
+﻿field,role,data_type,source_tray,description_he,availability_rule_he
+amount_agorot,FEATURE,int,PaymentsTray.candidate,"סכום הקרן המבוקש בפעולה הנוכחית, באגורות; עמלה אינה נכללת כאן.",הבקשה המאומתת בזמן ההערכה; לא סכום שהושלם בעתיד.
+available_before_agorot,FEATURE,int,BalanceTray.current,יכולת התשלום לפני שמירת כסף עבור המועמד: יתרה רשומה פחות החזקות של פעולות אחרות.,בבדיקה חוזרת מוציאים מחישוב ההחזקות את ההחזקה של פעולה זו; משתמשים במסד התפעולי העדכני לביצוע.
+outgoing_count_1h,FEATURE,int,PaymentsTray.posted,מספר העברות יוצאות שהושלמו בשעה האחרונה.,"חלון [t-1h,t), רק אירועים שהיו ידועים לפני t, ללא הפעולה הנוכחית."
+outgoing_count_24h,FEATURE,int,PaymentsTray.posted,מספר העברות יוצאות שהושלמו ביממה האחרונה.,"חלון [t-24h,t), ללא הפעולה הנוכחית."
+outgoing_amount_24h_agorot,FEATURE,int,PaymentsTray.posted,סכום הקרנות של העברות יוצאות שהושלמו ביממה האחרונה.,"חלון [t-24h,t), ללא עמלות וללא הפעולה הנוכחית."
+outgoing_count_30d,FEATURE,int,PaymentsTray.posted,מספר העברות יוצאות שהושלמו ב-30 הימים האחרונים.,"חלון [t-30d,t), ללא הפעולה הנוכחית."
+avg_outgoing_amount_30d_agorot,FEATURE,int,PaymentsTray.posted,"ממוצע סכום קרן באגורות בחלון 30 יום, מעוגל לאגורה; 0 כשאין היסטוריה.",יש לבדוק יחד עם outgoing_count_30d; 0 אינו נתון חסר.
+distinct_recipients_24h,FEATURE,int,PaymentsTray.posted,מספר מקבלים שונים בהעברות שהושלמו ביממה האחרונה.,"חלון [t-24h,t), ללא המקבל של הפעולה הנוכחית אם טרם הועבר לו כסף בחלון."
+recipient_seen_before,FEATURE,bool_int,PaymentsTray.relationship,1 אם קיימת העברה קודמת שהושלמה לאותו מקבל בחלון 30 יום; אחרת 0.,מחושב רק מההיסטוריה שהייתה ידועה לפני t.
+account_age_days,FEATURE,int,CustomerTray,מספר ימים שלמים מאז יצירת חשבון השולח.,"מחושב ביחס ל-t, לא לתאריך ההרצה הנוכחי."
+rejected_attempts_24h,FEATURE,int,PaymentsTray.attempts,מספר ניסיונות קודמים שהסתיימו בדחייה עסקית או בדחיית מקבל ביממה האחרונה.,"חלון [t-24h,t); אין לכלול תוצאת סיכון, החלטה או דחייה של הפעולה הנוכחית. דחייה קודמת אינה הוכחת הונאה."
+phone_contacts_count,FEATURE,nullable_int,DeviceContactsTray,"מספר אנשי קשר שנצפה בצילום סינתטי של המכשיר; מספר שלם לא שלילי. אפס הוא מדידה תקפה, וריק הוא מידע חסר.",רק צילום שנצפה ונעשה זמין עד מועד החיתוך; בשני מצבי חוסר המידע הספירה ריקה. הספירה לבדה אינה עילה לחסימה.
+phone_contacts_status,QUALITY_METADATA_NOT_FEATURE,enum,DeviceContactsTray,מצב זמינות המדידה. שלושת הקודים מוגדרים בטבלת המצבים במדריך הנתונים. אינו קלט ישיר למודל.,"מבדיל בין מדידה תקפה, סירוב להרשאה וחוסר זמינות; אין להסיק סיכון מעצם הסירוב."
+phone_contacts_snapshot_id,METADATA_NOT_FEATURE,string,DeviceContactsTray,מזהה צילום יציב לצורך קישור וביקורת; אינו מאפיין למודל.,מזהה את מקור הספירה שנבחרה בנקודת החיתוך; לא מזהה אדם אמיתי.
+phone_contacts_source,METADATA_NOT_FEATURE,string,DeviceContactsTray,מקור סינתטי מפורש של הצילום; אינו רשימת אנשי קשר ואינו קלט למודל.,קוד המקור מופיע במדריך. אין לשלוח למודל שמות או מספרי טלפון.
+phone_contacts_observed_at,METADATA_NOT_FEATURE,UTC timestamp,DeviceContactsTray,"מועד צפייה בספירה או במצב הזמינות. במצב חסר זהו זמן אבחון החוסר, ולא מדידת ספירה.",אינו מאוחר מזמן הזמינות וממועד חיתוך המאפיינים. אינו מאפיין מספרי למודל.
+phone_contacts_available_at,METADATA_NOT_FEATURE,UTC timestamp,DeviceContactsTray,המועד שבו הצילום או מצב הזמינות נעשו ידועים למערכת.,הצילום מותר רק אם היה זמין עד מועד החיתוך; צילום מאוחר אינו מתקן בדיעבד תצפית ישנה.
+attempt_id,METADATA_NOT_FEATURE,string,TRAINING_ONLY,"מזהה ניסיון סינתטי, אינו מאפיין למודל.","מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+sender_training_id,METADATA_NOT_FEATURE,string,TRAINING_ONLY,מזהה שולח סינתטי לאימון בלבד; אינו לקוח מארנקי ההדגמה ואינו מאפיין למודל.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+recipient_training_id,METADATA_NOT_FEATURE,string,TRAINING_ONLY,מזהה מקבל סינתטי לאימון בלבד; אינו מאפיין למודל.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+split,METADATA_NOT_FEATURE,enum,TRAINING_ONLY,"חלוקה קבועה TRAIN, VALIDATION או TEST; אינה מאפיין למודל.","מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+candidate_at,METADATA_NOT_FEATURE,UTC timestamp,TRAINING_ONLY,"זמן בקשת הפעולה וזמן ההערכה, לפני ביצוע.","מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+feature_cutoff_at,METADATA_NOT_FEATURE,UTC timestamp,TRAINING_ONLY,נקודת החיתוך של הנתונים; שווה לזמן המועמד. מידע היסטורי נלקח רק מזמנים מוקדמים יותר.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+history_start_at,METADATA_NOT_FEATURE,UTC timestamp,TRAINING_ONLY,"תחילת חלון ההיסטוריה המרבי, 30 יום לפני החיתוך.","מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+currency,METADATA_NOT_FEATURE,string,TRAINING_ONLY,ILS בלבד בסימולציה.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+data_origin,METADATA_NOT_FEATURE,string,TRAINING_ONLY,סימון מפורש שכל הרשומה היא צילום מאפיינים סינתטי.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."
+synthetic_fraud_confirmed_7d,TARGET,bool_int,TRAINING_ONLY,יעד האימון הסינתטי: סיווג הונאה שנקבע בסימולציה בטווח שבעה ימים. אינו ידוע בזמן ההערכה.,לא בקלט המודל; התווית זמינה רק לאחר label_available_at.
+label_available_at,METADATA_NOT_FEATURE,UTC timestamp,TRAINING_ONLY,זמן הבשלת התווית: שבעה ימים אחרי המועמד. אסור להעביר למודל כמאפיין.,"מטא־נתונים לחלוקה, חיתוך או תיעוד בלבד."

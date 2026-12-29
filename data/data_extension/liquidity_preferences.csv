@@ -1,0 +1,11 @@
+﻿customer_id,preference_version,recorded_at,minimum_liquid_balance_agorot,allow_locked_deposit,max_lock_days,known_upcoming_obligation_agorot,known_obligation_due_at,liquidity_floor_excludes_known_obligations,source,statement_he
+C001,1,2026-11-30T18:00:00Z,250000,true,90,120000,2026-12-15T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"מוכן לפיקדון עד 90 יום, בתנאי שיישארו 2,500 ₪ זמינים נוסף על הוצאה ידועה של 1,200 ₪."
+C002,1,2026-11-30T18:00:00Z,400000,true,30,30000,2026-12-20T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"מבקש לשמור 4,000 ₪ זמינים נוסף על הוצאה ידועה של 300 ₪; לכל היותר 30 יום."
+C003,1,2026-11-30T18:00:00Z,500000,false,0,0,,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,איני מעוניין לנעול כסף בפיקדון. הצהרתי שאין לי הוצאה ידועה נוספת כרגע.
+C004,1,2026-11-30T18:00:00Z,150000,true,7,25000,2026-12-04T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"מוכן לנעילה של עד שבעה ימים; אשמור 1,500 ₪ זמינים נוסף על הוצאה ידועה של 250 ₪."
+C005,1,2026-11-30T18:00:00Z,300000,true,30,50000,2026-12-10T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"יש לי העדפת נזילות של 3,000 ₪ והוצאה ידועה נוספת של 500 ₪. יש לבדוק גם את פניית השירות הפתוחה."
+C006,1,2026-11-30T18:00:00Z,250000,true,90,100000,2026-12-20T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"מוכן לפיקדון עד 90 יום, תוך שמירה על 2,500 ₪ זמינים נוסף על הוצאה ידועה של 1,000 ₪."
+C007,1,2026-11-30T18:00:00Z,200000,true,30,0,,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"אם אבקש לבדוק פיקדון, אני מעדיף עד 30 יום ו־2,000 ₪ נזילים. אין בכך שינוי בהרשאת השיווק שלי."
+C008,1,2026-11-30T18:00:00Z,300000,true,90,150000,2026-12-25T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"מוכן לפיקדון עד 90 יום, עם 3,000 ₪ זמינים נוסף על הוצאה ידועה של 1,500 ₪."
+C009,1,2026-11-30T18:00:00Z,350000,true,7,50000,2026-12-03T00:00:00Z,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,"חשובה לי נזילות: 3,500 ₪ זמינים נוסף על הוצאה ידועה של 500 ₪, ולכל היותר שבעה ימי נעילה."
+C010,1,2026-11-30T18:00:00Z,,,,,,true,EXPLICIT_SYNTHETIC_CUSTOMER_STATEMENT,טרם מסרתי העדפת נזילות או מידע על הוצאות ידועות; יש לשאול אותי לפני הצעת נעילה.

@@ -1,0 +1,58 @@
+{
+  "synthetic": true,
+  "as_of": "2026-12-01T00:00:00Z",
+  "documents": [
+    {
+      "document_id": "DOC-DP007-2026.12.1",
+      "path": "DP007_product.md",
+      "deposit_product_id": "DP007",
+      "document_type": "DEPOSIT_PRODUCT",
+      "product_version": "2026.12.1",
+      "policy_version": "2026.12.1",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "status": "current",
+      "sha256": "a9391cac74f9c9dd42f3bea4a713626a985537b9338686377aa405fe22226071"
+    },
+    {
+      "document_id": "DOC-DP030-2026.12.1",
+      "path": "DP030_product.md",
+      "deposit_product_id": "DP030",
+      "document_type": "DEPOSIT_PRODUCT",
+      "product_version": "2026.12.1",
+      "policy_version": "2026.12.1",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "status": "current",
+      "sha256": "2253ba7c1d374d5b284bd0e942d8ed9a81688d6c77f377075df8f0cf48565528"
+    },
+    {
+      "document_id": "DOC-DP090-2026.12.1",
+      "path": "DP090_product.md",
+      "deposit_product_id": "DP090",
+      "document_type": "DEPOSIT_PRODUCT",
+      "product_version": "2026.12.1",
+      "policy_version": "2026.12.1",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "status": "current",
+      "sha256": "7366fa77916157f0c2235813fdcaaf73d6e8d91d35f1161052f3c5b7dc2aabad"
+    },
+    {
+      "document_id": "DEPOSIT-POLICY-2026.12.1",
+      "path": "POLICY_deposit_liquidity.md",
+      "deposit_product_id": null,
+      "document_type": "DEPOSIT_POLICY",
+      "product_version": null,
+      "policy_version": "2026.12.1",
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-12-31",
+      "status": "current",
+      "sha256": "c8eb3413bd7119ddd5661a6bfdb60cfb405a559fc3c42586c94db4e80575ff71"
+    }
+  ],
+  "validity_dates_are_inclusive": true,
+  "join_key": "deposit_product_id",
+  "validity_rule": "Catalog validity applies to deposit opening. Open positions retain their accepted product version until maturity.",
+  "structured_product_source": "../deposit_products.csv"
+}

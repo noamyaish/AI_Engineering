@@ -1,0 +1,152 @@
+{
+  "dataset_name": "Bit final project synthetic fraud feature snapshots",
+  "version": "2026.12.26.2",
+  "synthetic": true,
+  "seed": 20261226,
+  "rows": 2400,
+  "feature_count": 12,
+  "features": [
+    "amount_agorot",
+    "available_before_agorot",
+    "outgoing_count_1h",
+    "outgoing_count_24h",
+    "outgoing_amount_24h_agorot",
+    "outgoing_count_30d",
+    "avg_outgoing_amount_30d_agorot",
+    "distinct_recipients_24h",
+    "recipient_seen_before",
+    "account_age_days",
+    "rejected_attempts_24h",
+    "phone_contacts_count"
+  ],
+  "target": "synthetic_fraud_confirmed_7d",
+  "target_horizon_days": 7,
+  "feature_schema_version": "fraud-features-2",
+  "currency": "ILS",
+  "amount_unit": "agorot",
+  "timezone": "UTC",
+  "splits": {
+    "TRAIN": {
+      "rows": 1440,
+      "positive_labels": 192,
+      "negative_labels": 1248,
+      "positive_fraction": 0.13333,
+      "first_candidate_at": "2026-01-01T00:36:59Z",
+      "last_candidate_at": "2026-03-15T23:22:59Z",
+      "last_label_available_at": "2026-03-22T23:22:59Z"
+    },
+    "VALIDATION": {
+      "rows": 480,
+      "positive_labels": 54,
+      "negative_labels": 426,
+      "positive_fraction": 0.1125,
+      "first_candidate_at": "2026-04-01T00:29:59Z",
+      "last_candidate_at": "2026-04-20T23:29:59Z",
+      "last_label_available_at": "2026-04-27T23:29:59Z"
+    },
+    "TEST": {
+      "rows": 480,
+      "positive_labels": 79,
+      "negative_labels": 401,
+      "positive_fraction": 0.16458,
+      "first_candidate_at": "2026-05-15T00:32:59Z",
+      "last_candidate_at": "2026-06-05T23:26:59Z",
+      "last_label_available_at": "2026-06-12T23:26:59Z"
+    }
+  },
+  "row_grain": "One synthetic transfer attempt evaluated before execution",
+  "train_ids_are_demo_wallet_ids": false,
+  "underlying_training_ledger_provided": false,
+  "candidate_attribution": "Historical windows exclude the candidate; label is future information.",
+  "label_generation": "Conditional stochastic toy labels with noise; no real fraud cases.",
+  "workflow_fixtures_are_model_evaluation": false,
+  "trained_model_included": false,
+  "validations": [
+    "2400 unique attempt and training sender IDs",
+    "11 original nonnegative typed features plus one nullable nonnegative contacts count",
+    "nested historical counts",
+    "consistent zero-history conventions",
+    "label lag exactly 7 days",
+    "all earlier split labels mature before next split",
+    "both labels in every split",
+    "Every original ID, timestamp, financial feature and label preserved",
+    "All contacts observed and available times are at or before feature cutoff",
+    "Observed zero is present and is distinct from missing states",
+    "Low-contact nonfraud and high-contact fraud examples coexist",
+    "Ten synthetic runtime snapshots with unique customer IDs and no contact identities"
+  ],
+  "files_sha256": {
+    "README_FRAUD_HE.md": "3c46d9e52fb13329f1c6014fd0e928e7bf130a89d3e71a9a91f5adf60ed85af0",
+    "fraud_feature_dictionary.csv": "c141002c04a697126ca49b7adedc93c7c4e9fe02b21a70aeda123656ab3058ba",
+    "fraud_reviews.csv": "95d0d8843cf894e01ec7116d1e098fd437387520fe4379dd6317cd1a4c5b6f01",
+    "fraud_risk_assessments.csv": "4d28c96aeea12c4b793164465ac329aa183176feb6cae7ee4bd55d223378998b",
+    "fraud_training.csv": "de53b41c65dba32ed960799d06d1dbd812b60bade6425739e96f420e79819733",
+    "fraud_workflow_scenarios.json": "6ee728e25dd42e6fcf6fb37e5ffeaf24889b5175b0cc42224f82a9a754dd2c6a"
+  },
+  "phone_contacts_contract": {
+    "numeric_feature": "phone_contacts_count",
+    "quality_metadata": "phone_contacts_status",
+    "metadata_not_model_features": [
+      "phone_contacts_status",
+      "phone_contacts_snapshot_id",
+      "phone_contacts_source",
+      "phone_contacts_observed_at",
+      "phone_contacts_available_at"
+    ],
+    "allowed_statuses": [
+      "OBSERVED",
+      "PERMISSION_DENIED",
+      "UNAVAILABLE"
+    ],
+    "count_type": "nonnegative nullable integer",
+    "observed_zero_is_valid": true,
+    "missing_count_for_statuses": [
+      "PERMISSION_DENIED",
+      "UNAVAILABLE"
+    ],
+    "missingness_rule": "Do not replace missing counts with observed zero. Fit any imputer on TRAIN only or use a compatible missing-aware model; an optional derived missing indicator belongs to preprocessing, not the 12 raw features. Do not encode permission refusal as a direct risk feature.",
+    "cutoff_rule": "phone_contacts_observed_at <= phone_contacts_available_at <= feature_cutoff_at",
+    "source": "SYNTHETIC_DEVICE_CONTACTS_SNAPSHOT",
+    "generation_seed": 2026122604,
+    "generation_inputs": [
+      "predecision account_age_days, conservatively reduced by one day",
+      "independent random noise"
+    ],
+    "excluded_generation_inputs": [
+      "fraud label",
+      "future outcomes",
+      "current model score",
+      "current risk decision",
+      "dataset split"
+    ],
+    "interpretation": "Hypothesis for paired evaluation, not an automatic fraud rule or proof of a real-world relationship.",
+    "low_or_missing_count_alone_may_block": false,
+    "real_address_book_collection_required": false,
+    "contains_contact_names_or_phone_numbers": false
+  },
+  "paired_evaluation_rule": "Compare the same chosen compatible model and temporal split with 11 original features versus 12 raw features including phone_contacts_count; fit preprocessing on TRAIN, choose on VALIDATION, assess fixed versions on TEST. Improvement is not guaranteed.",
+  "model_choice": "Any suitable machine-learning model may be trained or a compatible existing model adapted, with disclosed provenance and schema validation. Training from scratch and any particular algorithm are not mandatory.",
+  "trained_operation_scope": [
+    "TRANSFER"
+  ],
+  "unsupported_withdrawal_rule": {
+    "operation_type": "WITHDRAWAL",
+    "decision": "REVIEW",
+    "model_score": null,
+    "model_version": null,
+    "reason_codes": [
+      "UNSUPPORTED_OPERATION"
+    ],
+    "execution_requirement": "Explicit wallet-owner confirmation and authorized human review of the exact operation/version, followed by all current operational checks. Do not fabricate a recipient or transfer-only features. A human decision is stored separately from the unsupported-model assessment."
+  },
+  "operation_reference_fields": [
+    "operation_id",
+    "operation_type",
+    "operation_version"
+  ],
+  "runtime_snapshot_file": "../data_extension/device_contact_snapshots.csv",
+  "runtime_snapshot_file_sha256": "10bcb93ef889650b19148206620875371ccd546322f64b4187a949c17ed1d6b3",
+  "runtime_pricing_profile": "BIT_P2P",
+  "runtime_sender_fee_agorot": 0,
+  "financial_guard_rule": "Fraud decisions do not override activity/capacity limits, exact customer approvals or recipient fee consent. Training data and labels remain unchanged; the live fee policy is separate from the synthetic feature population."
+}
