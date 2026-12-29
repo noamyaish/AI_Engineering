@@ -47,6 +47,27 @@ python -m database.migrate --reset   # deletes all local data
 - אין תשובה או שהמודל לא זמין: `REVIEW`. בלי ציון מודל אין החלטה אוטומטית.
 - משיכה: תמיד `REVIEW`, ציון ריק וסיבה `UNSUPPORTED_OPERATION`.
 - אישור הבודק אינו מחליף את אישורי הלקוחות.
+- הממשק בקוד: `RiskService.assess(request)` ב־`financial_core/risk.py`. נועם שומר שורה ב־`fraud_risk_assessments` עם `evaluated_at = business_now()` ומחזיר `assessment_id`.
+- אחרי החלטת בודק ב־`fraud_reviews` קוראים ל־`transfers.continue_after_review`.
+- עד שהמודל מוכן משתמשים ב־`StubRiskService`. ההחלטות שלו מסומנות `POLICY_STUB` ואינן תוצאת מודל.
+
+## שירותים פיננסיים: מה עדי חושפת ככלים
+
+החיבור נפתח עם `connect(autocommit=True)`. ה־`user_id` מגיע מההזדהות בשרת, ולעולם לא מטיעוני הכלי.
+
+| פעולה | פונקציה |
+|---|---|
+| הצגת תנאים לשולח | `transfers.quote_transfer` |
+| אישור שולח ויצירת העברה | `transfers.create_transfer` |
+| העברות שמחכות למקבל | `transfers.get_pending_incoming_transfers` |
+| אישור או דחייה של המקבל | `transfers.approve_incoming_transfer`, `transfers.reject_incoming_transfer` |
+| ביטול ומצב העברה | `transfers.cancel_transfer`, `transfers.get_transfer` |
+| בקשת תשלום | `requests.request_payment`, `requests.approve_payment_request`, `requests.reject_payment_request` |
+| קידום שעון (מנהל בלבד) | `clock.set_clock` |
+
+- כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.
+- סירוב מגיע כ־`FinancialError` עם `code` קבוע ו־`details`.
+- אם העמלה השתנתה, האישור מחזיר `PENDING_RECIPIENT` עם `status_reason = FEE_CHANGED`. מציגים למקבל את ההצעה החדשה ומבקשים אישור נוסף.
 
 ## אירועי Outbox
 
