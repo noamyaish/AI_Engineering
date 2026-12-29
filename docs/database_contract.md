@@ -75,6 +75,8 @@ python -m database.migrate --reset   # deletes all local data
 | בירור חיוב לא ידוע | `funding.reconcile_card_funding` |
 | פיקדונות: פתיחה, צפייה ופדיון | `deposits.open_deposit`, `get_deposits`, `redeem_deposit` |
 | פדיון מתוזמן | `deposits.mature_deposits` |
+| חשבונות עמלה: צפייה ותשלום | `fee_invoices.get_fee_invoices`, `pay_invoice` |
+| יצירת חשבונות מתוזמנת, ובירור חיוב לא ידוע | `fee_invoices.create_due_invoices`, `reconcile_invoice` |
 | קידום שעון (מנהל בלבד) | `clock.set_clock` |
 
 - כל תשובה כוללת `operation_id`, `operation_type`, `status`, `row_version`, `next_action`, `expires_at`, `correlation_id`.
